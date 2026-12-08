@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://joaquinpinosuarez.com/sitemap-index.xml
