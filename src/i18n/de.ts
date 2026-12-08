@@ -11,7 +11,7 @@ export const de = {
   meta: {
     siteName: 'Joaquín Pino Suárez',
     defaultDescription:
-      'Conversion-fokussierte Websites und datenschutzfreundliche Business-Analytics für Freelancer, lokale Unternehmen und Startups in Berlin.',
+      'Conversion-fokussierte Websites, datenschutzfreundliches Tracking und Business-Analytics – Basis in Berlin, Remote in DACH & EU.',
     skipToContent: 'Zum Hauptinhalt springen',
   },
   nav: {
@@ -26,7 +26,8 @@ export const de = {
     languageLabel: 'Sprache',
   },
   footer: {
-    tagline: 'Conversion-fokussierte Websites & Business-Analytics in Berlin.',
+    tagline:
+      'Conversion-fokussierte Websites & Business-Analytics – Basis in Berlin, Remote in DACH & EU.',
     navigationHeading: 'Navigation',
     legalHeading: 'Rechtliches',
     impressum: 'Impressum',
@@ -35,21 +36,21 @@ export const de = {
     rightsReserved: 'Alle Rechte vorbehalten.',
   },
   hero: {
-    eyebrow: 'BERLIN · WEBDESIGN & BUSINESS ANALYTICS',
+    eyebrow: 'WEBDESIGN & BUSINESS ANALYTICS',
     headline:
       'Websites & Daten, die dir Kunden bringen – klar, schnell und auf Anfragen optimiert.',
     subheadline:
-      'Ich helfe Freelancern, lokalen Unternehmen und Startups in Berlin, aus Besuchern Buchungen und Anfragen zu machen – mit klarem Webdesign und verständlichen, umsetzbaren Geschäftsdaten.',
+      'Ich helfe Gründern, unabhängigen Unternehmen und digitalen Teams, aus Besuchern Buchungen und Anfragen zu machen – mit klarem Webdesign und verständlichen, umsetzbaren Geschäftsdaten.',
     ctaPrimary: 'Kostenloses 20-Min. Gespräch',
     ctaSecondary: 'Projekte ansehen',
     trustCardTitle: 'Warum Kund:innen mit mir arbeiten',
     trustSignals: [
       'Schnell & Mobile-First',
       'Datenschutzfreundlich von Haus aus',
-      'Berlin · EN / DE / ES',
+      'Basis in Berlin · DE / EN / ES',
     ],
     trustStrip:
-      'Sitz in Berlin (EN / DE / ES) · Schnell & mobile-first · Datenschutzfreundlich von Haus aus · 100 % Code-Eigentum',
+      'Basis in Berlin · Remote in DACH & EU (DE / EN / ES) · Schnell & mobile-first · 100 % Code-Eigentum',
   },
   home: {
     featuredHeading: 'Ausgewählte Arbeiten',
@@ -61,7 +62,7 @@ export const de = {
         id: 'solana-del-mar',
         badge: 'Web / CRO',
         title: 'Solana del Mar – Website & Buchungsrouter',
-        audienceTag: 'Für Solo-Selbstständige & lokale Unternehmen · Berlin',
+        audienceTag: 'Für Solo-Selbstständige & lokale Unternehmen',
         summary:
           'Ein zweisprachiger Astro-7-Conversion-Auftritt mit Buchungsrouter, der Abbrüche im Buchungsprozess verringert – für eine Nagelkünstlerin in Berlin mit zwei Studios in Charlottenburg und Prenzlauer Berg.',
         metrics: ['2 Standorte', 'EN / DE', '0 KB Core-JavaScript'],
@@ -73,7 +74,7 @@ export const de = {
         id: 'glow-studio-bi',
         badge: 'Data & Analytics',
         title: 'Glow Studio BI – Retention-Analytics-Pipeline',
-        audienceTag: 'Für Data-Teams',
+        audienceTag: 'Für wachsende Unternehmen & Data-Teams',
         summary:
           'Eine durchgängige Power-BI- und Retention-Pipeline, die rohe Buchungs- und Kassen-Exports in Kohorten- und Wiederkaufs-KPIs verwandelt.',
         metrics: ['Kohortenmodell', 'Power-BI-Dashboard', 'SQL-Pipeline'],
@@ -85,7 +86,7 @@ export const de = {
         id: 'project-0-architecture',
         badge: 'Open Benchmark',
         title: 'Project 0 – Live-Architektur',
-        audienceTag: 'Für Tech- & Data-Teams',
+        audienceTag: 'Für Gründer & technische Teams',
         summary:
           'Diese Website selbst, gebaut als überprüfbares Benchmark: 0 KB Core-JavaScript, selbst gehostete Fonts und Opt-in-Telemetrie nach § 25 TDDDG mit PostHog Cloud EU.',
         metrics: ['0 KB Core-JS', '100 % selbst gehostete Fonts', 'EU / Frankfurt'],
@@ -141,35 +142,35 @@ export const de = {
     closingHeadline:
       'Lass uns deine Website und deine Daten zu einer verlässlichen Wachstumsmaschine machen.',
     closingSubheadline:
-      'Buche ein kostenloses 20-minütiges Kennenlerngespräch, um deine Website, dein Tracking-Setup oder eine Analytics-Rolle in Berlin zu besprechen.',
+      'Buche ein kostenloses 20-minütiges Kennenlerngespräch, um deine Website, dein Tracking-Setup oder deine Business-Analytics zu besprechen.',
     closingPrimaryCta: 'Kostenloses 20-Min.-Gespräch buchen',
     closingSecondaryCta: 'Mehr über meinen Hintergrund erfahren',
   },
   dualRouter: {
     heading: 'Wie kann ich dir heute helfen?',
     businessCard: {
-      badge: 'Für dein Unternehmen',
-      title: 'Eine Website, die Besucher zu Kund:innen macht',
+      badge: 'WEBSITES & CONVERSION',
+      title: 'Brauchst du eine schnelle Website, die Besucher zu Kunden macht?',
       description:
-        'Für Freelancer, lokale Unternehmen und Startups, die eine schnelle, glaubwürdige Website mit klarem Angebot und transparenten Preisen brauchen.',
+        'Für unabhängige Studios, lokale Unternehmen und wachsende Firmen, die eine schnelle, glaubwürdige Website mit klarem Angebot und transparenten Preisen wollen – gebaut, um aus Besuchen Buchungen und Anfragen zu machen.',
       highlights: [
         'Conversion-fokussiertes Design und Copy',
-        'Core Web Vitals und Performance',
-        'Transparente Preise mit festem Umfang',
+        'Schnelle, mobile-first Performance (Core Web Vitals)',
+        'Zweisprachige Websites (EN / DE)',
       ],
-      ctaLabel: 'Website-Leistungen ansehen',
+      ctaLabel: 'Web-Pakete ansehen',
     },
     techCard: {
-      badge: 'Für Tech- & Data-Teams',
-      title: 'Analytics und Engineering, auf das du dich verlassen kannst',
+      badge: 'TRACKING & ANALYTICS',
+      title: 'Willst du verlässliche Zahlen dazu, was den Umsatz wirklich antreibt?',
       description:
-        'Für Tech- und Data-Hiring-Teams, die Belege für produktionsreife Frontend-Arbeit und datenschutzfreundliche Analytics-Tiefe wollen.',
+        'Datenschutzfreundliches, EU-gehostetes Tracking und klare Power-BI- / Looker-Studio-Dashboards, die deine Traffic- und Kundendaten in Entscheidungen verwandeln.',
       highlights: [
-        'Datenschutzfreundliche, EU-gehostete Analytics',
-        'Dashboards, die Entscheidungen treiben',
-        'Barrierefreier, wartbarer Frontend-Code',
+        'Datenschutzfreundliches, EU-gehostetes Tracking',
+        'Power-BI- / Looker-Studio-Dashboards',
+        'Tracking- & Analytics-Audits',
       ],
-      ctaLabel: 'Die technische Arbeit ansehen',
+      ctaLabel: 'Analytics-Leistungen ansehen',
     },
   },
   services: {
@@ -177,7 +178,7 @@ export const de = {
       eyebrow: 'LEISTUNGEN',
       title: 'Klarer Umfang, klare Ergebnisse, transparente Preise',
       subtitle:
-        'Wähle die Unterstützung, die du gerade brauchst – von einem fokussierten Audit bis zum kompletten Conversion-Aufbau und laufender Betreuung. Kein Agentur-Overhead, kein Fachjargon.',
+        'Entwickelt für Gründer, unabhängige Unternehmen und wachsende Teams in DACH und der EU. Jedes Projekt umfasst vollständiges Code-Eigentum, schnelle Performance und ein sauberes, datenschutzfreundliches Setup.',
     },
     packages: [
       {
@@ -390,14 +391,14 @@ export const de = {
         'Website-UX-, Speed- & Analytics-Check',
         'Conversion-Webdesign + Analytics',
         'Business-Dashboards & datenschutzfreundliche Analytics',
-        'Monatliche Website-Betreuung & Conversion-Retainer',
+        'Beratung, Zusammenarbeit oder individuelle Anfrage',
       ],
       budgetLabel: 'Budgetrahmen',
       budgetOptions: [
         '< 1.500 €',
         '1.500 – 3.500 €',
         '3.500 €+',
-        'Nicht zutreffend (Anstellung / Beratung)',
+        'Nicht zutreffend (Beratung / Zusammenarbeit)',
       ],
       nameLabel: 'Dein Name',
       emailLabel: 'E-Mail-Adresse',
