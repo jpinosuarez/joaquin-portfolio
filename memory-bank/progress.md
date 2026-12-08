@@ -26,12 +26,13 @@
   - `.clinerules/04-git-and-verification.md`
   - `memory-bank/` initialized (projectbrief, productContext, systemPatterns, techContext, activeContext, progress)
   - `AGENTS.md` replaced with a concise agent index
-- 🔄 **Block 1.3 — Design System Tokens, i18n Setup & Global Shell** — **next**
-  - ☐ 1.3A: `@theme` tokens in `src/styles/global.css`, Fontsource CSS imports, base accessibility CSS, atomic UI primitives in `src/components/ui/`
-  - ☐ 1.3B: `src/i18n/en.ts`, `src/i18n/de.ts`, `src/i18n/routes.ts`, typed dictionary shape + 1-to-1 route map
-  - ☐ 1.3C: Base layouts (`src/layouts/`), global shell (header/footer), reciprocal `hreflang`, skip link
-- ☐ **Block 1.4 — Static bilingual home page and core sections**
-- ☐ **Block 1.5 — Legal pages** (`/impressum` § 5 DDG, `/datenschutz` Art. 13 DSGVO + § 25 TDDDG)
+- ✅ **Block 1.3 — Design System Tokens, i18n Setup & Global Shell** — complete (1.3A + 1.3B + 1.3C)
+  - ✅ 1.3A: `@theme` tokens in `src/styles/global.css`, Fontsource CSS imports, base accessibility CSS, atomic UI primitives in `src/components/ui/` (`SurfaceSection`, `Button`, `Badge`)
+  - ✅ 1.3B: typed bilingual i18n — `src/i18n/routes.ts` (1-to-1 EN↔DE map + `getLocalizedPath` / `getAlternateLinks` / `getLocaleFromPath`), `src/i18n/en.ts` (`Dictionary` + `en`), `src/i18n/de.ts` (`de satisfies Dictionary`, _Du_), `src/i18n/utils.ts` (`useTranslations` / `buildPageTitle`); plus `.gitattributes` + Prettier `endOfLine: "auto"` resolving the CRLF/LF mismatch
+  - ✅ 1.3C: global shell — `src/layouts/BaseLayout.astro` (head, meta, reciprocal `hreflang`, skip link), `src/components/sections/Navbar.astro` (sticky header + CSS-only `<details>` mobile drawer), `src/components/sections/Footer.astro`, `src/components/ui/LanguageSwitcher.astro`, and bilingual `/` + `/de/` verification pages
+- ☐ **Block 1.4 — Cloudflare Pages CI/CD Pipeline & GATE 1 visual audit** — **next**
+- ☐ **Block 1.5 — Static bilingual home page and core sections**
+- ☐ **Block 1.6 — Legal pages** (`/impressum` § 5 DDG, `/datenschutz` Art. 13 DSGVO + § 25 TDDDG)
 
 ## Phase 2 — Content & Case Studies
 

@@ -7,48 +7,46 @@
 
 ## 1. Current State
 
-| Field                 | Value                                                                                                                     |
-| --------------------- | ------------------------------------------------------------------------------------------------------------------------- |
-| Phase                 | **Phase 1 — Foundation & Core**                                                                                           |
-| Block                 | **Block 1.2 — Agentic Governance** — **completed** (2026-12-08)                                                           |
-| Branch                | `chore/agentic-governance`                                                                                                |
-| Base commit           | `478694a` — `chore: scaffold Astro base environment (Tailwind v4, ESLint/Prettier, Cloudflare Pages)`                     |
-| Working tree at start | clean, in sync with `main`                                                                                                |
-| Next block            | **Phase 1 — Block 1.3 (Sub-step 1.3A): Design System `@theme` Tokens, Self-Hosted Fontsource CSS & Atomic UI Primitives** |
+| Field        | Value                                                                                                     |
+| ------------ | --------------------------------------------------------------------------------------------------------- |
+| Phase        | **Phase 1 — Foundation & Core**                                                                           |
+| Block        | **Block 1.3 (Sub-step 1.3C) — Global Shell & Bilingual Verification Pages** — **completed** (2026-12-08)  |
+| Branch       | `feat/design-system-shell`                                                                                |
+| Base commit  | `478694a` — `chore: scaffold Astro base environment (Tailwind v4, ESLint/Prettier, Cloudflare Pages)`     |
+| Working tree | 6 shell files (LanguageSwitcher, Navbar, Footer, BaseLayout, `/` + `/de/` pages) plus memory-bank updates |
+| Next block   | **Block 1.4 — Cloudflare Pages CI/CD Pipeline & GATE 1 visual audit**                                     |
 
 ## 2. Completed Milestones
 
 - **Gate 0 approved** — project foundations signed off before implementation began.
-- **Block 1.1 merged to `main`** — Astro 7 base environment scaffolded: Tailwind CSS v4 via `@tailwindcss/vite`, strict TypeScript, path aliases, `@astrojs/sitemap`, Fontsource trio, ESLint 10 flat config, Prettier with Astro + Tailwind plugins, Cloudflare Pages config (`wrangler.jsonc`, `public/_headers`).
-- **Block 1.2 completed** (this block) — agentic governance established:
-  - `.clinerules/01-architecture-astro.md`
-  - `.clinerules/02-design-tokens-wcag.md`
-  - `.clinerules/03-i18n-copy-legal.md`
-  - `.clinerules/04-git-and-verification.md`
-  - `memory-bank/` initialized with 6 core files
-  - `AGENTS.md` replaced with a concise agent index
+- **Block 1.1 merged to `main`** — Astro 7 base environment scaffolded (Tailwind v4, strict TS, aliases, sitemap, Fontsource trio, ESLint/Prettier, Cloudflare Pages).
+- **Block 1.2 completed** — agentic governance (`.clinerules/01`–`04`, `memory-bank/`, `AGENTS.md`).
+- **Block 1.3A completed** — "Precision Tech-Editorial" design system foundation: `@theme` tokens, self-hosted Fontsource imports, base accessibility CSS, and the `SurfaceSection` / `Button` / `Badge` atomic primitives (0 KB JS).
+- **Block 1.3B completed** — typed bilingual i18n system + line-ending normalization (`routes.ts`, `en.ts`, `de.ts`, `utils.ts`, `.gitattributes`, Prettier `endOfLine: auto`).
+- **Block 1.3C completed** (this block) — responsive, 0 KB JS global shell + bilingual verification pages:
+  - `src/layouts/BaseLayout.astro` — HTML5 shell, dynamic `<title>` via `buildPageTitle`, meta description, optional `noindex`, favicon, canonical, reciprocal `hreflang` (`en` / `de-DE` / `x-default`), Open Graph + Twitter meta, accessible skip link, `<Navbar />`, `<main id="main-content">`, `<Footer />`.
+  - `src/components/sections/Navbar.astro` — sticky dark header, brand wordmark + lime dot, desktop nav (5 routes) with `aria-current`, desktop `LanguageSwitcher` + primary CTA, and a CSS-only native `<details>`/`<summary>` mobile drawer (full-viewport-width panel via sticky containing block; no `<script>`).
+  - `src/components/sections/Footer.astro` — 3-column dark footer (brand + Berlin badge, navigation, legal + `data-open-cookie-settings` button), bottom copyright bar.
+  - `src/components/ui/LanguageSwitcher.astro` — 1-to-1 counterpart links via `getLocalizedPath`, `aria-current` on active locale, 44×44 touch targets.
+  - `src/pages/index.astro` + `src/pages/de/index.astro` — bilingual verification shells exercising all three surfaces (dark / light / mint) and every atomic primitive.
 
 ## 3. What Exists in the Repository Right Now
 
-- Application code is still the Block 1.1 scaffold only: `src/pages/index.astro` (placeholder "Hello, World." page) and `src/styles/global.css` (`@import 'tailwindcss';`).
-- **No** `src/components/`, `src/layouts/`, `src/i18n/`, or `src/lib/` yet — these arrive in Block 1.3 and later.
-- `tsconfig.json` already defines all canonical aliases; `astro.config.mjs` already sets `output: 'static'` and the EN/DE i18n routing.
+- Full 0 KB JS global shell + typed bilingual i18n + design-system primitives are in place.
+- Build emits `dist/index.html` (EN, `lang="en"`) and `dist/de/index.html` (DE, `lang="de"`) with reciprocal `hreflang` and locale-correct canonical; `dist/` ships **0** `.js` files and 0 `<script>` tags.
+- Verified: no raw hex outside `global.css`, no `<script>` in components/layouts, `path aliases` only, WCAG token classes only.
 
 ## 4. Immediate Next Step
 
-**Phase 1 — Block 1.3 (Sub-step 1.3A): Design System `@theme` Tokens, Self-Hosted Fontsource CSS & Atomic UI Primitives**
+**Block 1.4 — Cloudflare Pages CI/CD Pipeline & GATE 1 visual audit**
 
-Planned scope for 1.3A:
-
-1. Replace `src/styles/global.css` with the Tailwind v4 `@theme` token system — Dual-Surface colors (Dark Obsidian / Light Editorial / Mint Cream), typography scale (Plus Jakarta Sans, Mulish, JetBrains Mono), radii, and the `max-w-[75rem]` container token.
-2. Import the three Fontsource families (self-hosted only) and set base typography.
-3. Add base accessibility CSS: `:focus-visible` outline (`2px solid`, `outline-offset: 2px`), `44x44px` touch targets, `tabular-nums` for `JetBrains Mono` metrics, and `prefers-reduced-motion` handling.
-4. Create the first atomic UI primitives under `src/components/ui/` as pure `.astro` files with zero client-side JS.
-
-Constraints that still apply in 1.3A: only whitelisted files; no React islands; no raw hex outside `@theme`; no external font requests; run the full verification gate and propose a commit message (never commit).
+1. Visual audit of `/` and `/de/` at `1440px` (desktop nav) and `375px` (mobile `<details>` drawer) across all three surfaces; GATE 1 sign-off.
+2. Wire the Cloudflare Pages CI/CD pipeline (build command, output dir `./dist`, Node version, preview/production deploy) consistent with `wrangler.jsonc`.
+3. Keep the mandatory verification gate green (`check` / `build` / `lint` / `format:check`).
 
 ## 5. Open Items / Watchlist
 
-- `src/pages/index.astro` is still the starter placeholder and will be replaced by the real bilingual home page in a later block.
-- `README.md` is still the Astro starter readme; docs cleanup is scheduled for a later block.
-- `site` URL in `astro.config.mjs` is the production placeholder and may move to env-driven config later.
+- Mobile drawer uses native `<details>` (0 KB JS); `aria-label` stays `menuOpen` — a `menuOpen`→`menuClose` swap is a Phase 3 enhancement.
+- Footer cookie control is a semantic `<button data-open-cookie-settings>` placeholder, inert until Phase 3 consent logic.
+- `site` URL in `astro.config.mjs` is the production placeholder; keep CI/CD `--site`/env config aligned.
+- `README.md` is still the Astro starter readme; docs cleanup is a later block.

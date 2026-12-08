@@ -1,0 +1,31 @@
+---
+interface Props {
+  variant?: 'tech' | 'category' | 'price';
+  surface: 'dark' | 'light';
+  class?: string;
+}
+
+const { variant = 'tech', surface, class: className } = Astro.props;
+
+const base =
+  'inline-flex items-center rounded-sm border px-2.5 py-1 font-mono text-xs tracking-wider tabular-nums';
+
+const surfaceVariants: Record<Props['surface'], Record<NonNullable<Props['variant']>, string>> = {
+  dark: {
+    tech: 'border-dark-border bg-dark-surface text-dark-accent-mint',
+    category: 'border-dark-border bg-dark-surface text-dark-accent-violet',
+    price: 'border-dark-border bg-dark-surface text-dark-text-primary',
+  },
+  light: {
+    tech: 'border-light-border bg-light-card text-light-accent-mint',
+    category: 'border-light-border bg-light-card text-light-accent-violet',
+    price: 'border-light-border bg-light-card text-light-text-primary',
+  },
+};
+
+const variantClasses = surfaceVariants[surface][variant];
+---
+
+<span class:list={[base, variantClasses, className]}>
+  <slot />
+</span>

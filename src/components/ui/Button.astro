@@ -1,0 +1,66 @@
+---
+interface Props {
+  variant?: 'primary' | 'secondary' | 'ghost';
+  surface: 'dark' | 'light';
+  href?: string;
+  type?: 'button' | 'submit' | 'reset';
+  size?: 'md' | 'lg';
+  class?: string;
+  ariaLabel?: string;
+}
+
+const {
+  variant = 'primary',
+  surface,
+  href,
+  type,
+  size = 'md',
+  class: className,
+  ariaLabel,
+} = Astro.props;
+
+const base =
+  'inline-flex min-h-[44px] cursor-pointer select-none items-center justify-center gap-2 rounded-md font-semibold transition-colors duration-200';
+
+const surfaceVariants: Record<Props['surface'], Record<NonNullable<Props['variant']>, string>> = {
+  dark: {
+    primary:
+      'bg-dark-cta-bg text-dark-cta-text hover:bg-dark-cta-hover focus-visible:outline-dark-cta-bg',
+    secondary:
+      'border border-dark-accent-mint/50 bg-dark-surface text-dark-accent-mint hover:border-dark-accent-mint focus-visible:outline-dark-accent-mint',
+    ghost:
+      'text-dark-accent-mint underline-offset-4 hover:text-dark-text-primary hover:underline focus-visible:outline-dark-accent-mint',
+  },
+  light: {
+    primary:
+      'bg-light-cta-bg text-light-cta-text hover:bg-light-cta-hover focus-visible:outline-light-cta-bg',
+    secondary:
+      'border border-light-text-primary/25 bg-light-card text-light-text-primary hover:border-light-cta-bg hover:text-light-cta-bg focus-visible:outline-light-cta-bg',
+    ghost:
+      'text-light-cta-bg underline-offset-4 hover:text-light-cta-hover hover:underline focus-visible:outline-light-cta-bg',
+  },
+};
+
+const variantClasses = surfaceVariants[surface][variant];
+
+const sizes: Record<NonNullable<Props['size']>, string> = {
+  md: 'px-5 text-sm md:text-base',
+  lg: 'min-h-[52px] px-7 text-base md:text-lg',
+};
+
+const sizeClasses = sizes[size];
+---
+
+{href ? (
+  <a href={href} class:list={[base, variantClasses, sizeClasses, className]} aria-label={ariaLabel}>
+    <slot />
+  </a>
+) : (
+  <button
+    type={type ?? 'button'}
+    class:list={[base, variantClasses, sizeClasses, className]}
+    aria-label={ariaLabel}
+  >
+    <slot />
+  </button>
+)}

@@ -1,0 +1,93 @@
+---
+import { getLocalizedPath, type Locale } from '@i18n/routes';
+import { useTranslations } from '@i18n/utils';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = useTranslations(locale);
+
+const navItems: Array<{ label: string; href: string }> = [
+  { label: t.nav.services, href: getLocalizedPath(locale, 'services') },
+  { label: t.nav.projects, href: getLocalizedPath(locale, 'projects') },
+  { label: t.nav.architecture, href: getLocalizedPath(locale, 'architecture') },
+  { label: t.nav.about, href: getLocalizedPath(locale, 'about') },
+  { label: t.nav.contact, href: getLocalizedPath(locale, 'contact') },
+];
+
+const impressumHref = getLocalizedPath(locale, 'impressum');
+const datenschutzHref = getLocalizedPath(locale, 'datenschutz');
+
+const linkBase = 'inline-flex min-h-[44px] items-center text-sm transition-colors duration-200';
+---
+
+<footer class="border-t border-dark-border bg-dark-base text-dark-text-primary">
+  <div class="mx-auto w-full max-w-container px-5 py-14 md:px-8 md:py-16">
+    <div class="grid grid-cols-1 gap-10 md:grid-cols-12">
+      <div class="md:col-span-5">
+        <div class="flex items-center gap-2 font-display text-lg font-bold tracking-tight">
+          <span
+            class="inline-block h-2.5 w-2.5 rounded-full bg-dark-cta-bg"
+            aria-hidden="true"
+          ></span>
+          {t.meta.siteName}
+        </div>
+        <p class="mt-4 max-w-sm text-dark-text-secondary">{t.footer.tagline}</p>
+        <p class="mt-4 inline-flex min-h-[32px] items-center rounded-sm border border-dark-border px-2.5 py-1 font-mono text-xs tracking-wider text-dark-accent-mint tabular-nums">
+          {t.hero.trustSignals[2]}
+        </p>
+      </div>
+
+      <div class="md:col-span-4">
+        <h2 class="font-display text-sm font-semibold uppercase tracking-wider text-dark-text-secondary">
+          {t.footer.navigationHeading}
+        </h2>
+        <nav aria-label={t.footer.navigationHeading} class="mt-2 flex flex-col">
+          {navItems.map((item) => (
+            <a
+              href={item.href}
+              class={`${linkBase} text-dark-text-secondary hover:text-dark-text-primary`}
+            >
+              {item.label}
+            </a>
+          ))}
+        </nav>
+      </div>
+
+      <div class="md:col-span-3">
+        <h2 class="font-display text-sm font-semibold uppercase tracking-wider text-dark-text-secondary">
+          {t.footer.legalHeading}
+        </h2>
+        <div class="mt-2 flex flex-col">
+          <a
+            href={impressumHref}
+            class={`${linkBase} text-dark-text-secondary hover:text-dark-text-primary`}
+          >
+            {t.footer.impressum}
+          </a>
+          <a
+            href={datenschutzHref}
+            class={`${linkBase} text-dark-text-secondary hover:text-dark-text-primary`}
+          >
+            {t.footer.privacy}
+          </a>
+          <button
+            type="button"
+            data-open-cookie-settings
+            class="inline-flex min-h-[44px] items-center text-left text-sm text-dark-text-secondary transition-colors duration-200 hover:text-dark-accent-mint"
+          >
+            {t.footer.cookieSettings}
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="mt-12 border-t border-dark-border pt-6">
+      <p class="text-sm text-dark-text-secondary">
+        © 2026 {t.meta.siteName} · {t.footer.rightsReserved}
+      </p>
+    </div>
+  </div>
+</footer>

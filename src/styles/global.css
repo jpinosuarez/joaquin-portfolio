@@ -1,1 +1,114 @@
 @import 'tailwindcss';
+@import '@fontsource/plus-jakarta-sans/600.css';
+@import '@fontsource/plus-jakarta-sans/700.css';
+@import '@fontsource/plus-jakarta-sans/800.css';
+@import '@fontsource/mulish/400.css';
+@import '@fontsource/mulish/500.css';
+@import '@fontsource/mulish/600.css';
+@import '@fontsource/jetbrains-mono/400.css';
+@import '@fontsource/jetbrains-mono/500.css';
+
+@theme {
+  /* Dark Obsidian surface */
+  --color-dark-base: #0a0b14;
+  --color-dark-surface: #0e101f;
+  --color-dark-indigo: #14034b;
+  --color-dark-border: #232642;
+  --color-dark-text-primary: #ffffff;
+  --color-dark-text-secondary: #c5cbe3;
+  --color-dark-cta-bg: #c6ff33;
+  --color-dark-cta-hover: #d4ff66;
+  --color-dark-cta-text: #000000;
+  --color-dark-accent-mint: #7ce8b4;
+  --color-dark-accent-violet: #a77bff;
+
+  /* Light editorial surface */
+  --color-light-base: #f7faf8;
+  --color-light-card: #fffdfd;
+  --color-light-mint: #dee7e0;
+  --color-light-border: #cfd8d3;
+  --color-light-text-primary: #14034b;
+  --color-light-text-secondary: #4b5168;
+  --color-light-cta-bg: #1129d3;
+  --color-light-cta-hover: #0c1fa8;
+  --color-light-cta-text: #ffffff;
+  --color-light-accent-violet: #7d39eb;
+  --color-light-accent-green: #3d6600;
+  --color-light-accent-mint: #006b4f;
+
+  /* Colorblind-safe DataViz */
+  --color-viz-dark-1: #c6ff33;
+  --color-viz-dark-2: #38e1ff;
+  --color-viz-dark-3: #a77bff;
+  --color-viz-dark-4: #ff6b8a;
+  --color-viz-dark-5: #8f96b2;
+  --color-viz-light-1: #1129d3;
+  --color-viz-light-2: #007a5e;
+  --color-viz-light-3: #7d39eb;
+  --color-viz-light-4: #c83e5b;
+  --color-viz-light-5: #5b637a;
+
+  /* Typography */
+  --font-display: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+  --font-sans: 'Mulish', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+
+  /* Radii & container */
+  --radius-sm: 0.375rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;
+  --radius-xl: 1rem;
+  --spacing-container: 75rem;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-display);
+  }
+
+  /* Numeric metrics: JetBrains Mono digits never shift width. */
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  /*
+   * High-contrast focus ring. The color inherits the element's text color, so the
+   * ring is always readable on whichever surface the element sits. Button and
+   * Badge override it with surface-specific accents via focus-visible:outline-*.
+   */
+  :focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+  }
+
+  /* Reduced motion: disable smooth scroll, animations and transitions. */
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}

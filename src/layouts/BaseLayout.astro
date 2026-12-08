@@ -1,0 +1,66 @@
+---
+import '@styles/global.css';
+import Footer from '@components/sections/Footer.astro';
+import Navbar from '@components/sections/Navbar.astro';
+import { getAlternateLinks, type Locale, type RouteKey } from '@i18n/routes';
+import { buildPageTitle, useTranslations } from '@i18n/utils';
+
+interface Props {
+  locale: Locale;
+  routeKey: RouteKey;
+  title: string;
+  description?: string;
+  slug?: string;
+  noindex?: boolean;
+}
+
+const { locale, routeKey, title, description, slug, noindex = false } = Astro.props;
+
+const t = useTranslations(locale);
+const pageTitle = buildPageTitle(title, t.meta.siteName);
+const metaDescription = description ?? t.meta.defaultDescription;
+const alternates = getAlternateLinks(
+  Astro.site?.toString() ?? 'https://joaquinpinosuarez.com',
+  routeKey,
+  slug,
+  locale,
+);
+const ogLocale = locale === 'de' ? 'de_DE' : 'en_US';
+---
+
+<!doctype html>
+<html lang={locale}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={metaDescription} />
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="canonical" href={alternates.canonical} />
+    <link rel="alternate" hreflang="en" href={alternates.en} />
+    <link rel="alternate" hreflang="de-DE" href={alternates.de} />
+    <link rel="alternate" hreflang="x-default" href={alternates.xDefault} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={metaDescription} />
+    <meta property="og:url" content={alternates.canonical} />
+    <meta property="og:locale" content={ogLocale} />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={pageTitle} />
+    <meta name="twitter:description" content={metaDescription} />
+  </head>
+  <body class="flex min-h-screen flex-col bg-dark-base antialiased">
+    <a
+      href="#main-content"
+      class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-dark-cta-bg focus:px-4 focus:py-2 focus:font-semibold focus:text-dark-cta-text"
+    >
+      {t.meta.skipToContent}
+    </a>
+    <Navbar locale={locale} routeKey={routeKey} slug={slug} />
+    <main id="main-content" class="flex-1">
+      <slot />
+    </main>
+    <Footer locale={locale} />
+  </body>
+</html>

@@ -1,0 +1,337 @@
+import type { Dictionary } from '@i18n/en';
+
+/**
+ * German dictionary — German locale (served at `/de/`).
+ *
+ * `satisfies Dictionary` asserts this object against the English source of truth,
+ * so a missing or mistyped key fails type-check/build. Copy uses professional
+ * Berlin startup / business German in the "Du" register.
+ */
+export const de = {
+  meta: {
+    siteName: 'Joaquín Pino Suárez',
+    defaultDescription:
+      'Conversion-fokussierte Websites und datenschutzfreundliche Business-Analytics für Freelancer, lokale Unternehmen und Startups in Berlin.',
+    skipToContent: 'Zum Hauptinhalt springen',
+  },
+  nav: {
+    services: 'Leistungen',
+    projects: 'Projekte',
+    architecture: 'Architektur',
+    about: 'Über mich',
+    contact: 'Kontakt',
+    ctaPrimary: '20-Min. Gespräch buchen',
+    menuOpen: 'Menü öffnen',
+    menuClose: 'Menü schließen',
+    languageLabel: 'Sprache',
+  },
+  footer: {
+    tagline: 'Conversion-fokussierte Websites & Business-Analytics in Berlin.',
+    navigationHeading: 'Navigation',
+    legalHeading: 'Rechtliches',
+    impressum: 'Impressum',
+    privacy: 'Datenschutzerklärung',
+    cookieSettings: 'Privatsphäre & Cookie-Einstellungen',
+    rightsReserved: 'Alle Rechte vorbehalten.',
+  },
+  hero: {
+    eyebrow: 'BERLIN · WEBDESIGN & BUSINESS ANALYTICS',
+    headline:
+      'Websites & Daten, die dir Kunden bringen – klar, schnell und auf Anfragen optimiert.',
+    subheadline:
+      'Ich helfe Freelancern, lokalen Unternehmen und Startups in Berlin, aus Besuchern Buchungen und Anfragen zu machen – mit klarem Webdesign und verständlichen, umsetzbaren Geschäftsdaten.',
+    ctaPrimary: 'Kostenloses 20-Min. Gespräch',
+    ctaSecondary: 'Projekte ansehen',
+    trustCardTitle: 'Warum Kund:innen mit mir arbeiten',
+    trustSignals: [
+      'Schnell & Mobile-First',
+      'Datenschutzfreundlich von Haus aus',
+      'Berlin · EN / DE / ES',
+    ],
+    trustStrip:
+      'Sitz in Berlin (EN / DE / ES) · Schnell & mobile-first · Datenschutzfreundlich von Haus aus · 100 % Code-Eigentum',
+  },
+  dualRouter: {
+    heading: 'Wie kann ich dir heute helfen?',
+    businessCard: {
+      badge: 'Für dein Unternehmen',
+      title: 'Eine Website, die Besucher zu Kund:innen macht',
+      description:
+        'Für Freelancer, lokale Unternehmen und Startups, die eine schnelle, glaubwürdige Website mit klarem Angebot und transparenten Preisen brauchen.',
+      highlights: [
+        'Conversion-fokussiertes Design und Copy',
+        'Core Web Vitals und Performance',
+        'Transparente Preise mit festem Umfang',
+      ],
+      ctaLabel: 'Website-Leistungen ansehen',
+    },
+    techCard: {
+      badge: 'Für Tech- & Data-Teams',
+      title: 'Analytics und Engineering, auf das du dich verlassen kannst',
+      description:
+        'Für Tech- und Data-Hiring-Teams, die Belege für produktionsreife Frontend-Arbeit und datenschutzfreundliche Analytics-Tiefe wollen.',
+      highlights: [
+        'Datenschutzfreundliche, EU-gehostete Analytics',
+        'Dashboards, die Entscheidungen treiben',
+        'Barrierefreier, wartbarer Frontend-Code',
+      ],
+      ctaLabel: 'Die technische Arbeit ansehen',
+    },
+  },
+  services: {
+    header: {
+      eyebrow: 'LEISTUNGEN',
+      title: 'Klarer Umfang, klare Ergebnisse, transparente Preise',
+      subtitle:
+        'Wähle die Unterstützung, die du gerade brauchst – von einem fokussierten Audit bis zum kompletten Conversion-Aufbau und laufender Betreuung. Kein Agentur-Overhead, kein Fachjargon.',
+    },
+    packages: [
+      {
+        number: '#1',
+        title: 'Website-UX-, Speed- & Analytics-Check',
+        price: 'Ab 590 € netto',
+        scope:
+          'Ein Audit mit festem Umfang für eine bestehende Website: UX-Reibung, Core Web Vitals, Barrierefreiheit und Analytics-Bereitschaft.',
+        deliverables: [
+          'Priorisierter UX-Reibungsbericht mit Screenshots',
+          'Core Web Vitals (LCP, INP, CLS) messen und beheben',
+          'Kurz-Scan zur Barrierefreiheit (WCAG 2.1 AA) mit Maßnahmenliste',
+          'Prüfung der Analytics-Bereitschaft (datenschutzfreundliches Setup)',
+          'Ein 45-minütiger Walkthrough-Call',
+        ],
+        timeline: 'Lieferung innerhalb von 5–7 Werktagen',
+        exclusions:
+          'Ohne Umsetzung und ohne Rechtsberatung; technische Datenschutzmaßnahmen werden beschrieben, nicht rechtlich zertifiziert.',
+      },
+      {
+        number: '#2',
+        title: 'Conversion-Webdesign + Analytics',
+        price: 'Ab 1.900 € netto',
+        scope:
+          'Eine schnelle, barrierefreie Website in Editorial-Qualität, die auf Anfragen ausgelegt ist – mit Analytics von Anfang an.',
+        deliverables: [
+          'Astro/Tailwind Design und Build (mobile-first)',
+          'Klare Angebots- und Preisstruktur',
+          'Datenschutzfreundliches Analytics-Setup (Opt-in)',
+          'SEO-Grundlagen und strukturierte Metadaten',
+          'Deployment auf Cloudflare Pages',
+        ],
+        timeline: 'In der Regel 2–4 Wochen',
+        exclusions:
+          'Ohne Langtext-Copywriting und ohne Rechtsberatung; die Datenschutz-Umsetzung wird dokumentiert, nicht rechtlich zertifiziert.',
+      },
+      {
+        number: '#3',
+        title: 'Business-Dashboards & datenschutzfreundliche Analytics',
+        price: 'Ab 1.200 € netto',
+        scope:
+          'Verwandle Traffic in Entscheidungen – mit einem datenschutzfreundlichen Mess-Setup und einem klaren Business-Dashboard.',
+        deliverables: [
+          'Events und Funnel definieren',
+          'EU-gehostete, cookiefreie Analytics-Konfiguration',
+          'Business-Dashboard (Traffic, Conversions, Retention)',
+          'Dokumentation von Dienstleistern und Datenstandort',
+          'Übergabe-Session für dein Team',
+        ],
+        timeline: 'In der Regel 1–2 Wochen',
+        exclusions:
+          'Ohne formelles DSGVO-Audit und ohne rechtliche Prüfung; nur Dokumentation der technischen Maßnahmen.',
+      },
+      {
+        number: '#4',
+        title: 'Monatliche Website-Betreuung & Conversion-Retainer',
+        price: 'Ab 290 € netto / Monat',
+        scope:
+          'Laufende Betreuung, damit deine Website schnell, sicher und besser wird – gemessen an klaren Conversion-Zielen.',
+        deliverables: [
+          'Monatliche Performance- und Uptime-Checks',
+          'Kleine UI- und Copy-Verbesserungen',
+          'Analytics-Review mit umsetzbaren Hinweisen',
+          'Abhängigkeits- und Sicherheitsupdates',
+          'Eine kurze monatliche Zusammenfassung',
+        ],
+        timeline: 'Laufend, monatlich kündbar',
+        exclusions:
+          'Ohne große Feature-Builds und ohne Rechtsberatung; größere Arbeiten werden separat angeboten.',
+      },
+    ],
+    process: {
+      heading: 'Ein einfacher, planbarer Ablauf',
+      steps: [
+        {
+          title: 'Kennenlerngespräch',
+          description:
+            'Ein kostenloses 20-Minuten-Gespräch, um Ziele, Zielgruppe und Rahmenbedingungen zu verstehen.',
+        },
+        {
+          title: 'Klares Angebot',
+          description:
+            'Fester Umfang, Zeitplan und Preis – keine versteckten Kosten, keine vagen Leistungen.',
+        },
+        {
+          title: 'Design & Umsetzung',
+          description:
+            'Mobile-first Design und Build mit regelmäßigen Checkpoints – ohne Überraschungen.',
+        },
+        {
+          title: 'Launch & Messen',
+          description:
+            'Deployment, datenschutzfreundliches Analytics und die Bestätigung der Zahlen, die zählen.',
+        },
+        {
+          title: 'Verbessern',
+          description:
+            'Ergebnisse prüfen und die Details verbessern, die Buchungen und Anfragen bringen.',
+        },
+      ],
+    },
+    faq: {
+      heading: 'Häufige Fragen',
+      items: [
+        {
+          question: 'Bietest du rechtssicheren Datenschutz oder ein DSGVO-Audit?',
+          answer:
+            'Nein. Ich setze datenschutzfreundliche technische Maßnahmen um und dokumentiere sie (zum Beispiel EU-gehostete, cookiefreie Analytics), aber ich biete keine formelle Rechtsberatung und kein DSGVO-Audit an. Lass rechtliche Fragen von einer Anwältin oder einem Anwalt prüfen – das ist keine Rechtsberatung.',
+        },
+        {
+          question: 'Wie schnell wird meine Website?',
+          answer:
+            'Geschwindigkeit ist ein Kernziel, kein Nachgedanke. Ich messe Core Web Vitals vorher und nachher und strebe schnelle, mobile-first Performance an – mit selbst gehosteten Fonts und minimalem JavaScript.',
+        },
+        {
+          question: 'Arbeitest du auch mit bestehenden Websites?',
+          answer:
+            'Ja. Viele Projekte starten mit einem Audit der bestehenden Website (Paket #1), gefolgt von gezielten Fixes oder einem fokussierten Rebuild – je nachdem, was deine Zahlen bewegt.',
+        },
+        {
+          question: 'In welchen Sprachen arbeitest du?',
+          answer:
+            'Ich arbeite auf Deutsch, Englisch und Spanisch. Deine Website kann zweisprachig (EN/DE) sein, mit sorgfältiger Copy in jeder Sprache.',
+        },
+      ],
+    },
+  },
+  projects: {
+    header: {
+      eyebrow: 'PROJEKTE',
+      title: 'Echte Projekte, echte Ergebnisse',
+      subtitle:
+        'Eine Auswahl an Arbeiten aus Conversion-Webdesign, datenschutzfreundlichem Tracking und Business-Analytics – ehrlich beschrieben, ohne übertriebene Versprechen.',
+    },
+    filterLabels: {
+      all: 'Alle',
+      web_cro: 'Web / CRO',
+      tracking_dsgvo: 'Tracking (Datenschutz)',
+      data_analytics: 'Data & Analytics',
+    },
+    viewCaseLabel: 'Fallstudie ansehen',
+    backToProjectsLabel: 'Zurück zu allen Projekten',
+    blockHeadings: {
+      summary: 'Zusammenfassung',
+      context: 'Kontext & Ausgangslage',
+      architecture: 'Architektur & Abwägungen',
+      artifacts: 'Nachprüfbare Artefakte',
+      impact: 'Ergebnis & Nächste Schritte',
+    },
+  },
+  architecture: {
+    header: {
+      eyebrow: 'ARCHITEKTUR',
+      title: 'Die Technik hinter dieser Website',
+      subtitle:
+        'Diese Website ist ihre eigene Fallstudie: statisch, barrierefrei und von Haus aus datenschutzfreundlich. So ist sie gebaut und gemessen.',
+    },
+    metrics: [
+      { value: '0 KB', label: 'Core-JavaScript' },
+      { value: '100 %', label: 'Selbst gehostete Fonts' },
+      { value: 'EU / Frankfurt', label: 'Standort der Analytics-Daten' },
+    ],
+    sections: [
+      {
+        title: 'Statisch aufgebaut, schnell ausgeliefert',
+        body: 'Mit Astro als statische Website gebaut und auf Cloudflare Pages bereitgestellt: Seiten werden als vorgerendertes HTML ausgeliefert, ohne clientseitiges Data-Fetching und ohne Framework-Runtime im Kern.',
+      },
+      {
+        title: 'Selbst gehostete Fonts',
+        body: 'Alle Fonts sind selbst gehostet und werden von derselben Domain ausgeliefert – keine Anfragen an Drittanbieter-Font- oder CDN-Hosts. Das schützt die Privatsphäre und hält die Ladezeiten kurz.',
+      },
+      {
+        title: 'Datenschutzfreundliche Analytics',
+        body: 'Analytics ist Opt-in und EU-gehostet (PostHog Cloud EU, Frankfurt am Main). Es lädt nichts und setzt keine Cookies, bis du ausdrücklich zustimmst.',
+      },
+      {
+        title: 'Barrierefreiheit von Anfang an',
+        body: 'Semantische Landmarks, sichtbare Fokus-Stile, Touch-Ziele mit 44×44 px und Unterstützung für reduzierte Bewegung sind eingebaut – angestrebt wird WCAG 2.1 AA, mit AAA, wo ein konformer Token existiert.',
+      },
+    ],
+  },
+  about: {
+    header: {
+      eyebrow: 'ÜBER MICH',
+      title: 'Hi, ich bin Joaquín Pino Suárez',
+      subtitle:
+        'Designer und Entwickler in Berlin – ich verbinde Conversion-Webdesign mit datenschutzfreundlicher Business-Analytics.',
+    },
+    storyParagraphs: [
+      'Ich bin Freelancer in Berlin und arbeite an der Schnittstelle von Webdesign und Business-Analytics. Ich baue schnelle, barrierefreie Websites, die aus Besuchern Buchungen und Anfragen machen – und ich mache die Ergebnisse messbar.',
+      'Mein Hintergrund umfasst Frontend-Arbeit mit Astro und Tailwind, Cloudflare-Edge-Hosting, TypeScript-Tooling und BI-Reporting. So werden Website und Zahlen von Anfang an zusammen gedacht, statt später angeflanscht.',
+      'Ich arbeite in klarer Sprache, mit festem Umfang und transparenten Preisen. Kein Agentur-Overhead, kein Fachjargon und keine Angst-Macherei – sondern ein klarer Plan, damit dein Business wächst.',
+    ],
+    downloadCvLabel: 'Tech-CV herunterladen (PDF)',
+    downloadPortfolioLabel: '3-Min-Portfolio herunterladen (PDF)',
+    spanishNote:
+      '¿Hablas español? Ich arbeite auch mit spanischsprachigen Gründer:innen in Berlin und mit DACH-LATAM-Unternehmen zusammen, die einen zweisprachigen, datenschutzfreundlichen Auftritt wollen. Ein Gespräch auf Spanisch ist jederzeit möglich.',
+    experienceHeading: 'Erfahrung',
+    credentialsHeading: 'Qualifikationen',
+  },
+  contact: {
+    header: {
+      title: 'Lass uns über dein Projekt sprechen',
+      subtitle:
+        'Erzähl mir kurz von deinem Ziel und Budget. Ein kurzes 20-Minuten-Gespräch ist oft der schnellste Weg zu prüfen, ob wir zusammenpassen.',
+    },
+    formLabels: {
+      intentLabel: 'Was brauchst du?',
+      intentOptions: [
+        'Website-UX-, Speed- & Analytics-Check',
+        'Conversion-Webdesign + Analytics',
+        'Business-Dashboards & datenschutzfreundliche Analytics',
+        'Monatliche Website-Betreuung & Conversion-Retainer',
+      ],
+      budgetLabel: 'Budgetrahmen',
+      budgetOptions: [
+        '< 1.500 €',
+        '1.500 – 3.500 €',
+        '3.500 €+',
+        'Nicht zutreffend (Anstellung / Beratung)',
+      ],
+      nameLabel: 'Dein Name',
+      emailLabel: 'E-Mail-Adresse',
+      messageLabel: 'Zu deinem Projekt',
+      privacyConsentLabel:
+        'Ich bin einverstanden, dass meine Angaben zur Bearbeitung meiner Anfrage verwendet werden. Vor meiner Zustimmung werden keine Analytics geladen und keine Cookies gesetzt.',
+      submitLabel: 'Nachricht senden',
+    },
+    calCard: {
+      heading: 'Lieber direkt buchen?',
+      description:
+        'Du kannst ein kostenloses 20-Minuten-Gespräch buchen. Der Buchungslink öffnet einen externen Dienst und lädt keine Cookies von Drittanbietern, bevor du klickst.',
+      ctaLabel: 'Buchungskalender öffnen',
+      directEmailLabel: 'Oder schreib mir direkt eine E-Mail',
+    },
+  },
+  consentBanner: {
+    message:
+      'Diese Website nutzt datenschutzfreundliche Analytics (PostHog Cloud EU, Frankfurt am Main). Wir speichern keine IP-Adressen und setzen standardmäßig 0 Cookies – Analytics läuft nur, wenn du zustimmst.',
+    acceptLabel: 'Analytics akzeptieren',
+    declineLabel: 'Ablehnen',
+  },
+  legal: {
+    impressumTitle: 'Impressum',
+    impressumIntro: 'Angaben gemäß § 5 DDG (Digitale-Dienste-Gesetz)',
+    civilName: 'Dante Joaquín Pino Suárez',
+    brandNote: 'Öffentlicher Auftritt: Joaquín Pino Suárez',
+    privacyTitle: 'Datenschutzerklärung',
+    privacyIntro: 'Übersicht der Datenverarbeitung gemäß Art. 13 DSGVO und § 25 TDDDG',
+  },
+} satisfies Dictionary;

@@ -1,0 +1,24 @@
+---
+interface Props {
+  surface: 'dark' | 'light' | 'mint';
+  id?: string;
+  padding?: 'default' | 'compact';
+  class?: string;
+}
+
+const { surface, id, padding = 'default', class: className } = Astro.props;
+
+const surfaceClass: Record<Props['surface'], string> = {
+  dark: 'bg-dark-base text-dark-text-primary',
+  light: 'bg-light-base text-light-text-primary',
+  mint: 'bg-light-mint text-light-text-primary',
+};
+
+const paddingClass = padding === 'compact' ? 'py-12 md:py-16' : 'py-16 md:py-24';
+---
+
+<section id={id} class:list={[surfaceClass[surface], paddingClass, className]}>
+  <div class="mx-auto w-full max-w-container px-5 md:px-8">
+    <slot />
+  </div>
+</section>

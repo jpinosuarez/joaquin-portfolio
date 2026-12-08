@@ -1,0 +1,133 @@
+---
+import Button from '@components/ui/Button.astro';
+import LanguageSwitcher from '@components/ui/LanguageSwitcher.astro';
+import { getLocalizedPath, type Locale, type RouteKey } from '@i18n/routes';
+import { useTranslations } from '@i18n/utils';
+
+interface Props {
+  locale: Locale;
+  routeKey: RouteKey;
+  slug?: string;
+}
+
+const { locale, routeKey, slug } = Astro.props;
+const t = useTranslations(locale);
+
+const homeHref = getLocalizedPath(locale, 'home');
+const contactHref = getLocalizedPath(locale, 'contact');
+
+const navItems: Array<{ key: RouteKey; label: string; href: string }> = [
+  { key: 'services', label: t.nav.services, href: getLocalizedPath(locale, 'services') },
+  { key: 'projects', label: t.nav.projects, href: getLocalizedPath(locale, 'projects') },
+  {
+    key: 'architecture',
+    label: t.nav.architecture,
+    href: getLocalizedPath(locale, 'architecture'),
+  },
+  { key: 'about', label: t.nav.about, href: getLocalizedPath(locale, 'about') },
+  { key: 'contact', label: t.nav.contact, href: getLocalizedPath(locale, 'contact') },
+];
+
+const desktopLinkBase =
+  'inline-flex min-h-[44px] items-center text-sm font-medium transition-colors duration-200';
+const mobileLinkBase =
+  'flex min-h-[48px] items-center border-b border-dark-border/40 text-base font-medium transition-colors duration-200';
+---
+
+<header class="sticky top-0 z-40 border-b border-dark-border bg-dark-base/95 text-dark-text-primary backdrop-blur-sm">
+  <div class="mx-auto flex h-16 w-full max-w-container items-center justify-between px-5 md:h-20 md:px-8">
+    <a
+      href={homeHref}
+      class="inline-flex min-h-[44px] items-center gap-2 font-display text-lg font-bold tracking-tight"
+    >
+      <span class="inline-block h-2.5 w-2.5 rounded-full bg-dark-cta-bg" aria-hidden="true"></span>
+      {t.meta.siteName}
+    </a>
+
+    <nav aria-label={t.footer.navigationHeading} class="hidden items-center gap-7 md:flex">
+      {navItems.map((item) => (
+        <a
+          href={item.href}
+          aria-current={routeKey === item.key ? 'page' : undefined}
+          class={`${desktopLinkBase} ${
+            routeKey === item.key
+              ? 'text-dark-cta-bg'
+              : 'text-dark-text-secondary hover:text-dark-text-primary'
+          }`}
+        >
+          {item.label}
+        </a>
+      ))}
+    </nav>
+
+    <div class="hidden items-center gap-4 md:flex">
+      <LanguageSwitcher locale={locale} routeKey={routeKey} slug={slug} />
+      <Button variant="primary" surface="dark" size="md" href={contactHref}>
+        {t.nav.ctaPrimary}
+      </Button>
+    </div>
+
+    <div class="flex items-center gap-2 md:hidden">
+      <LanguageSwitcher locale={locale} routeKey={routeKey} slug={slug} />
+      <details class="group">
+        <summary
+          aria-label={t.nav.menuOpen}
+          class="flex min-h-[44px] min-w-[44px] cursor-pointer list-none items-center justify-center rounded-md text-dark-text-primary transition-colors duration-200 hover:text-dark-accent-mint"
+        >
+          <svg
+            class="h-6 w-6 group-open:hidden"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            aria-hidden="true"
+            focusable="false"
+          >
+            <path stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"></path>
+          </svg>
+          <svg
+            class="hidden h-6 w-6 group-open:block"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            aria-hidden="true"
+            focusable="false"
+          >
+            <path stroke-linecap="round" d="M6 6l12 12M18 6L6 18"></path>
+          </svg>
+        </summary>
+        <div class="absolute inset-x-0 top-full border-b border-dark-border bg-dark-surface px-5 py-5 shadow-lg">
+          <nav aria-label={t.footer.navigationHeading} class="flex flex-col">
+            {navItems.map((item) => (
+              <a
+                href={item.href}
+                aria-current={routeKey === item.key ? 'page' : undefined}
+                class={`${mobileLinkBase} ${
+                  routeKey === item.key
+                    ? 'text-dark-cta-bg'
+                    : 'text-dark-text-secondary hover:text-dark-text-primary'
+                }`}
+              >
+                {item.label}
+              </a>
+            ))}
+          </nav>
+          <Button variant="primary" surface="dark" href={contactHref} class="mt-3 w-full">
+            {t.nav.ctaPrimary}
+          </Button>
+        </div>
+      </details>
+    </div>
+  </div>
+</header>
+
+<style>
+  summary {
+    list-style: none;
+  }
+
+  summary::-webkit-details-marker {
+    display: none;
+  }
+</style>
