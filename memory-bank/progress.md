@@ -36,6 +36,12 @@
 
 ## Phase 2 — Content & Case Studies
 
+- ✅ **Positioning alignment — Proposal A** (branch `refactor/positioning-proposal-a`, 2026-12-08)
+  - `.clinerules/03-i18n-copy-legal.md`: added **Single-Purpose Public Positioning (Proposal A)** and the **Geographic Origin Rule** guardrails under Section 3, plus two matching verification items in Section 5. All German legal rules (§ 5 DDG, Art. 13 DSGVO, § 25 TDDDG, _keine Rechtsberatung_ / RDG) preserved verbatim.
+  - `src/i18n/en.ts` + `src/i18n/de.ts`: values-only update — `meta.defaultDescription`, `footer.tagline`, `hero.eyebrow` / `subheadline` / `trustSignals` / `trustStrip`, `dualRouter.businessCard` (Pillar 1 — Websites & Conversion) and `dualRouter.techCard` (Pillar 2 — Tracking & Analytics), `services.header.subtitle`, the three `home.featuredCards[].audienceTag` values, `home.closingSubheadline`, and the fourth `contact.formLabels` intent/budget options. `Dictionary` shape unchanged; no `:innen` colons in the new German copy.
+  - `src/components/sections/HomeSections.astro`: both Band 2 `DualRouteCard` CTAs now route to `getLocalizedPath(locale, 'services')`.
+  - `src/components/sections/Footer.astro`: verified only — Column 1 badge already renders `t.hero.trustSignals[2]`, zero hardcoded strings.
+  - `memory-bank/projectbrief.md` + `memory-bank/productContext.md`: Proposal A (specialist-first, Berlin as base, remote DACH/EU, hiring via CV/LinkedIn → `/projects`, `/architecture`, `/about`) and Proposal C (documented two-site split option) recorded.
 - ✅ **Block 2.1 — Bilingual Home page** (branch `feat/home-page`, completed 2026-12-08)
   - ✅ **2.1A — Home copy extensions & atomic card primitives** (2026-12-08)
     - `src/i18n/en.ts`: exported `HomeFeaturedCard`, `HomeProcessStep`, `HomeStackGroup` interfaces and the full `home` section (Featured Work: Solana del Mar / Glow Studio BI / Project 0 — live architecture; 3 process steps; 3 Production Stack groups; Architecture teaser; Closing CTA). Purely additive — no existing key changed.

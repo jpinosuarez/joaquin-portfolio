@@ -16,6 +16,8 @@ A bilingual personal studio site that doubles as a portfolio, a sales asset, and
 | **Project 1** | **`Solana del Mar`** | Berlin nail studio website    | Conversion-focused local business case: booking flow, service clarity, mobile-first UX, measurable inquiry lift (audience A1)                                     |
 | **Project 2** | **`Glow Studio BI`** | Power BI & retention pipeline | Business analytics case: cohort/retention modelling and a Power BI dashboard that turns booking data into retention decisions (audience A2 and B)                 |
 
+The case studies double as the natural landing points for hiring conversations: recruiters and tech leads arrive via direct CV/LinkedIn links that point at `/projects`, `/architecture` (Project 0), and `/about`. The commercial pages (`/`, `/de/`, `/services`) never advertise a role — see [Proposal A](#71-proposal-a--consultant--specialist-first-active).
+
 ### Deferred to v1.1
 
 - **`BigQuery + dbt` attribution engine** — a full warehouse-side attribution model is explicitly **out of scope for v1**. Do not build, scaffold, or promise it in v1 copy. It is planned for **v1.1**.
@@ -42,6 +44,7 @@ Root (EN) / `/de/` (DE) counterparts for: Home, Services, Projects (with the thr
 6. **Accessible by default.** WCAG 2.1 AA minimum, AAA where tokens allow, 44×44px touch targets, visible focus, reduced-motion support.
 7. **Privacy as a feature.** No cookies, no tracking requests, and no third-party embeds until explicit opt-in — and rejection as easy as acceptance.
 8. **Performance as courtesy.** 0 KB core JavaScript, self-hosted fonts, and fast first paint on mobile connections.
+9. **One public voice.** Home and Services sell the two specialist pillars (Websites & Conversion, Tracking & Business Analytics) only; hiring conversations start from the CV/LinkedIn link, never from a commercial headline.
 
 ## 6. Non-Goals for v1
 
@@ -49,3 +52,22 @@ Root (EN) / `/de/` (DE) counterparts for: Home, Services, Projects (with the thr
 - No blog/content engine beyond the case studies.
 - No A/B testing or behavioural analytics running by default.
 - No `BigQuery + dbt` attribution engine (v1.1).
+
+## 7. Strategic Positioning & Long-Term Option
+
+### 7.1 Proposal A — Consultant / Specialist First (active)
+
+- **What the product is.** A bilingual personal studio site that presents **one specialist/consultant identity** across Home (`/`, `/de/`) and Services (`/services`, `/de/leistungen`), organised around two complementary commercial pillars:
+  1. **Websites & Conversion** — conversion-focused, fast, accessible sites with a clear offer and transparent pricing.
+  2. **Privacy-Friendly Tracking & Business Analytics** — EU-hosted, cookieless-first measurement plus Power BI / Looker Studio dashboards that turn traffic into decisions.
+- **How Home expresses it.** The Hero, the DualRouter cards, and the Closing CTA sell those pillars only. Both DualRouter cards point at the Services route because they describe the two service pillars, not two audiences.
+- **How hiring is served.** Tech hiring managers are addressed organically: direct CV/LinkedIn links land on `/projects`, `/architecture` (Project 0), and `/about`. No full-time-employment pitch appears in Home or Services copy.
+- **Where Berlin sits.** Berlin is the operating base and German-compliance trust signal (_"Based in Berlin · Remote across DACH & EU"_), never a restriction on who can buy: DACH/EU remote clients are explicitly included in every commercial headline, service description, and meta description.
+
+### 7.2 Proposal C — Two-Site Split (documented option, not built)
+
+- Splitting into **two independent domains/sites** is a documented long-term option, deliberately **not** implemented in v1. It becomes relevant only if:
+  - a **full-time tech role is accepted later**, separating the commercial studio site from the personal engineering portfolio, or
+  - a **dedicated web-studio brand scales independently** from the personal analytics/engineering identity.
+- Keeping one domain for v1 preserves consolidated search authority, the 0 €/month cost target, and the cross-reinforcement between the two pillars.
+- The technical seam for a future split already exists: `src/i18n/routes.ts` (1-to-1 route map) and the shared `Dictionary` shape let a second site reuse the same typed contract with a reduced route map.

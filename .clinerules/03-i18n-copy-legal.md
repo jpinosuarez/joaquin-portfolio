@@ -28,6 +28,8 @@
 - Tone: plain language, concrete outcomes (faster site, clearer offer, measurable conversions), no jargon walls, no fear-based urgency, no "SEO domination" style claims.
 - **Never offer or promise formal legal advice or legal GDPR audits.** This is _keine Rechtsberatung_ — the German Legal Services Act (**RDG**) reserves legal advice to lawyers. Copy may describe privacy-friendly implementation and documentation of technical measures; it must not present results as legal certification, legal review, or legal compliance sign-off.
 - Never promise specific rankings, revenue figures, or guaranteed conversion percentages.
+- **Single-Purpose Public Positioning (Proposal A):** Home (`/` and `/de/`) and `/services` must maintain a single specialist/consultant voice—never pitch full-time employment in the Hero, DualRouter cards, or Closing CTA. Tech hiring managers are addressed organically via `/projects`, `/architecture`, and `/about`.
+- **Geographic Origin Rule:** Never restrict the commercial offer to _"in Berlin"_ in headlines, meta descriptions, or service descriptions; frame Berlin strictly as the operating base (_"Based in Berlin · Remote across DACH & EU"_) and as a German-compliance trust signal.
 
 ## 4. German Legal Accuracy
 
@@ -54,6 +56,8 @@
 - [ ] `routes.ts` provides a 1-to-1 EN↔DE route mapping used by nav and language switch.
 - [ ] Reciprocal `hreflang` + `x-default` emitted on both locales.
 - [ ] Hero/Route A copy is approachable, outcome-focused, and free of guaranteed claims.
+- [ ] Home (`/`, `/de/`) and `/services` keep a single specialist/consultant voice; no full-time-employment pitch in the Hero, DualRouter, or Closing CTA (Proposal A).
+- [ ] No commercial offer is restricted to _"in Berlin"_; Berlin appears only as the operating base / trust signal (Geographic Origin Rule).
 - [ ] No legal advice or GDPR-audit promise anywhere (_keine Rechtsberatung_, RDG).
 - [ ] `/impressum` cites **§ 5 DDG** only, shows the full civil name, and has no TMG or EU-OS references.
 - [ ] `/datenschutz` cites **Art. 13 DSGVO** + **§ 25 TDDDG** with 0 cookies / 0 PostHog requests before opt-in.

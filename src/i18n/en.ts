@@ -192,7 +192,7 @@ export const en: Dictionary = {
   meta: {
     siteName: 'Joaquín Pino Suárez',
     defaultDescription:
-      'Conversion-focused websites and privacy-friendly business analytics for freelancers, local businesses, and startups in Berlin.',
+      'Conversion-focused websites, privacy-friendly tracking, and business analytics — based in Berlin, working across DACH & EU.',
     skipToContent: 'Skip to main content',
   },
   nav: {
@@ -207,7 +207,8 @@ export const en: Dictionary = {
     languageLabel: 'Language',
   },
   footer: {
-    tagline: 'Conversion-focused websites & business analytics in Berlin.',
+    tagline:
+      'Conversion-focused websites & business analytics — based in Berlin, working across DACH & EU.',
     navigationHeading: 'Navigation',
     legalHeading: 'Legal',
     impressum: 'Legal Notice (Impressum)',
@@ -216,16 +217,20 @@ export const en: Dictionary = {
     rightsReserved: 'All rights reserved.',
   },
   hero: {
-    eyebrow: 'BERLIN · WEB DESIGN & BUSINESS ANALYTICS',
+    eyebrow: 'WEB DESIGN & BUSINESS ANALYTICS',
     headline: 'Websites & Data that bring you clients — clear, fast, and built to convert.',
     subheadline:
-      'I help freelancers, local businesses, and startups in Berlin turn visitors into bookings and leads—combining clean web design with clear, actionable business data.',
+      'I help founders, independent businesses, and digital teams turn visitors into bookings and leads—combining clean web design with clear, actionable business data.',
     ctaPrimary: 'Book a free 20-min call',
     ctaSecondary: 'Explore real projects',
     trustCardTitle: 'Why clients work with me',
-    trustSignals: ['Fast & Mobile-First', 'Privacy-Friendly by Default', 'Berlin · EN / DE / ES'],
+    trustSignals: [
+      'Fast & Mobile-First',
+      'Privacy-Friendly by Default',
+      'Based in Berlin · EN / DE / ES',
+    ],
     trustStrip:
-      'Based in Berlin (EN / DE / ES) · Fast & mobile-first · Privacy-friendly by default · 100 % code ownership',
+      'Based in Berlin · Remote across DACH & EU (EN / DE / ES) · Fast & mobile-first · 100 % code ownership',
   },
   home: {
     featuredHeading: 'Featured Work',
@@ -237,7 +242,7 @@ export const en: Dictionary = {
         id: 'solana-del-mar',
         badge: 'Web / CRO',
         title: 'Solana del Mar — conversion site & booking router',
-        audienceTag: 'For solo freelancers & local businesses',
+        audienceTag: 'For solo founders & local businesses',
         summary:
           'A bilingual Astro 7 conversion site with an anti-drop-off booking router for a Berlin nail artist across two studios in Charlottenburg and Prenzlauer Berg.',
         metrics: ['2 studios', 'EN / DE', '0 KB core JS'],
@@ -249,7 +254,7 @@ export const en: Dictionary = {
         id: 'glow-studio-bi',
         badge: 'Data & Analytics',
         title: 'Glow Studio BI — retention analytics pipeline',
-        audienceTag: 'For data teams',
+        audienceTag: 'For growing companies & data teams',
         summary:
           'An end-to-end Power BI & retention analytics pipeline that turns raw booking and POS exports into client cohort and rebooking KPIs.',
         metrics: ['Cohort model', 'Power BI dashboard', 'SQL pipeline'],
@@ -261,7 +266,7 @@ export const en: Dictionary = {
         id: 'project-0-architecture',
         badge: 'Open Benchmark',
         title: 'Project 0 — live architecture',
-        audienceTag: 'For tech & data teams',
+        audienceTag: 'For founders & technical teams',
         summary:
           'This site itself, engineered as a verifiable benchmark: 0 KB core JavaScript, self-hosted fonts, and § 25 TDDDG opt-in telemetry with PostHog Cloud EU.',
         metrics: ['0 KB core JS', '100 % self-hosted fonts', 'EU / Frankfurt'],
@@ -315,35 +320,35 @@ export const en: Dictionary = {
     closingEyebrow: 'READY TO START?',
     closingHeadline: 'Let’s turn your website and data into a reliable growth engine.',
     closingSubheadline:
-      'Book a free 20-minute intro call to discuss your website, tracking setup, or analytics role in Berlin.',
+      'Book a free 20-minute intro call to discuss your website, tracking setup, or business analytics.',
     closingPrimaryCta: 'Book a free 20-min call',
     closingSecondaryCta: 'Learn more about my background',
   },
   dualRouter: {
     heading: 'How can I help you today?',
     businessCard: {
-      badge: 'For your business',
-      title: 'A website that turns visitors into clients',
+      badge: 'WEBSITES & CONVERSION',
+      title: 'Need a fast website that turns visitors into clients?',
       description:
-        'For freelancers, local businesses, and startups that need a fast, credible website with a clear offer and transparent pricing.',
+        'For independent studios, local businesses, and growing companies that want a fast, credible website with a clear offer—built to turn visits into bookings and leads.',
       highlights: [
         'Conversion-focused design and copy',
-        'Core Web Vitals performance work',
-        'Transparent, fixed-scope pricing',
+        'Fast, mobile-first performance (Core Web Vitals)',
+        'Bilingual websites (EN / DE)',
       ],
-      ctaLabel: 'See website services',
+      ctaLabel: 'Explore web packages',
     },
     techCard: {
-      badge: 'For tech & data teams',
-      title: 'Analytics and engineering you can act on',
+      badge: 'TRACKING & ANALYTICS',
+      title: 'Want reliable numbers on what actually drives revenue?',
       description:
-        'For tech and data hiring teams that want proof of production-grade front-end work and privacy-friendly analytics depth.',
+        'Privacy-friendly, EU-hosted tracking and clear Power BI / Looker Studio dashboards that turn traffic and customer data into decisions.',
       highlights: [
-        'Privacy-friendly, EU-hosted analytics',
-        'Dashboards that drive decisions',
-        'Accessible, maintainable front-end code',
+        'Privacy-friendly, EU-hosted tracking',
+        'Power BI / Looker Studio dashboards',
+        'Tracking & analytics audits',
       ],
-      ctaLabel: 'See the technical work',
+      ctaLabel: 'See analytics services',
     },
   },
   services: {
@@ -351,7 +356,7 @@ export const en: Dictionary = {
       eyebrow: 'SERVICES',
       title: 'Clear scope, clear outcomes, transparent pricing',
       subtitle:
-        'Pick the support you need right now—from a focused audit to a full conversion build and ongoing care. No agency overhead, no jargon.',
+        'Designed for founders, independent businesses, and growing teams across DACH and the EU. Every project includes full code ownership, fast performance, and clean privacy-friendly setup.',
     },
     packages: [
       {
@@ -560,14 +565,14 @@ export const en: Dictionary = {
         'Website UX, Speed & Analytics Check',
         'Conversion Website Design + Analytics',
         'Business Dashboards & Privacy-Friendly Analytics',
-        'Monthly Website Care & Conversion Retainer',
+        'Advisory, collaboration, or custom inquiry',
       ],
       budgetLabel: 'Budget range',
       budgetOptions: [
         '< 1.500 €',
         '1.500 – 3.500 €',
         '3.500 €+',
-        'Not applicable (Hiring / Advisory)',
+        'Not applicable (Advisory / Collaboration)',
       ],
       nameLabel: 'Your name',
       emailLabel: 'Email address',
