@@ -7,14 +7,14 @@
 
 ## 1. Current State
 
-| Field        | Value                                                                                                                                                                                                                          |
-| ------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Phase        | **Phase 2 — Content & Case Studies**                                                                                                                                                                                           |
-| Block        | **Block 2.1 (2.1A + 2.1B) — Bilingual Home Page** — completed (2026-12-08); **Positioning alignment pass (Proposal A)** — completed (2026-12-08)                                                                               |
-| Branch       | `refactor/positioning-proposal-a`                                                                                                                                                                                              |
-| Base commit  | `d7b235e` — `Merge pull request #1 from jpinosuarez/feat/home-page`                                                                                                                                                            |
-| Working tree | 8 modified files — 4 implementation (`.clinerules/03`, `en.ts`, `de.ts`, `HomeSections.astro`) + 4 memory-bank (`projectbrief`, `productContext`, `activeContext`, `progress`); `Footer.astro` verified only, no change needed |
-| Next block   | **Phase 2 — Block 2.2: Services page `/services` & `/de/leistungen`**                                                                                                                                                          |
+| Field        | Value                                                                                                                                                                                                                                       |
+| ------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Phase        | **Phase 2 — Content & Case Studies**                                                                                                                                                                                                        |
+| Block        | **Block 2.2 — Bilingual Services Page** — completed (2026-12-08)                                                                                                                                                                            |
+| Branch       | `feat/services-page`                                                                                                                                                                                                                        |
+| Base commit  | `d7b235e` — `Merge pull request #1 from jpinosuarez/feat/home-page`                                                                                                                                                                         |
+| Working tree | 4 new files — `src/components/ui/ServiceCard.astro`, `src/components/ui/FaqAccordion.astro`, `src/pages/services.astro`, `src/pages/de/leistungen.astro` + 2 memory-bank updates (`activeContext`, `progress`); `en.ts` / `de.ts` untouched |
+| Next block   | **Phase 2 — Block 2.3: Projects page `/projects` & `/de/projekte` + Project 0 `/architecture` & `/de/architektur`**                                                                                                                         |
 
 > **Phase 1 status:** fully completed — the earlier note that Block 1.4 was still open is superseded. Block 1.4 (Cloudflare Pages deploy pipeline + GATE 1 visual audit) is confirmed complete by the maintainer, and Phase 1 is signed off.
 
@@ -48,11 +48,17 @@
   - `src/components/sections/Footer.astro` — verified only, no markup change: Column 1 already renders `t.hero.trustSignals[2]` (`Based in Berlin · EN / DE / ES` / `Basis in Berlin · DE / EN / ES`) with zero hardcoded strings.
   - `memory-bank/projectbrief.md` + `memory-bank/productContext.md` — **Proposal A** (single-purpose specialist voice, Berlin as operating base, remote DACH/EU scope, hiring teams via direct CV/LinkedIn entry to `/projects`, `/architecture`, `/about`) and **Proposal C** (documented long-term option to split into two independent domains/sites) recorded.
 
+- **Block 2.2 completed** (2026-12-08, branch `feat/services-page`) — full bilingual Services page at `/services` and `/de/leistungen`, 0 KB JS:
+  - `src/components/ui/ServiceCard.astro` — 0 KB JS transparent-pricing card primitive consuming `t.services.packages`: mono tabular step number + `<Badge variant="price" surface="light">` price, display `<h3>`, scope, SVG-checkmark deliverables list (`text-light-accent-green`), a `bg-light-base` metadata footer (`timeline` in `font-mono tabular-nums` + `exclusions`), and a full-width CTA (`primary` + `border-light-cta-bg shadow-sm` when `featured`, otherwise `secondary` + `border-light-border`).
+  - `src/components/ui/FaqAccordion.astro` — 0 KB JS native `<details>`/`<summary>` accordion (`min-h-[56px]`, rotating `+`→`×` SVG via `group-open:rotate-45`, `open:border-light-cta-bg`), with a scoped `<style>` hiding native disclosure markers.
+  - `src/pages/services.astro` + `src/pages/de/leistungen.astro` — five alternating bands (`dark` header → `light` 2-col `ServiceCard` grid with package #1 `featured` → `mint` 5-step process grid with `01`..`05` `tabular-nums` → `light` `max-w-3xl` `FaqAccordion` → `light` `bg-dark-indigo` closing callout reusing `t.home.closing*`), consuming `t.services.*` only; secondary closing CTA routes to `projects` using `t.hero.ctaSecondary` so label matches destination.
+  - Gate green: `check` 0 errors / 0 warnings (24 files), `build` 4 static pages, `lint` clean, `format:check` clean, `dist/` ships **0** `.js` files and 0 `<script>` tags; reciprocal `hreflang` + `x-default` verified on both locales.
+
 ## 3. What Exists in the Repository Right Now
 
 - Full 0 KB JS global shell + typed bilingual i18n + design-system primitives are in place.
 - Commercial copy now follows **Proposal A**: one specialist/consultant voice across Hero, DualRouter, Closing CTA, and Services header — no hiring or "analytics role" pitch anywhere in Home or Services copy.
-- Both DualRouter cards link to the Services route (`/services` / `/de/leistungen`), which is still to be built in Block 2.2.
+- Both DualRouter cards link to the now-live Services route (`/services` / `/de/leistungen`), which renders all four transparent-pricing packages, the 5-step process, and the native `<details>` FAQ.
 - Home-page copy for **Featured Work**, **Process**, **Production Stack**, **Architecture teaser**, and the **Closing CTA** now exists in both dictionaries and is fully rendered by `HomeSections.astro`.
 - `DualRouteCard` and `MetricCard` are now rendered by the Home page (Bands 2 and 5).
 - Build emits `dist/index.html` (EN, `lang="en"`) and `dist/de/index.html` (DE, `lang="de"`) with reciprocal `hreflang` and locale-correct canonical; `dist/` ships **0** `.js` files and 0 `<script>` tags.
@@ -60,11 +66,11 @@
 
 ## 4. Immediate Next Step
 
-**Phase 2 — Block 2.2: Services page (`/services` & `/de/leistungen`)**
+**Phase 2 — Block 2.3: Projects (`/projects` & `/de/projekte`) + Project 0 `/architecture` & `/de/architektur`**
 
-1. Create the bilingual Services page rendering `t.services.*`: header (eyebrow / title / subtitle), the four transparent pricing packages (scope, deliverables, timeline, exclusions), the simple process list, and the native `<details>`/`<summary>` FAQ.
-2. Organise the page around the two Proposal A pillars — **Websites & Conversion** and **Tracking & Business Analytics** — so it matches the new DualRouter cards and `t.services.header.subtitle`; both Home dual-router CTAs already deep-link to this route.
-3. Compose it only from existing `ui/` primitives (`SurfaceSection`, `Button`, `Badge`) plus any new pure `.astro` primitives the block authorises — no scripts, no hex, aliases only.
+1. Build the bilingual Projects index rendering `t.projects.header` (eyebrow / title / subtitle), `t.projects.filterLabels` (render the labels only; no JS filtering — `client:load`/scripts are banned), the case-study cards for **Solana del Mar**, **Glow Studio BI**, and **Project 0**, and the `t.projects.viewCaseLabel` / `t.projects.blockHeadings.*` scaffolding reserved for detail pages in a later block.
+2. Build Project 0 `/architecture` + `/de/architektur` rendering `t.architecture.header`, the `MetricCard` metrics, and the `t.architecture.sections` — the site's live meta-case with 0 KB JS.
+3. Compose only from existing `ui/` primitives (`SurfaceSection`, `Button`, `Badge`, `MetricCard`) plus any new pure `.astro` primitives the block authorises — no scripts, no hex, aliases only.
 4. Keep the mandatory gate green (`check` / `build` / `lint` / `format:check`) and keep `dist/` at **0** `.js` files.
 
 ## 5. Open Items / Watchlist
@@ -77,6 +83,6 @@
 - German `home.*` copy was authored in Block 2.1A and needs a native-speaker proofread (already tracked in Phase 5).
 - `DualRouteCard`'s accent bar and `hover:border-light-cta-bg` are decorative only; lime and mint must never become light-surface text (`.clinerules/02` P1/P2).
 - The `home` copy types deliberately constrain `routeKey` to `'projects' | 'architecture'`; extend `HomeFeaturedCard` only together with `routes.ts` if a featured card ever needs another destination.
-- Both DualRouter CTAs intentionally deep-link to `/services` / `/de/leistungen` while that page is still pending in Block 2.2 — build the page rather than re-pointing the CTA.
+- Both DualRouter CTAs deep-link to the now-live `/services` / `/de/leistungen` page — keep them pointed there; do not re-point them at other routes.
 - `contact.formLabels.intentOptions[3]` no longer mirrors the fourth package title (`Monthly Website Care & Conversion Retainer`): the selector now offers an advisory/collaboration path while the Services page still lists the retainer package.
 - German copy touched by the Proposal A pass (`hero.*`, `dualRouter.*`, `services.header.subtitle`, `home.*`, `contact.formLabels`) joins the Phase 5 native-speaker proofread.
