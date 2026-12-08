@@ -1,0 +1,40 @@
+---
+interface Props {
+  value: string;
+  label: string;
+  detail?: string;
+  surface: 'dark' | 'light';
+}
+
+const { value, label, detail, surface } = Astro.props;
+
+const cardClass: Record<Props['surface'], string> = {
+  dark: 'border-dark-border bg-dark-surface',
+  light: 'border-light-border bg-light-card',
+};
+
+const valueClass: Record<Props['surface'], string> = {
+  dark: 'text-dark-cta-bg',
+  light: 'text-light-cta-bg',
+};
+
+const labelClass: Record<Props['surface'], string> = {
+  dark: 'text-dark-accent-mint',
+  light: 'text-light-text-primary',
+};
+
+const detailClass: Record<Props['surface'], string> = {
+  dark: 'text-dark-text-secondary',
+  light: 'text-light-text-secondary',
+};
+---
+
+<div class:list={['rounded-xl border p-6', cardClass[surface]]}>
+  <p class:list={['font-mono text-2xl font-medium tabular-nums md:text-3xl', valueClass[surface]]}>
+    {value}
+  </p>
+  <p class:list={['mt-2 font-mono text-xs tracking-wider uppercase', labelClass[surface]]}>
+    {label}
+  </p>
+  {detail && <p class:list={['mt-2 text-sm', detailClass[surface]]}>{detail}</p>}
+</div>

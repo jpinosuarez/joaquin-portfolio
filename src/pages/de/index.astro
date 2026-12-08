@@ -1,87 +1,13 @@
 ---
 import BaseLayout from '@layouts/BaseLayout.astro';
-import Badge from '@components/ui/Badge.astro';
-import Button from '@components/ui/Button.astro';
-import SurfaceSection from '@components/ui/SurfaceSection.astro';
-import { getLocalizedPath } from '@i18n/routes';
+import HeroSection from '@components/sections/HeroSection.astro';
+import HomeSections from '@components/sections/HomeSections.astro';
 import { useTranslations } from '@i18n/utils';
 
 const t = useTranslations('de');
-
-const contactHref = getLocalizedPath('de', 'contact');
-const projectsHref = getLocalizedPath('de', 'projects');
-const servicesHref = getLocalizedPath('de', 'services');
 ---
 
 <BaseLayout locale="de" routeKey="home" title={t.hero.eyebrow}>
-  <SurfaceSection surface="dark">
-    <div class="max-w-3xl">
-      <p class="font-mono text-xs tracking-wider text-dark-accent-mint uppercase">
-        {t.hero.eyebrow}
-      </p>
-      <h1 class="mt-4 font-display text-4xl font-bold tracking-tight md:text-6xl">
-        {t.hero.headline}
-      </h1>
-      <p class="mt-5 max-w-2xl text-lg text-dark-text-secondary">{t.hero.subheadline}</p>
-      <div class="mt-8 flex flex-wrap items-center gap-4">
-        <Button variant="primary" surface="dark" href={contactHref}>
-          {t.hero.ctaPrimary}
-        </Button>
-        <Button variant="secondary" surface="dark" href={projectsHref}>
-          {t.hero.ctaSecondary}
-        </Button>
-      </div>
-      <div class="mt-10 flex flex-wrap gap-3">
-        <Badge variant="tech" surface="dark">
-          {t.hero.trustSignals[0]}
-        </Badge>
-        <Badge variant="category" surface="dark">
-          {t.hero.trustSignals[1]}
-        </Badge>
-        <Badge variant="price" surface="dark">
-          {t.hero.trustSignals[2]}
-        </Badge>
-      </div>
-    </div>
-  </SurfaceSection>
-
-  <SurfaceSection surface="light">
-    <div class="max-w-3xl">
-      <h2 class="font-display text-3xl font-bold tracking-tight md:text-4xl">
-        {t.dualRouter.heading}
-      </h2>
-      <p class="mt-4 max-w-2xl text-light-text-secondary">{t.hero.trustStrip}</p>
-      <div class="mt-8 flex flex-wrap items-center gap-4">
-        <Button variant="primary" surface="light" href={contactHref}>
-          {t.nav.ctaPrimary}
-        </Button>
-        <Button variant="secondary" surface="light" href={servicesHref}>
-          {t.dualRouter.businessCard.ctaLabel}
-        </Button>
-      </div>
-      <div class="mt-10 flex flex-wrap gap-3">
-        <Badge variant="tech" surface="light">
-          {t.projects.filterLabels.web_cro}
-        </Badge>
-        <Badge variant="category" surface="light">
-          {t.projects.filterLabels.tracking_dsgvo}
-        </Badge>
-        <Badge variant="price" surface="light">
-          {t.projects.filterLabels.data_analytics}
-        </Badge>
-      </div>
-    </div>
-  </SurfaceSection>
-
-  <SurfaceSection surface="mint" padding="compact">
-    <div class="max-w-3xl">
-      <Badge variant="category" surface="light">
-        {t.projects.header.eyebrow}
-      </Badge>
-      <h2 class="mt-4 font-display text-3xl font-bold tracking-tight md:text-4xl">
-        {t.projects.header.title}
-      </h2>
-      <p class="mt-4 max-w-2xl text-light-text-secondary">{t.projects.header.subtitle}</p>
-    </div>
-  </SurfaceSection>
+  <HeroSection locale="de" />
+  <HomeSections locale="de" />
 </BaseLayout>

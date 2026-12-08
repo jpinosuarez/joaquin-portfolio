@@ -51,6 +51,100 @@ export const de = {
     trustStrip:
       'Sitz in Berlin (EN / DE / ES) · Schnell & mobile-first · Datenschutzfreundlich von Haus aus · 100 % Code-Eigentum',
   },
+  home: {
+    featuredHeading: 'Ausgewählte Arbeiten',
+    featuredSubtitle:
+      'Echte Ergebnisse in Conversion-Webdesign, datenschutzfreundlicher Analytics und Business Intelligence.',
+    featuredViewAllLabel: 'Alle Projekte ansehen',
+    featuredCards: [
+      {
+        id: 'solana-del-mar',
+        badge: 'Web / CRO',
+        title: 'Solana del Mar – Website & Buchungsrouter',
+        audienceTag: 'Für Solo-Selbstständige & lokale Unternehmen · Berlin',
+        summary:
+          'Ein zweisprachiger Astro-7-Conversion-Auftritt mit Buchungsrouter, der Abbrüche im Buchungsprozess verringert – für eine Nagelkünstlerin in Berlin mit zwei Studios in Charlottenburg und Prenzlauer Berg.',
+        metrics: ['2 Standorte', 'EN / DE', '0 KB Core-JavaScript'],
+        stack: ['Astro 7', 'TypeScript', 'Tailwind CSS v4', 'Cloudflare Pages'],
+        ctaLabel: 'Fallstudie ansehen',
+        routeKey: 'projects',
+      },
+      {
+        id: 'glow-studio-bi',
+        badge: 'Data & Analytics',
+        title: 'Glow Studio BI – Retention-Analytics-Pipeline',
+        audienceTag: 'Für Data-Teams',
+        summary:
+          'Eine durchgängige Power-BI- und Retention-Pipeline, die rohe Buchungs- und Kassen-Exports in Kohorten- und Wiederkaufs-KPIs verwandelt.',
+        metrics: ['Kohortenmodell', 'Power-BI-Dashboard', 'SQL-Pipeline'],
+        stack: ['Power BI', 'dbt', 'Python', 'SQL'],
+        ctaLabel: 'Fallstudie ansehen',
+        routeKey: 'projects',
+      },
+      {
+        id: 'project-0-architecture',
+        badge: 'Open Benchmark',
+        title: 'Project 0 – Live-Architektur',
+        audienceTag: 'Für Tech- & Data-Teams',
+        summary:
+          'Diese Website selbst, gebaut als überprüfbares Benchmark: 0 KB Core-JavaScript, selbst gehostete Fonts und Opt-in-Telemetrie nach § 25 TDDDG mit PostHog Cloud EU.',
+        metrics: ['0 KB Core-JS', '100 % selbst gehostete Fonts', 'EU / Frankfurt'],
+        stack: ['Astro 7', 'Cloudflare Pages', 'PostHog Cloud EU', '§ 25 TDDDG'],
+        ctaLabel: 'Live-Architektur ansehen',
+        routeKey: 'architecture',
+      },
+    ],
+    processHeading: 'So arbeiten wir zusammen',
+    processSubtitle:
+      'Klarer Umfang, feste Meilensteine und messbare Ergebnisse – ohne Agentur-Overhead.',
+    processSteps: [
+      {
+        number: '01',
+        title: 'Discovery & Messplan',
+        description:
+          'Ein kurzes Gespräch über deine Ziele, Zielgruppe und deine aktuellen Zahlen – danach ein klarer Messplan, damit Erfolg von Tag eins sichtbar ist.',
+      },
+      {
+        number: '02',
+        title: 'Schneller, iterativer Build',
+        description:
+          'Mobile-first Design und Umsetzung in fokussierten Etappen, mit regelmäßigen Checkpoints – du siehst den Fortschritt, und am Ende gibt es keine Überraschungen.',
+      },
+      {
+        number: '03',
+        title: 'Launch, QA & 30-Tage-Review',
+        description:
+          'Deployment, Qualitäts-Checks für Performance und Barrierefreiheit sowie ein gemeinsames Review der ersten 30 Tage mit echten Daten.',
+      },
+    ],
+    stackHeading: 'Produktions-Stack',
+    stackGroups: [
+      {
+        category: 'Web & Performance',
+        items: ['Astro 7', 'TypeScript', 'Tailwind CSS v4', 'Cloudflare Edge'],
+      },
+      {
+        category: 'Datenschutzfreundliches Tracking',
+        items: ['PostHog Cloud EU', 'GTM Server-Side', 'Consent Mode v2', '§ 25 TDDDG'],
+      },
+      {
+        category: 'Daten & Business-Analytics',
+        items: ['SQL (BigQuery / Postgres)', 'dbt', 'Python', 'Power BI / Looker Studio'],
+      },
+    ],
+    architectureTeaserEyebrow: 'PROJECT 0 · OFFENES BENCHMARK',
+    architectureTeaserTitle: 'Gebaut wie ein Produktions-Datenprodukt – keine Blackbox.',
+    architectureTeaserBody:
+      'Jede Architektur-Entscheidung dieser Website – von Cookie-freien Standards bis zum WCAG-2.1-AA-Kontrast – ist dokumentiert und überprüfbar.',
+    architectureTeaserCta: 'Live-Architektur ansehen',
+    closingEyebrow: 'BEREIT ZU STARTEN?',
+    closingHeadline:
+      'Lass uns deine Website und deine Daten zu einer verlässlichen Wachstumsmaschine machen.',
+    closingSubheadline:
+      'Buche ein kostenloses 20-minütiges Kennenlerngespräch, um deine Website, dein Tracking-Setup oder eine Analytics-Rolle in Berlin zu besprechen.',
+    closingPrimaryCta: 'Kostenloses 20-Min.-Gespräch buchen',
+    closingSecondaryCta: 'Mehr über meinen Hintergrund erfahren',
+  },
   dualRouter: {
     heading: 'Wie kann ich dir heute helfen?',
     businessCard: {
