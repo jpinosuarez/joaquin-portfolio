@@ -1,0 +1,313 @@
+---
+import Badge from '@components/ui/Badge.astro';
+import Button from '@components/ui/Button.astro';
+import DualRouteCard from '@components/ui/DualRouteCard.astro';
+import MetricCard from '@components/ui/MetricCard.astro';
+import SurfaceSection from '@components/ui/SurfaceSection.astro';
+import { getLocalizedPath, type Locale } from '@i18n/routes';
+import { useTranslations } from '@i18n/utils';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+
+const t = useTranslations(locale);
+
+const servicesHref = getLocalizedPath(locale, 'services');
+const projectsHref = getLocalizedPath(locale, 'projects');
+const architectureHref = getLocalizedPath(locale, 'architecture');
+const contactHref = getLocalizedPath(locale, 'contact');
+const aboutHref = getLocalizedPath(locale, 'about');
+
+const flagship = t.home.featuredCards[0];
+const secondaryCards = t.home.featuredCards.slice(1);
+
+const metricPillClass =
+  'rounded-md bg-light-mint/70 px-2.5 py-1 font-mono text-xs tabular-nums text-light-text-primary';
+const audienceTagClass = 'font-mono text-xs uppercase tracking-wider text-light-accent-mint';
+---
+
+<SurfaceSection surface="light" id="routes">
+  <h2 class="font-display text-2xl font-bold tracking-tight text-light-text-primary md:text-4xl">
+    {t.dualRouter.heading}
+  </h2>
+  <div class="mt-10 grid grid-cols-1 gap-8 md:grid-cols-2">
+    <DualRouteCard
+      accent="blue"
+      badge={t.dualRouter.businessCard.badge}
+      title={t.dualRouter.businessCard.title}
+      description={t.dualRouter.businessCard.description}
+      highlights={t.dualRouter.businessCard.highlights}
+      ctaLabel={t.dualRouter.businessCard.ctaLabel}
+      ctaHref={servicesHref}
+    />
+    <DualRouteCard
+      accent="violet"
+      badge={t.dualRouter.techCard.badge}
+      title={t.dualRouter.techCard.title}
+      description={t.dualRouter.techCard.description}
+      highlights={t.dualRouter.techCard.highlights}
+      ctaLabel={t.dualRouter.techCard.ctaLabel}
+      ctaHref={projectsHref}
+    />
+  </div>
+</SurfaceSection>
+
+<SurfaceSection surface="mint" id="featured-work">
+  <div class="flex flex-col justify-between gap-4 md:flex-row md:items-end">
+    <div>
+      <h2 class="font-display text-2xl font-bold tracking-tight text-light-text-primary md:text-4xl">
+        {t.home.featuredHeading}
+      </h2>
+      <p class="mt-3 max-w-[60ch] text-light-text-secondary">{t.home.featuredSubtitle}</p>
+    </div>
+    <Button variant="secondary" surface="light" href={projectsHref}>
+      {t.home.featuredViewAllLabel}
+    </Button>
+  </div>
+
+  <article class="mt-10 grid grid-cols-1 gap-8 rounded-2xl border border-light-border bg-light-card p-6 md:p-8 lg:grid-cols-12 lg:items-center lg:p-10">
+    <div class="lg:col-span-7">
+      <div class="flex flex-wrap items-center gap-3">
+        <Badge variant="category" surface="light">
+          {flagship.badge}
+        </Badge>
+        <span class={audienceTagClass}>{flagship.audienceTag}</span>
+      </div>
+      <h3 class="mt-4 font-display text-2xl font-bold text-light-text-primary md:text-3xl">
+        {flagship.title}
+      </h3>
+      <p class="mt-3 text-light-text-secondary">{flagship.summary}</p>
+      <ul class="mt-5 flex flex-wrap gap-2">
+        {flagship.metrics.map((metric) => (
+          <li class={metricPillClass}>{metric}</li>
+        ))}
+      </ul>
+      <ul class="mt-4 flex flex-wrap gap-2">
+        {flagship.stack.map((item) => (
+          <li>
+            <Badge variant="tech" surface="light">
+              {item}
+            </Badge>
+          </li>
+        ))}
+      </ul>
+      <div class="mt-6">
+        <Button
+          variant="primary"
+          surface="light"
+          href={getLocalizedPath(locale, flagship.routeKey)}
+        >
+          {flagship.ctaLabel}
+        </Button>
+      </div>
+    </div>
+
+    <div class="lg:col-span-5">
+      {/*
+        Decorative CSS/SVG booking-router diagram: zero images, zero script,
+        @theme tokens only. "Charlottenburg" and "Prenzlauer Berg" are
+        locale-invariant proper nouns (Berlin district names) that read
+        identically in English and German, so they are not duplicated into the
+        dictionaries. The whole block is aria-hidden because the flagship
+        summary above already describes the two-studio routing.
+      */}
+      <div class="rounded-xl border border-light-border bg-light-base p-5" aria-hidden="true">
+        <div class="flex flex-col items-center">
+          <div class="flex h-11 w-11 items-center justify-center rounded-lg border border-light-cta-bg bg-light-card text-light-cta-bg">
+            <svg
+              class="h-5 w-5"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <circle cx="6" cy="5" r="2.5"></circle>
+              <circle cx="6" cy="19" r="2.5"></circle>
+              <circle cx="18" cy="12" r="2.5"></circle>
+              <path d="M8.5 5h3.5a3 3 0 0 1 3 3v1.5"></path>
+              <path d="M8.5 19h3.5a3 3 0 0 0 3-3v-1.5"></path>
+            </svg>
+          </div>
+          <span class="h-5 w-px bg-light-border"></span>
+        </div>
+
+        <div class="mx-6 border-t border-light-border"></div>
+
+        <div class="grid grid-cols-2 gap-6">
+          <div class="flex flex-col items-center">
+            <span class="h-5 w-px bg-light-border"></span>
+            <div class="w-full rounded-lg border border-light-border bg-light-card p-3">
+              <span class="block h-2 w-2 rounded-full bg-light-cta-bg"></span>
+              <p class="mt-2 font-mono text-xs leading-tight text-light-text-primary">
+                Charlottenburg
+              </p>
+            </div>
+          </div>
+          <div class="flex flex-col items-center">
+            <span class="h-5 w-px bg-light-border"></span>
+            <div class="w-full rounded-lg border border-light-border bg-light-card p-3">
+              <span class="block h-2 w-2 rounded-full bg-light-accent-violet"></span>
+              <p class="mt-2 font-mono text-xs leading-tight text-light-text-primary">
+                Prenzlauer Berg
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-4 flex items-center gap-2">
+          <span class="h-px flex-1 bg-light-border"></span>
+          <span class="h-1.5 w-1.5 rounded-full bg-light-cta-bg"></span>
+          <span class="h-px flex-1 bg-light-border"></span>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <div class="mt-8 grid grid-cols-1 gap-8 md:grid-cols-2">
+    {secondaryCards.map((card) => (
+      <article class="flex flex-col justify-between rounded-xl border border-light-border bg-light-card p-6 md:p-8">
+        <div>
+          <div class="flex flex-wrap items-center gap-3">
+            <Badge variant="category" surface="light">
+              {card.badge}
+            </Badge>
+            <span class={audienceTagClass}>{card.audienceTag}</span>
+          </div>
+          <h3 class="mt-4 font-display text-xl font-bold text-light-text-primary md:text-2xl">
+            {card.title}
+          </h3>
+          <p class="mt-3 text-light-text-secondary">{card.summary}</p>
+          <ul class="mt-5 flex flex-wrap gap-2">
+            {card.metrics.map((metric) => (
+              <li class={metricPillClass}>{metric}</li>
+            ))}
+          </ul>
+          <ul class="mt-4 flex flex-wrap gap-2">
+            {card.stack.map((item) => (
+              <li>
+                <Badge variant="tech" surface="light">
+                  {item}
+                </Badge>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <Button
+          variant="secondary"
+          surface="light"
+          href={getLocalizedPath(locale, card.routeKey)}
+          class="mt-6 w-full sm:w-auto"
+        >
+          {card.ctaLabel}
+        </Button>
+      </article>
+    ))}
+  </div>
+</SurfaceSection>
+
+<SurfaceSection surface="light" id="process">
+  <div class="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
+    <div class="lg:col-span-5">
+      <h2 class="font-display text-2xl font-bold tracking-tight text-light-text-primary md:text-4xl">
+        {t.home.processHeading}
+      </h2>
+      <p class="mt-3 text-light-text-secondary">{t.home.processSubtitle}</p>
+      <ol class="mt-8 space-y-6">
+        {t.home.processSteps.map((step) => (
+          <li>
+            <p class="font-mono text-sm font-semibold tabular-nums text-light-cta-bg">
+              {step.number}
+            </p>
+            <p class="mt-1 font-display text-lg font-bold text-light-text-primary">{step.title}</p>
+            <p class="mt-1 text-light-text-secondary">{step.description}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+
+    <div class="lg:col-span-7">
+      <h3 class="font-display text-xl font-bold text-light-text-primary md:text-2xl">
+        {t.home.stackHeading}
+      </h3>
+      <div class="mt-6 space-y-4">
+        {t.home.stackGroups.map((group) => (
+          <div class="rounded-xl border border-light-border bg-light-card p-5 md:p-6">
+            <p class="font-mono text-xs font-semibold uppercase tracking-wider text-light-text-primary">
+              {group.category}
+            </p>
+            <ul class="mt-3 flex flex-wrap gap-2">
+              {group.items.map((item) => (
+                <li>
+                  <Badge variant="tech" surface="light">
+                    {item}
+                  </Badge>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+</SurfaceSection>
+
+<SurfaceSection surface="dark" id="benchmark">
+  <Badge variant="tech" surface="dark">
+    {t.home.architectureTeaserEyebrow}
+  </Badge>
+  <h2 class="mt-4 max-w-2xl font-display text-2xl font-bold tracking-tight text-dark-text-primary md:text-4xl">
+    {t.home.architectureTeaserTitle}
+  </h2>
+  <p class="mt-4 max-w-[62ch] text-base text-dark-text-secondary md:text-lg">
+    {t.home.architectureTeaserBody}
+  </p>
+  <div class="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-3">
+    {t.architecture.metrics.map((metric) => (
+      <MetricCard surface="dark" value={metric.value} label={metric.label} />
+    ))}
+  </div>
+  <div class="mt-8">
+    <Button variant="secondary" surface="dark" href={architectureHref} class="w-full sm:w-auto">
+      {t.home.architectureTeaserCta}
+    </Button>
+  </div>
+</SurfaceSection>
+
+<SurfaceSection surface="light" id="start">
+  <div class="rounded-2xl border border-dark-border bg-dark-indigo p-8 text-dark-text-primary md:p-12">
+    <Badge variant="category" surface="dark">
+      {t.home.closingEyebrow}
+    </Badge>
+    <h2 class="mt-4 max-w-2xl font-display text-2xl font-bold tracking-tight text-dark-text-primary md:text-4xl">
+      {t.home.closingHeadline}
+    </h2>
+    <p class="mt-4 max-w-[58ch] text-base text-dark-text-secondary md:text-lg">
+      {t.home.closingSubheadline}
+    </p>
+    <div class="mt-8 flex flex-col gap-4 sm:flex-row sm:items-center">
+      <Button
+        variant="primary"
+        surface="dark"
+        size="lg"
+        href={contactHref}
+        class="w-full sm:w-auto"
+      >
+        {t.home.closingPrimaryCta}
+      </Button>
+      <Button
+        variant="secondary"
+        surface="dark"
+        size="lg"
+        href={aboutHref}
+        class="w-full sm:w-auto"
+      >
+        {t.home.closingSecondaryCta}
+      </Button>
+    </div>
+  </div>
+</SurfaceSection>

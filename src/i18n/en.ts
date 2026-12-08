@@ -4,6 +4,41 @@
  * The `Dictionary` interface is the single typed shape shared with `de.ts`.
  * It lives here so German copy is asserted against the English source of truth.
  */
+
+/**
+ * A single card in the Home page "Featured Work" grid.
+ * `routeKey` is a deliberate subset of the canonical `RouteKey` union in
+ * `@i18n/routes` (featured work only links to Projects or Architecture).
+ */
+export interface HomeFeaturedCard {
+  id: string;
+  badge: string;
+  title: string;
+  audienceTag: string;
+  summary: string;
+  metrics: string[];
+  stack: string[];
+  ctaLabel: string;
+  routeKey: 'projects' | 'architecture';
+}
+
+/**
+ * One numbered step in the Home page "How We Work Together" process.
+ */
+export interface HomeProcessStep {
+  number: '01' | '02' | '03';
+  title: string;
+  description: string;
+}
+
+/**
+ * One grouped row in the Home page "Production Stack" matrix.
+ */
+export interface HomeStackGroup {
+  category: string;
+  items: string[];
+}
+
 export interface Dictionary {
   meta: {
     siteName: string;
@@ -39,6 +74,26 @@ export interface Dictionary {
     trustCardTitle: string;
     trustSignals: string[];
     trustStrip: string;
+  };
+  home: {
+    featuredHeading: string;
+    featuredSubtitle: string;
+    featuredViewAllLabel: string;
+    featuredCards: HomeFeaturedCard[];
+    processHeading: string;
+    processSubtitle: string;
+    processSteps: HomeProcessStep[];
+    stackHeading: string;
+    stackGroups: HomeStackGroup[];
+    architectureTeaserEyebrow: string;
+    architectureTeaserTitle: string;
+    architectureTeaserBody: string;
+    architectureTeaserCta: string;
+    closingEyebrow: string;
+    closingHeadline: string;
+    closingSubheadline: string;
+    closingPrimaryCta: string;
+    closingSecondaryCta: string;
   };
   dualRouter: {
     heading: string;
@@ -171,6 +226,98 @@ export const en: Dictionary = {
     trustSignals: ['Fast & Mobile-First', 'Privacy-Friendly by Default', 'Berlin · EN / DE / ES'],
     trustStrip:
       'Based in Berlin (EN / DE / ES) · Fast & mobile-first · Privacy-friendly by default · 100 % code ownership',
+  },
+  home: {
+    featuredHeading: 'Featured Work',
+    featuredSubtitle:
+      'Real outcomes across conversion web design, privacy-friendly analytics, and business intelligence.',
+    featuredViewAllLabel: 'View all projects',
+    featuredCards: [
+      {
+        id: 'solana-del-mar',
+        badge: 'Web / CRO',
+        title: 'Solana del Mar — conversion site & booking router',
+        audienceTag: 'For solo freelancers & local businesses',
+        summary:
+          'A bilingual Astro 7 conversion site with an anti-drop-off booking router for a Berlin nail artist across two studios in Charlottenburg and Prenzlauer Berg.',
+        metrics: ['2 studios', 'EN / DE', '0 KB core JS'],
+        stack: ['Astro 7', 'TypeScript', 'Tailwind CSS v4', 'Cloudflare Pages'],
+        ctaLabel: 'View case study',
+        routeKey: 'projects',
+      },
+      {
+        id: 'glow-studio-bi',
+        badge: 'Data & Analytics',
+        title: 'Glow Studio BI — retention analytics pipeline',
+        audienceTag: 'For data teams',
+        summary:
+          'An end-to-end Power BI & retention analytics pipeline that turns raw booking and POS exports into client cohort and rebooking KPIs.',
+        metrics: ['Cohort model', 'Power BI dashboard', 'SQL pipeline'],
+        stack: ['Power BI', 'dbt', 'Python', 'SQL'],
+        ctaLabel: 'View case study',
+        routeKey: 'projects',
+      },
+      {
+        id: 'project-0-architecture',
+        badge: 'Open Benchmark',
+        title: 'Project 0 — live architecture',
+        audienceTag: 'For tech & data teams',
+        summary:
+          'This site itself, engineered as a verifiable benchmark: 0 KB core JavaScript, self-hosted fonts, and § 25 TDDDG opt-in telemetry with PostHog Cloud EU.',
+        metrics: ['0 KB core JS', '100 % self-hosted fonts', 'EU / Frankfurt'],
+        stack: ['Astro 7', 'Cloudflare Pages', 'PostHog Cloud EU', '§ 25 TDDDG'],
+        ctaLabel: 'Inspect live architecture',
+        routeKey: 'architecture',
+      },
+    ],
+    processHeading: 'How We Work Together',
+    processSubtitle: 'Clear scope, fixed milestones, and measurable outcomes—without agency bloat.',
+    processSteps: [
+      {
+        number: '01',
+        title: 'Discovery & Measurement Plan',
+        description:
+          'A short call to understand your goals, audience, and current numbers—then a clear measurement plan so success is visible from day one.',
+      },
+      {
+        number: '02',
+        title: 'Fast Iterative Build',
+        description:
+          'Mobile-first design and build in focused sprints, with regular checkpoints so you see progress and there are no surprises at the end.',
+      },
+      {
+        number: '03',
+        title: 'Launch, QA & 30-Day Review',
+        description:
+          'Deploy, run quality checks for performance and accessibility, and review the first 30 days of real data together.',
+      },
+    ],
+    stackHeading: 'Production Stack',
+    stackGroups: [
+      {
+        category: 'Web & Performance',
+        items: ['Astro 7', 'TypeScript', 'Tailwind CSS v4', 'Cloudflare Edge'],
+      },
+      {
+        category: 'Privacy-Friendly Tracking',
+        items: ['PostHog Cloud EU', 'GTM Server-Side', 'Consent Mode v2', '§ 25 TDDDG'],
+      },
+      {
+        category: 'Data & Business Analytics',
+        items: ['SQL (BigQuery / Postgres)', 'dbt', 'Python', 'Power BI / Looker Studio'],
+      },
+    ],
+    architectureTeaserEyebrow: 'PROJECT 0 · OPEN BENCHMARK',
+    architectureTeaserTitle: 'Built like a production data product, not a black box.',
+    architectureTeaserBody:
+      'Every architectural decision on this site—from zero-cookie defaults to WCAG 2.1 AA contrast—is documented and verifiable.',
+    architectureTeaserCta: 'Inspect live architecture',
+    closingEyebrow: 'READY TO START?',
+    closingHeadline: 'Let’s turn your website and data into a reliable growth engine.',
+    closingSubheadline:
+      'Book a free 20-minute intro call to discuss your website, tracking setup, or analytics role in Berlin.',
+    closingPrimaryCta: 'Book a free 20-min call',
+    closingSecondaryCta: 'Learn more about my background',
   },
   dualRouter: {
     heading: 'How can I help you today?',

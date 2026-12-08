@@ -30,12 +30,24 @@
   - ✅ 1.3A: `@theme` tokens in `src/styles/global.css`, Fontsource CSS imports, base accessibility CSS, atomic UI primitives in `src/components/ui/` (`SurfaceSection`, `Button`, `Badge`)
   - ✅ 1.3B: typed bilingual i18n — `src/i18n/routes.ts` (1-to-1 EN↔DE map + `getLocalizedPath` / `getAlternateLinks` / `getLocaleFromPath`), `src/i18n/en.ts` (`Dictionary` + `en`), `src/i18n/de.ts` (`de satisfies Dictionary`, _Du_), `src/i18n/utils.ts` (`useTranslations` / `buildPageTitle`); plus `.gitattributes` + Prettier `endOfLine: "auto"` resolving the CRLF/LF mismatch
   - ✅ 1.3C: global shell — `src/layouts/BaseLayout.astro` (head, meta, reciprocal `hreflang`, skip link), `src/components/sections/Navbar.astro` (sticky header + CSS-only `<details>` mobile drawer), `src/components/sections/Footer.astro`, `src/components/ui/LanguageSwitcher.astro`, and bilingual `/` + `/de/` verification pages
-- ☐ **Block 1.4 — Cloudflare Pages CI/CD Pipeline & GATE 1 visual audit** — **next**
+- ✅ **Block 1.4 — Cloudflare Pages CI/CD Pipeline & GATE 1 visual audit** — completed and signed off (confirmed by the maintainer; Phase 1 closed)
 - ☐ **Block 1.5 — Static bilingual home page and core sections**
 - ☐ **Block 1.6 — Legal pages** (`/impressum` § 5 DDG, `/datenschutz` Art. 13 DSGVO + § 25 TDDDG)
 
 ## Phase 2 — Content & Case Studies
 
+- ✅ **Block 2.1 — Bilingual Home page** (branch `feat/home-page`, completed 2026-12-08)
+  - ✅ **2.1A — Home copy extensions & atomic card primitives** (2026-12-08)
+    - `src/i18n/en.ts`: exported `HomeFeaturedCard`, `HomeProcessStep`, `HomeStackGroup` interfaces and the full `home` section (Featured Work: Solana del Mar / Glow Studio BI / Project 0 — live architecture; 3 process steps; 3 Production Stack groups; Architecture teaser; Closing CTA). Purely additive — no existing key changed.
+    - `src/i18n/de.ts`: mirrored `home` object (`satisfies Dictionary`) in professional _Du_, anti-intimidation framing, zero legal-advice claims.
+    - `src/components/ui/DualRouteCard.astro`: 0 KB JS light-surface card primitive (blue/violet accent bar, category badge, SVG checkmark list, full-width secondary CTA).
+    - `src/components/ui/MetricCard.astro`: 0 KB JS surface-aware metric card with `font-mono tabular-nums`.
+  - ✅ **2.1B — Complete bilingual Home page** (2026-12-08)
+    - `src/components/sections/HeroSection.astro`: dark-surface hero, 12-column desktop grid, trust card with three `aria-hidden` SVG icons, bottom trust strip.
+    - `src/components/sections/HomeSections.astro`: Bands 2–6 — Dual Router (`light`), Featured Work (`mint`, Solana del Mar flagship + CSS/SVG studio-routing diagram + 2 secondary cards), Process & Production Stack (`light`), Architecture Benchmark (`dark`, 3 `MetricCard`s), Closing CTA (Deep Indigo panel on `light`).
+    - `src/pages/index.astro` + `src/pages/de/index.astro`: rewritten to compose `HeroSection` + `HomeSections` per locale.
+    - Gate green: `check` 0 errors / 0 warnings (20 files), `build` 2 static pages, `lint` clean, `format:check` clean, `dist/` ships **0** `.js` files.
+- ☐ **Block 2.2 — Services page** `/services` & `/de/leistungen` — **next**
 - ☐ Project 0 `/architecture` live meta-case
 - ☐ Project 1 `Solana del Mar` (Berlin nail studio)
 - ☐ Project 2 `Glow Studio BI` (Power BI & retention pipeline)

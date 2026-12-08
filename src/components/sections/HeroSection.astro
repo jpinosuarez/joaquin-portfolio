@@ -1,0 +1,101 @@
+---
+import Badge from '@components/ui/Badge.astro';
+import Button from '@components/ui/Button.astro';
+import SurfaceSection from '@components/ui/SurfaceSection.astro';
+import { getLocalizedPath, type Locale } from '@i18n/routes';
+import { useTranslations } from '@i18n/utils';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+
+const t = useTranslations(locale);
+
+const contactHref = getLocalizedPath(locale, 'contact');
+const projectsHref = getLocalizedPath(locale, 'projects');
+
+/**
+ * Decorative icon geometry for the trust signals, in dictionary order:
+ * 0 -> speed (bolt), 1 -> privacy (shield check), 2 -> Berlin (map pin).
+ * Only SVG path data lives here; every visible label comes from
+ * `t.hero.trustSignals`, so no user-facing string is hardcoded.
+ */
+const trustIcons: Array<Array<string>> = [
+  ['M13 2 4.5 13.5H10l-1 8.5 8.5-11.5H12l1-8.5Z'],
+  ['M12 3 5 6v5.5c0 4.2 2.9 7.6 7 9.5 4.1-1.9 7-5.3 7-9.5V6l-7-3Z', 'm9 12 2 2 4-4'],
+  ['M12 21s7-5.1 7-11a7 7 0 1 0-14 0c0 5.9 7 11 7 11Z', 'M12 9h.01'],
+];
+---
+
+<SurfaceSection surface="dark">
+  <div class="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
+    <div class="lg:col-span-8">
+      <Badge variant="tech" surface="dark">
+        {t.hero.eyebrow}
+      </Badge>
+      <h1 class="mt-5 font-display text-3xl font-extrabold leading-[1.08] tracking-tight text-dark-text-primary sm:text-4xl lg:text-[3.5rem]">
+        {t.hero.headline}
+      </h1>
+      <p class="mt-5 max-w-[58ch] text-lg leading-relaxed text-dark-text-secondary md:text-xl">
+        {t.hero.subheadline}
+      </p>
+      <div class="mt-8 flex flex-col gap-4 sm:flex-row sm:items-center">
+        <Button
+          variant="primary"
+          surface="dark"
+          size="lg"
+          href={contactHref}
+          class="w-full sm:w-auto"
+        >
+          {t.hero.ctaPrimary}
+        </Button>
+        <Button
+          variant="secondary"
+          surface="dark"
+          size="lg"
+          href={projectsHref}
+          class="w-full sm:w-auto"
+        >
+          {t.hero.ctaSecondary}
+        </Button>
+      </div>
+    </div>
+
+    <div class="lg:col-span-4">
+      <div class="rounded-xl border border-dark-border bg-dark-surface p-6 md:p-7">
+        <p class="font-display text-sm font-bold uppercase tracking-wider text-dark-accent-mint">
+          {t.hero.trustCardTitle}
+        </p>
+        <ul class="mt-5 space-y-4">
+          {t.hero.trustSignals.map((signal, index) => (
+            <li class="flex items-center gap-3">
+              <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-dark-border bg-dark-base text-dark-cta-bg">
+                <svg
+                  class="h-5 w-5"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  {(trustIcons[index] ?? []).map((path) => (
+                    <path d={path} />
+                  ))}
+                </svg>
+              </span>
+              <span class="text-sm text-dark-text-primary">{signal}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <p class="mt-12 border-t border-dark-border/70 pt-6 text-sm text-dark-text-secondary">
+    {t.hero.trustStrip}
+  </p>
+</SurfaceSection>
