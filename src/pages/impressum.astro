@@ -1,0 +1,86 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import SurfaceSection from '@components/ui/SurfaceSection.astro';
+import { getLocalizedPath } from '@i18n/routes';
+import { useTranslations } from '@i18n/utils';
+
+const t = useTranslations('en');
+
+/**
+ * Functional contact constant. The email address is data, not UI copy, so it
+ * stays outside the dictionary; every visible label comes from `t.legal.*`.
+ */
+const DIRECT_EMAIL = 'pinosuarezjoaquin@gmail.com';
+
+const datenschutzHref = getLocalizedPath('en', 'datenschutz');
+
+const termClass = 'text-sm font-semibold text-light-text-secondary md:text-base';
+const valueClass = 'font-mono text-sm tabular-nums text-light-text-primary md:text-base';
+const linkClass =
+  'inline-flex min-h-[44px] items-center font-semibold text-light-cta-bg underline underline-offset-4 hover:text-light-cta-hover focus-visible:outline-light-cta-bg';
+---
+
+<BaseLayout
+  locale="en"
+  routeKey="impressum"
+  title={t.legal.impressumTitle}
+  description={t.legal.impressumIntro}
+>
+  <SurfaceSection surface="dark" padding="compact">
+    <h1 class="font-display text-3xl font-extrabold leading-[1.1] tracking-tight text-dark-text-primary sm:text-4xl lg:text-5xl">
+      {t.legal.impressumTitle}
+    </h1>
+    <p class="mt-5 max-w-[62ch] text-base text-dark-text-secondary md:text-lg">
+      {t.legal.impressumIntro}
+    </p>
+  </SurfaceSection>
+
+  <SurfaceSection surface="light">
+    <div class="mx-auto max-w-3xl space-y-8">
+      <section class="space-y-4">
+        <h2 class="font-display text-xl font-bold tracking-tight text-light-text-primary md:text-2xl">
+          {t.legal.impressum.contactHeading}
+        </h2>
+        <p class="font-display text-lg font-bold text-light-text-primary md:text-xl">
+          {t.legal.civilName}
+        </p>
+        <p class="text-sm text-light-text-secondary">{t.legal.brandNote}</p>
+
+        <dl class="divide-y divide-light-border rounded-xl border border-light-border bg-light-card">
+          <div class="flex flex-col gap-1 px-5 py-4 sm:flex-row sm:items-baseline sm:justify-between sm:gap-8">
+            <dt class={termClass}>{t.legal.impressum.addressLabel}</dt>
+            <dd class={valueClass}>{t.legal.impressum.addressValue}</dd>
+          </div>
+          <div class="flex flex-col gap-1 px-5 py-4 sm:flex-row sm:items-baseline sm:justify-between sm:gap-8">
+            <dt class={termClass}>{t.legal.impressum.phoneLabel}</dt>
+            <dd class={valueClass}>{t.legal.impressum.phoneValue}</dd>
+          </div>
+          <div class="flex flex-col gap-1 px-5 py-4 sm:flex-row sm:items-baseline sm:justify-between sm:gap-8">
+            <dt class={termClass}>{t.legal.impressum.emailLabel}</dt>
+            <dd>
+              <a href={`mailto:${DIRECT_EMAIL}`} class={linkClass}>
+                {DIRECT_EMAIL}
+              </a>
+            </dd>
+          </div>
+        </dl>
+      </section>
+
+      <section class="space-y-4">
+        <h2 class="font-display text-xl font-bold tracking-tight text-light-text-primary md:text-2xl">
+          {t.legal.impressum.taxHeading}
+        </h2>
+        {t.legal.impressum.taxVatId && <p class={valueClass}>{t.legal.impressum.taxVatId}</p>}
+        <p class="leading-relaxed text-light-text-secondary">
+          {t.legal.impressum.taxKleinunternehmer}
+        </p>
+      </section>
+
+      <nav aria-label={t.footer.legalHeading} class="border-t border-light-border pt-6">
+        <a href={datenschutzHref} class={linkClass}>
+          {t.footer.privacy}
+        </a>
+      </nav>
+    </div>
+  </SurfaceSection>
+</BaseLayout>

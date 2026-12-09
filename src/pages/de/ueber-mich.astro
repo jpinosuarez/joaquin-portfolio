@@ -1,0 +1,171 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Badge from '@components/ui/Badge.astro';
+import Button from '@components/ui/Button.astro';
+import SurfaceSection from '@components/ui/SurfaceSection.astro';
+import { getLocalizedPath } from '@i18n/routes';
+import { useTranslations } from '@i18n/utils';
+import wordmarkLight from '@/assets/brand/wordmark-light.svg';
+
+const t = useTranslations('de');
+
+const contactHref = getLocalizedPath('de', 'contact');
+const projectsHref = getLocalizedPath('de', 'projects');
+
+/**
+ * Download targets are forward-declared together with the visual assets pack.
+ * The PDF files land in `public/downloads/` before launch; the visible labels
+ * already come from the dictionary, so only the files are pending.
+ */
+const CV_DOWNLOAD_PATH = '/downloads/joaquin-pino-suarez-tech-cv.pdf';
+const PORTFOLIO_DOWNLOAD_PATH = '/downloads/joaquin-pino-suarez-3-min-portfolio.pdf';
+
+/**
+ * Three narrative stops for the editorial timeline. The dictionary provides the
+ * identity summary plus three story paragraphs; the first paragraph is rendered
+ * as the narrative lead, so stop 01 opens with the identity summary.
+ */
+const experienceStops: string[] = [
+  t.about.header.subtitle,
+  t.about.storyParagraphs[1],
+  t.about.storyParagraphs[2],
+];
+
+const downloadLinkClass =
+  'inline-flex min-h-[44px] cursor-pointer select-none items-center justify-center gap-2 rounded-md border border-light-text-primary/25 bg-light-card px-5 text-sm font-semibold text-light-text-primary transition-colors duration-200 hover:border-light-cta-bg hover:text-light-cta-bg focus-visible:outline-light-cta-bg md:text-base';
+---
+
+<BaseLayout
+  locale="de"
+  routeKey="about"
+  title={t.about.header.title}
+  description={t.about.header.subtitle}
+>
+  <SurfaceSection surface="dark">
+    <Badge variant="tech" surface="dark">
+      {t.about.header.eyebrow}
+    </Badge>
+    <h1 class="mt-5 font-display text-3xl font-extrabold leading-[1.1] tracking-tight text-dark-text-primary sm:text-4xl lg:text-5xl">
+      {t.about.header.title}
+    </h1>
+    <p class="mt-5 max-w-[62ch] text-base text-dark-text-secondary md:text-lg">
+      {t.about.header.subtitle}
+    </p>
+  </SurfaceSection>
+
+  <SurfaceSection surface="light">
+    <div class="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
+      <div class="lg:col-span-8">
+        <p class="max-w-[68ch] text-lg leading-relaxed text-light-text-primary md:text-xl">
+          {t.about.storyParagraphs[0]}
+        </p>
+      </div>
+      <aside class="lg:col-span-4">
+        <div class="rounded-2xl border border-light-border bg-light-card p-6 md:p-8">
+          <div class="flex flex-col items-start gap-4">
+            <img
+              src={wordmarkLight.src}
+              width={wordmarkLight.width}
+              height={wordmarkLight.height}
+              alt={t.meta.siteName}
+              class="h-auto w-full max-w-[240px]"
+            />
+            <p class="font-mono text-xs tracking-wider text-light-accent-mint uppercase">
+              {t.hero.trustSignals[2]}
+            </p>
+          </div>
+          <div class="mt-6 flex flex-col gap-3 border-t border-light-border pt-6">
+            <a href={CV_DOWNLOAD_PATH} download class={downloadLinkClass}>
+              {t.about.downloadCvLabel}
+            </a>
+            <a href={PORTFOLIO_DOWNLOAD_PATH} download class={downloadLinkClass}>
+              {t.about.downloadPortfolioLabel}
+            </a>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </SurfaceSection>
+
+  <SurfaceSection surface="mint">
+    <h2 class="font-display text-2xl font-bold tracking-tight text-light-text-primary md:text-4xl">
+      {t.about.experienceHeading}
+    </h2>
+    <ol class="mt-10 grid grid-cols-1 gap-6 md:grid-cols-3">
+      {experienceStops.map((stop, index) => (
+        <li class="flex flex-col rounded-xl border border-light-border bg-light-card p-5 md:p-6">
+          <p class="font-mono text-xs font-semibold tabular-nums text-light-cta-bg">
+            {String(index + 1).padStart(2, '0')}
+          </p>
+          <p class="mt-3 leading-relaxed text-light-text-secondary">{stop}</p>
+        </li>
+      ))}
+    </ol>
+
+    <h2 class="mt-14 font-display text-2xl font-bold tracking-tight text-light-text-primary md:text-4xl">
+      {t.about.credentialsHeading}
+    </h2>
+    <div class="mt-8 grid grid-cols-1 gap-6 md:grid-cols-3">
+      {t.home.stackGroups.map((group) => (
+        <div class="rounded-xl border border-light-border bg-light-card p-5 md:p-6">
+          <p class="font-mono text-xs tracking-wider tabular-nums uppercase text-light-text-secondary">
+            {group.category}
+          </p>
+          <div class="mt-4 flex flex-wrap gap-2">
+            {group.items.map((item) => (
+              <Badge variant="tech" surface="light">
+                {item}
+              </Badge>
+            ))}
+          </div>
+        </div>
+      ))}
+    </div>
+  </SurfaceSection>
+
+  <SurfaceSection surface="light">
+    <div class="rounded-2xl border border-light-border bg-light-card p-6 md:p-10">
+      <span
+        class="inline-block h-1.5 w-10 rounded-full bg-light-accent-mint"
+        aria-hidden="true"
+      ></span>
+      <p class="mt-5 max-w-[70ch] text-base leading-relaxed text-light-text-primary md:text-lg">
+        {t.about.spanishNote}
+      </p>
+    </div>
+  </SurfaceSection>
+
+  <SurfaceSection surface="light">
+    <div class="rounded-2xl border border-dark-border bg-dark-indigo p-8 text-dark-text-primary md:p-12">
+      <Badge variant="category" surface="dark">
+        {t.home.closingEyebrow}
+      </Badge>
+      <h2 class="mt-4 max-w-2xl font-display text-2xl font-bold tracking-tight text-dark-text-primary md:text-4xl">
+        {t.home.closingHeadline}
+      </h2>
+      <p class="mt-4 max-w-[58ch] text-base text-dark-text-secondary md:text-lg">
+        {t.home.closingSubheadline}
+      </p>
+      <div class="mt-8 flex flex-col gap-4 sm:flex-row sm:items-center">
+        <Button
+          variant="primary"
+          surface="dark"
+          size="lg"
+          href={contactHref}
+          class="w-full sm:w-auto"
+        >
+          {t.home.closingPrimaryCta}
+        </Button>
+        <Button
+          variant="secondary"
+          surface="dark"
+          size="lg"
+          href={projectsHref}
+          class="w-full sm:w-auto"
+        >
+          {t.hero.ctaSecondary}
+        </Button>
+      </div>
+    </div>
+  </SurfaceSection>
+</BaseLayout>

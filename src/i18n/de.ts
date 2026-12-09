@@ -466,5 +466,73 @@ export const de = {
     brandNote: 'Öffentlicher Auftritt: Joaquín Pino Suárez',
     privacyTitle: 'Datenschutzerklärung',
     privacyIntro: 'Übersicht der Datenverarbeitung gemäß Art. 13 DSGVO und § 25 TDDDG',
+    impressum: {
+      contactHeading: 'Anbieter und Kontakt',
+      addressLabel: 'Anschrift',
+      addressValue: '[Straße und Hausnummer, 10XXX Berlin]',
+      phoneLabel: 'Telefon',
+      phoneValue: '+49 160 96579389',
+      emailLabel: 'E-Mail',
+      taxHeading: 'Steuerliche Angaben',
+      taxVatId: '',
+      taxKleinunternehmer:
+        'Kleinunternehmer im Sinne von § 19 UStG (Umsatzsteuergesetz). Rechnungen werden ohne Umsatzsteuer ausgestellt; eine Umsatzsteuer-Identifikationsnummer ist nach der Kleinunternehmerregelung nicht erforderlich.',
+    },
+    privacy: {
+      sections: [
+        {
+          heading: '1. Verantwortlicher',
+          paragraphs: [
+            'Verantwortlicher für die Datenverarbeitung auf dieser Website im Sinne von Art. 4 Nr. 7 DSGVO ist Dante Joaquín Pino Suárez, Berlin, Deutschland – E-Mail: pinosuarezjoaquin@gmail.com, Telefon: +49 160 96579389.',
+            'Diese Website wird unter dem öffentlichen Auftritt Joaquín Pino Suárez betrieben. Hier werden technische Maßnahmen offen dokumentiert; diese Seite ist keine Rechtsberatung.',
+          ],
+        },
+        {
+          heading: '2. Hosting und Auslieferung',
+          paragraphs: [
+            'Diese Website wird als statischer Inhalt über Cloudflare Pages und das Cloudflare-Edge-Netzwerk ausgeliefert. Bei jedem Besuch verarbeitet Cloudflare technische Verbindungsdaten wie Ihre IP-Adresse, den Browsertyp, die aufgerufene URL und den Zeitstempel, um die Inhalte sicher und zuverlässig bereitzustellen.',
+            'Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO: das berechtigte Interesse an einer schnellen, sicheren und ausfallsicheren Auslieferung. Cloudflare handelt als Auftragsverarbeiter nach Art. 28 DSGVO; eine Verarbeitung außerhalb der EU erfolgt auf Grundlage der EU-Standardvertragsklauseln. Einzelheiten enthält die Datenschutzrichtlinie von Cloudflare.',
+          ],
+        },
+        {
+          heading: '3. Kontaktformular und E-Mail',
+          paragraphs: [
+            'Das Projekt-Briefing-Formular wird durch einen First-Party-Cloudflare-Worker verarbeitet; Cloudflare Turnstile schützt es vor automatisiertem Missbrauch, und transaktionale E-Mails werden über Brevo (EU, Frankreich) zugestellt. Die von Ihnen eingegebenen Daten – Name, E-Mail-Adresse, gewählte Leistung und Budget sowie Ihre Nachricht – werden ausschließlich zur Beantwortung Ihrer Anfrage verwendet.',
+            'Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO für vorvertragliche Maßnahmen und, soweit anwendbar, Art. 6 Abs. 1 lit. f DSGVO für die Sicherheitsmaßnahmen. Anfragen werden nach ihrer Erledigung gelöscht, spätestens nach sechs Monaten. Diese Verarbeitung wird mit dem Deployment des Formular-Endpunkts in Phase 3 aktiv; bis dahin überträgt das Formular keine Daten. Wenn Sie mir direkt per E-Mail schreiben, gilt dieselbe Aufbewahrungsfrist.',
+          ],
+        },
+        {
+          heading: '4. Datenschutzfreundliche Analytics (PostHog Cloud EU)',
+          paragraphs: [
+            'Diese Website betreibt ohne Ihre ausdrückliche Zustimmung keinerlei Analytics, keine Cookies und keine Drittanbieter-Anfragen. Wenn Sie zustimmen, erhält ausschließlich EU-gehostetes PostHog Cloud (Frankfurt am Main) pseudonyme Ereignisse. IP-Adressen werden verworfen und nicht gespeichert; Autocapture ist deaktiviert, es werden nur explizite Custom-Events erfasst.',
+            'Rechtsgrundlage ist Ihre Einwilligung nach § 25 Abs. 1 TDDDG und Art. 6 Abs. 1 lit. a DSGVO. Die Aufbewahrung ist auf das notwendige Minimum konfiguriert. Sie können die Einwilligung jederzeit mit Wirkung für die Zukunft widerrufen.',
+          ],
+        },
+        {
+          heading: '5. Externer Buchungslink (Cal.com)',
+          paragraphs: [
+            'Die Kontaktseite verlinkt auf einen externen Buchungskalender von Cal.com. Diese Website lädt keine Cal.com-Skripte, Pixel oder Cookies; Daten werden erst an Cal.com übertragen, wenn Sie den Buchungslink aktiv anklicken und dort Ihre Angaben eingeben.',
+            'Auf Cal.com eingegebene Daten werden nach der Datenschutzrichtlinie von Cal.com verarbeitet. Rechtsgrundlage für die Nutzung des Buchungsdienstes ist Art. 6 Abs. 1 lit. b DSGVO, sofern ein Termin vereinbart wird.',
+          ],
+        },
+      ],
+      consentHeading: 'Einwilligung und Widerruf',
+      consentBody:
+        'Das Analytics-Banner bietet Annahme und Ablehnung mit gleicher Prominenz an. Eine Ablehnung lädt nichts. Sie können Ihre Wahl jederzeit über „Privatsphäre & Cookie-Einstellungen“ im Footer ändern oder widerrufen – mit Wirkung für die Zukunft und ohne Nachteile.',
+      rightsHeading: 'Ihre Rechte als betroffene Person',
+      rightsIntro:
+        'Nach der DSGVO haben Sie die folgenden Rechte bezüglich Ihrer personenbezogenen Daten:',
+      rightsItems: [
+        'Auskunft über die zu Ihnen verarbeiteten Daten (Art. 15 DSGVO)',
+        'Berichtigung unrichtiger Daten (Art. 16 DSGVO)',
+        'Löschung (Art. 17 DSGVO)',
+        'Einschränkung der Verarbeitung (Art. 18 DSGVO)',
+        'Datenübertragbarkeit (Art. 20 DSGVO)',
+        'Widerspruch gegen eine Verarbeitung auf Grundlage berechtigter Interessen (Art. 21 DSGVO)',
+        'Widerruf einer Einwilligung mit Wirkung für die Zukunft (Art. 7 Abs. 3 DSGVO)',
+      ],
+      authorityNote:
+        'Daneben haben Sie das Recht, sich bei einer Aufsichtsbehörde zu beschweren. Zuständig ist die Berliner Beauftragte für Datenschutz und Informationsfreiheit, Friedrichstr. 219, 10969 Berlin.',
+    },
   },
 } satisfies Dictionary;

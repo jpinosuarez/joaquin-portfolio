@@ -192,6 +192,26 @@ export interface Dictionary {
     brandNote: string;
     privacyTitle: string;
     privacyIntro: string;
+    impressum: {
+      contactHeading: string;
+      addressLabel: string;
+      addressValue: string;
+      phoneLabel: string;
+      phoneValue: string;
+      emailLabel: string;
+      taxHeading: string;
+      taxVatId: string;
+      taxKleinunternehmer: string;
+    };
+    privacy: {
+      sections: Array<{ heading: string; paragraphs: string[] }>;
+      consentHeading: string;
+      consentBody: string;
+      rightsHeading: string;
+      rightsIntro: string;
+      rightsItems: string[];
+      authorityNote: string;
+    };
   };
 }
 
@@ -648,5 +668,73 @@ export const en: Dictionary = {
     brandNote: 'Public brand appearance: Joaquín Pino Suárez',
     privacyTitle: 'Privacy Policy (Datenschutz)',
     privacyIntro: 'Data processing overview pursuant to Art. 13 GDPR (DSGVO) and § 25 TDDDG',
+    impressum: {
+      contactHeading: 'Provider and contact',
+      addressLabel: 'Address',
+      addressValue: '[Street & House Number, 10XXX Berlin, Germany]',
+      phoneLabel: 'Phone',
+      phoneValue: '+49 160 96579389',
+      emailLabel: 'Email',
+      taxHeading: 'Tax information',
+      taxVatId: '',
+      taxKleinunternehmer:
+        'Small business within the meaning of § 19 UStG (Umsatzsteuergesetz). Invoices are issued without VAT, and a VAT identification number is not required under the small-business rule.',
+    },
+    privacy: {
+      sections: [
+        {
+          heading: '1. Controller',
+          paragraphs: [
+            'The controller responsible for data processing on this website within the meaning of Art. 4 No. 7 GDPR (DSGVO) is Dante Joaquín Pino Suárez, Berlin, Germany — email pinosuarezjoaquin@gmail.com, phone +49 160 96579389.',
+            'This website is operated under the public brand Joaquín Pino Suárez. Technical measures are documented here openly; this page is not legal advice.',
+          ],
+        },
+        {
+          heading: '2. Hosting and content delivery',
+          paragraphs: [
+            'This website is delivered as static content through Cloudflare Pages and the Cloudflare edge network. On every visit, Cloudflare processes technical connection data such as your IP address, browser type, requested URL, and timestamp in order to deliver the content securely and reliably.',
+            'The legal basis is Art. 6(1)(f) GDPR (DSGVO): the legitimate interest in fast, secure, and resilient delivery. Cloudflare acts as a processor under Art. 28 GDPR (DSGVO), and processing outside the EU relies on the EU standard contractual clauses. Details are available in the privacy policy of Cloudflare.',
+          ],
+        },
+        {
+          heading: '3. Contact form and email',
+          paragraphs: [
+            'The project brief form is processed by a first-party Cloudflare Worker, Cloudflare Turnstile protects it against automated abuse, and transactional email is delivered through Brevo (EU, France). The data you enter — name, email address, selected service and budget, and your message — is used solely to answer your request.',
+            'The legal basis is Art. 6(1)(b) GDPR (DSGVO) for pre-contractual measures and, where applicable, Art. 6(1)(f) GDPR (DSGVO) for the security measures. Requests are deleted once they are resolved, at the latest after six months. This processing becomes active when the form endpoint is deployed in Phase 3; until then the form transmits no data. If you email me directly, the same retention rule applies.',
+          ],
+        },
+        {
+          heading: '4. Privacy-friendly analytics (PostHog Cloud EU)',
+          paragraphs: [
+            'This site runs no analytics, no cookies, and no third-party requests before you actively opt in. If you accept, only the EU-hosted PostHog Cloud (Frankfurt am Main) receives pseudonymous events. IP addresses are discarded and not stored; autocapture is disabled, and only explicit custom events are recorded.',
+            'The legal basis is your consent under § 25 Abs. 1 TDDDG and Art. 6(1)(a) GDPR (DSGVO). Retention is configured to the minimum necessary. You can withdraw consent at any time with effect for the future.',
+          ],
+        },
+        {
+          heading: '5. External booking link (Cal.com)',
+          paragraphs: [
+            'The contact page links to an external booking calendar operated by Cal.com. This website loads no Cal.com scripts, pixels, or cookies; data is transmitted to Cal.com only after you actively click the booking link and enter your details there.',
+            'Data entered on Cal.com is processed under the privacy policy of Cal.com. The legal basis for using the booking service is Art. 6(1)(b) GDPR (DSGVO) where a meeting is arranged.',
+          ],
+        },
+      ],
+      consentHeading: 'Consent and withdrawal',
+      consentBody:
+        'The analytics banner offers acceptance and rejection with equal prominence. Declining loads nothing. You can change or withdraw your choice at any time through “Privacy & Cookie Settings” in the footer — with effect for the future and without any disadvantage.',
+      rightsHeading: 'Your rights as a data subject',
+      rightsIntro:
+        'Under the GDPR (DSGVO) you have the following rights regarding your personal data:',
+      rightsItems: [
+        'Access to the data processed about you (Art. 15 DSGVO)',
+        'Rectification of inaccurate data (Art. 16 DSGVO)',
+        'Erasure (Art. 17 DSGVO)',
+        'Restriction of processing (Art. 18 DSGVO)',
+        'Data portability (Art. 20 DSGVO)',
+        'Objection to processing based on legitimate interests (Art. 21 DSGVO)',
+        'Withdrawal of consent with effect for the future (Art. 7(3) DSGVO)',
+      ],
+      authorityNote:
+        'You also have the right to lodge a complaint with a supervisory authority. The competent authority is the Berliner Beauftragte für Datenschutz und Informationsfreiheit, Friedrichstr. 219, 10969 Berlin.',
+    },
   },
 };
