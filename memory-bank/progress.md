@@ -63,10 +63,15 @@
   - `.clinerules/01-architecture-astro.md`: React Islands Policy retitled **Phase 3 ONLY**, pre-authorized island registry (`ProjectBriefWizard`, `ProjectFilter`, `ConsentBanner`, `DataLabCalculator`), native React 19 `client:visible` rule for multi-step forms, Typeform/Tally ban, and two matching verification items.
   - `.clinerules/03-i18n-copy-legal.md`: **Consultative CTA & Brief Funnel Standard** added to Section 3 plus its Section 5 checklist item.
   - `memory-bank/productContext.md`: consultative funnel and `ProjectBriefWizard.tsx` specification recorded (§8).
-- ☐ **Block 2.3 — Projects** `/projects` & `/de/projekte` + Project 0 `/architecture` & `/de/architektur` — **next**
+- ✅ **Block 2.3A — Typed Content Collections & bilingual 5-block case studies** (branch `feat/projects-architecture`, 2026-12-09)
+  - `src/content.config.ts`: Astro 7 Content Layer `projects` collection — `glob` loader with a path-derived `generateId`, strict Zod schema for `locale` / `slug` / `translationSlug` / `order` / `featured` / `category` / `categoryLabel` / `audienceTag` / `title` / `subtitle` / `role` / `clientContext` / `timeline` / `summary` / `metrics` (2–4) / `stack` (min 2) / optional `liveUrl` / `repoUrl`.
+  - `src/content/projects/en/solana-del-mar.md` + `src/content/projects/de/solana-del-mar.md`: bilingual 5-block study (`Executive Summary` / `Business Context & Stakes` / `Architecture Decisions & Trade-offs` / `Verifiable Artifacts` / `Business Impact & Next Steps`, with the German mirror headings), calibrated to the factual staging status (90% complete, final real-photo swap pending), 3 verifiable metrics (2 studios / 0 KB / EN–DE), explicit _keine Rechtsberatung_ framing; `BookingRouterModal` and `PortfolioGallery` documented as the client repository's islands.
+  - `src/content/projects/en/glow-studio-bi.md` + `src/content/projects/de/glow-studio-bi.md`: PII-free star-schema BI study (Power BI DAX, Power Query M, SQL, Excel unit economics) covering cohort retention, blended CAC, 12-month LTV, service margins, and the profitable exit; warehouse-side attribution described only as explicitly deferred scope.
+  - Gate green: `check` 0 errors / 0 warnings (27 informational Zod-re-export hints), `build` 4 static pages with both locale entries retained, `lint` clean, `format:check` clean, `dist/` **0** `.js` files, `src/` 0 `<script>` tags.
+- ☐ **Block 2.3B — Projects index & detail pages** `/projects` & `/de/projekte` (+ Project 0 `/architecture` & `/de/architektur`) — **next**
+- ✅ Project 1 `Solana del Mar` (Berlin nail studio) — case-study content complete (staged for production launch)
+- ✅ Project 2 `Glow Studio BI` (Power BI & retention pipeline) — case-study content complete
 - ☐ Project 0 `/architecture` live meta-case
-- ☐ Project 1 `Solana del Mar` (Berlin nail studio)
-- ☐ Project 2 `Glow Studio BI` (Power BI & retention pipeline)
 - ☐ Services, About, Contact pages (EN/DE)
 - ☐ Budget selector and pricing transparency UI
 
