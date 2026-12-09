@@ -7,14 +7,14 @@
 
 ## 1. Current State
 
-| Field        | Value                                                                                                                                                                                                                                                                            |
-| ------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Phase        | **Phase 2 — Content & Case Studies**                                                                                                                                                                                                                                             |
-| Block        | **Block 2.3A — Typed Content Collections & Bilingual 5-Block Case Studies** — completed (2026-12-09)                                                                                                                                                                             |
-| Branch       | `feat/projects-architecture`                                                                                                                                                                                                                                                     |
-| Base commit  | `d24ca4e` — `Merge pull request #4 from jpinosuarez/refactor/cta-brief-funnel`                                                                                                                                                                                                   |
-| Working tree | 7 files — `src/content.config.ts`, `src/content/projects/en/solana-del-mar.md`, `src/content/projects/de/solana-del-mar.md`, `src/content/projects/en/glow-studio-bi.md`, `src/content/projects/de/glow-studio-bi.md`, `memory-bank/activeContext.md`, `memory-bank/progress.md` |
-| Next block   | **Phase 2 — Block 2.3B: Projects Index & Detail Pages** (`/projects` & `/de/projekte`) + Project 0 `/architecture` & `/de/architektur`                                                                                                                                           |
+| Field        | Value                                                                                                                                                                                                                                                        |
+| ------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Phase        | **Phase 2 — Content & Case Studies**                                                                                                                                                                                                                         |
+| Block        | **Block 2.3B — Projects Index & Dynamic 5-Block Detail Pages** — completed (2026-12-09)                                                                                                                                                                      |
+| Branch       | `feat/projects-architecture`                                                                                                                                                                                                                                 |
+| Base commit  | `d24ca4e` — `Merge pull request #4 from jpinosuarez/refactor/cta-brief-funnel`                                                                                                                                                                               |
+| Working tree | 7 files — `src/components/ui/CaseStudyCard.astro`, `src/pages/projects/index.astro`, `src/pages/de/projekte/index.astro`, `src/pages/projects/[slug].astro`, `src/pages/de/projekte/[slug].astro`, `memory-bank/activeContext.md`, `memory-bank/progress.md` |
+| Next block   | **Phase 2 — Block 2.3C: Project 0 — Live Architecture** (`/architecture` & `/de/architektur`)                                                                                                                                                                |
 
 > **Phase 1 status:** fully completed — the earlier note that Block 1.4 was still open is superseded. Block 1.4 (Cloudflare Pages deploy pipeline + GATE 1 visual audit) is confirmed complete by the maintainer, and Phase 1 is signed off.
 
@@ -66,6 +66,12 @@
   - `src/content/projects/en/glow-studio-bi.md` + `de/glow-studio-bi.md` — PII-free star-schema BI case study (Power BI DAX, Power Query M, SQL, Excel unit economics) covering cohort retention, blended CAC, 12-month LTV, service margins, and the profitable exit; warehouse-side attribution is described only as explicitly deferred scope.
   - Gate green: `check` 0 errors / 0 warnings (27 informational Zod-re-export hints), `build` 4 static pages with both locale entries retained, `lint` clean, `format:check` clean, `dist/` ships **0** `.js` files and `src/` has 0 `<script>` tags.
 
+- **Block 2.3B completed** (2026-12-09, branch `feat/projects-architecture`) — bilingual Projects catalog and dynamic 5-block case study pages:
+  - `src/components/ui/CaseStudyCard.astro` — 0 KB JS card: category `Badge` + mono audience tag, `<h3>`, summary, a 3-column `tabular-nums` metrics strip, stack `Badge`s, and the secondary CTA.
+  - `src/pages/projects/index.astro` + `src/pages/de/projekte/index.astro` — four-band index (`dark` header → `light` static filter pills + `CaseStudyCard` stack → `mint` Project 0 architecture teaser → `light` `bg-dark-indigo` closing callout), querying `getCollection('projects')` by `locale` and sorting by `order`; the filter pills are presentational only (active "All" carries `aria-current="true"`).
+  - `src/pages/projects/[slug].astro` + `src/pages/de/projekte/[slug].astro` — `getStaticPaths` detail routes rendering the `dark` executive header (back link, category badge, subtitle, metadata strip, stack badges, optional hardened `repoUrl` link, `MetricCard` grid), the `light max-w-3xl` `<Content />` 5-block narrative, and the closing callout; `slug={translationSlug}` keeps `hreflang` and the language switch 1-to-1.
+  - Gate green: `check` 0 errors / 0 warnings (27 hints), `build` **10** static pages, `lint` clean, `format:check` clean, `dist/` ships **0** `.js` files, 0 `<script>` tags, no raw hex outside `global.css`; reciprocal `hreflang` + `x-default` verified on both detail routes.
+
 ## 3. What Exists in the Repository Right Now
 
 - Full 0 KB JS global shell + typed bilingual i18n + design-system primitives are in place.
@@ -74,20 +80,19 @@
 - Both DualRouter cards link to the now-live Services route (`/services` / `/de/leistungen`), which renders all four transparent-pricing packages, the 5-step process, and the native `<details>` FAQ.
 - Home-page copy for **Featured Work**, **Process**, **Production Stack**, **Architecture teaser**, and the **Closing CTA** now exists in both dictionaries and is fully rendered by `HomeSections.astro`.
 - `DualRouteCard` and `MetricCard` are now rendered by the Home page (Bands 2 and 5).
-- Four bilingual case-study entries are authored under `src/content/projects/` and validated by the `projects` collection schema; no `/projects` page renders them yet (Block 2.3B).
+- Four bilingual case-study entries are authored under `src/content/projects/` and rendered by the `/projects` + `/de/projekte` indexes and their dynamic detail routes (`/projects/[slug]`, `/de/projekte/[slug]`).
 - Build emits `dist/index.html` (EN, `lang="en"`) and `dist/de/index.html` (DE, `lang="de"`) with reciprocal `hreflang` and locale-correct canonical; `dist/` ships **0** `.js` files and 0 `<script>` tags.
 - Verified: no raw hex outside `global.css`, no `<script>` in components/layouts, `path aliases` only, WCAG token classes only.
 
 ## 4. Immediate Next Step
 
-**Phase 2 — Block 2.3B: Projects Index & Detail Pages (`/projects` & `/de/projekte`) + Project 0 `/architecture` & `/de/architektur`**
+**Phase 2 — Block 2.3C: Project 0 — Live Architecture (`/architecture` & `/de/architektur`)**
 
-1. Build `src/pages/projects.astro` and `src/pages/de/projekte.astro` as the bilingual Projects index, consuming `getCollection('projects')` filtered by `locale` and sorted by `order`, plus `t.projects.header` and the static `t.projects.filterLabels` labels (no JS filtering — `ProjectFilter.tsx` is Phase 3).
-2. Build the dynamic detail routes (`/projects/[slug]` and `/de/projekte/[slug]`) with `getStaticPaths`, resolving the counterpart through `translationSlug` and `getLocalizedPath(locale, 'project_detail', slug)` so `LanguageSwitcher` and reciprocal `hreflang` stay 1-to-1.
-3. Render the author-owned 5-block Markdown body via `render(entry)`; do not duplicate the `## 1.`–`## 5.` headings in page chrome.
-4. Use frontmatter `metrics` with the existing `MetricCard` primitive (mono `tabular-nums`), `stack` as `Badge` tokens, and `categoryLabel` / `audienceTag` as static labels.
-5. Build Project 0 `/architecture` + `/de/architektur` from `t.architecture.*` — the site's live meta-case with 0 KB JS.
-6. Keep the mandatory gate green and keep `dist/` at **0** `.js` files and `src/` free of `<script>` tags.
+1. Create `src/pages/architecture.astro` and `src/pages/de/architektur.astro` composing `<BaseLayout locale=... routeKey="architecture" title={t.architecture.header.title} description={t.architecture.header.subtitle}>`.
+2. Band 1 on the `dark` surface: `Badge variant="tech" surface="dark"` eyebrow, a single `<h1>`, and the subtitle capped at `max-w-[60ch]`.
+3. Band 2: render `t.architecture.metrics` through the existing `MetricCard` primitive (`surface="dark"`, mono `tabular-nums`) in a responsive 3-column grid.
+4. Band 3: render `t.architecture.sections` as 0 KB JS editorial blocks on a `light` or `mint` surface — no new copy, no hex, aliases only.
+5. Keep the mandatory gate green (`check` / `build` / `lint` / `format:check`), `dist/` at **0** `.js` files, `src/` free of `<script>` tags, and expect **12** static pages (10 + `/architecture` + `/de/architektur`).
 
 ## 5. Open Items / Watchlist
 
@@ -107,3 +112,5 @@
 - `home.processSteps[0]` still says "A short call" — untouched by the CTA alignment; reconcile it when the Home process copy is next revised.
 - The `projects` collection uses a path-derived `generateId` (`en/solana-del-mar`, `de/solana-del-mar`, …) because the brand `slug` is intentionally shared across locales; without it the glob loader treats the two locale files as duplicate slugs and one entry overwrites the other. `id`/`getStaticPaths` consumers should key on the generated id, while routing uses `slug` + `translationSlug`.
 - `astro check` reports **0 errors / 0 warnings / 27 hints**; the hints are Astro's deprecation notice for the `z` re-export from `astro:content`. The import is mandated by the Block 2.3A spec, so it stays until a task explicitly authorizes `astro/zod`.
+- The `/projects` filter pills are static presentational `<span>`s (active "All" carries `aria-current="true"`); interactive filtering is reserved for the Phase 3 `ProjectFilter.tsx` island per the 0 KB JS rule.
+- `CaseStudyCard.featured` is declared for spec parity but intentionally unused in the current layout; revisit it when Phase 3 filtering distinguishes featured entries. Detail pages pass `translationSlug` to `BaseLayout` so `hreflang` and the `LanguageSwitcher` stay 1-to-1, and `t.projects.blockHeadings` remains unused because the author-owned Markdown governs the 5 blocks.

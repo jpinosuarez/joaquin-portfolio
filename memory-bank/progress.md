@@ -68,10 +68,14 @@
   - `src/content/projects/en/solana-del-mar.md` + `src/content/projects/de/solana-del-mar.md`: bilingual 5-block study (`Executive Summary` / `Business Context & Stakes` / `Architecture Decisions & Trade-offs` / `Verifiable Artifacts` / `Business Impact & Next Steps`, with the German mirror headings), calibrated to the factual staging status (90% complete, final real-photo swap pending), 3 verifiable metrics (2 studios / 0 KB / EN–DE), explicit _keine Rechtsberatung_ framing; `BookingRouterModal` and `PortfolioGallery` documented as the client repository's islands.
   - `src/content/projects/en/glow-studio-bi.md` + `src/content/projects/de/glow-studio-bi.md`: PII-free star-schema BI study (Power BI DAX, Power Query M, SQL, Excel unit economics) covering cohort retention, blended CAC, 12-month LTV, service margins, and the profitable exit; warehouse-side attribution described only as explicitly deferred scope.
   - Gate green: `check` 0 errors / 0 warnings (27 informational Zod-re-export hints), `build` 4 static pages with both locale entries retained, `lint` clean, `format:check` clean, `dist/` **0** `.js` files, `src/` 0 `<script>` tags.
-- ☐ **Block 2.3B — Projects index & detail pages** `/projects` & `/de/projekte` (+ Project 0 `/architecture` & `/de/architektur`) — **next**
-- ✅ Project 1 `Solana del Mar` (Berlin nail studio) — case-study content complete (staged for production launch)
-- ✅ Project 2 `Glow Studio BI` (Power BI & retention pipeline) — case-study content complete
-- ☐ Project 0 `/architecture` live meta-case
+- ✅ **Block 2.3B — Projects index & dynamic 5-block case study pages** (branch `feat/projects-architecture`, 2026-12-09)
+  - `src/components/ui/CaseStudyCard.astro`: 0 KB JS card — category badge + mono audience tag, `<h3>`, summary, 3-column `tabular-nums` metrics strip, stack `Badge`s, and the secondary CTA.
+  - `src/pages/projects/index.astro` + `src/pages/de/projekte/index.astro`: four-band bilingual index (`dark` header → `light` static filter pills + `CaseStudyCard` stack → `mint` Project 0 teaser → `light` `bg-dark-indigo` closing callout), `getCollection('projects')` filtered by `locale` and sorted by `order`.
+  - `src/pages/projects/[slug].astro` + `src/pages/de/projekte/[slug].astro`: `getStaticPaths` detail routes rendering the `dark` executive header (back link, category badge, subtitle, metadata strip, stack badges, optional hardened `repoUrl` link, `MetricCard` grid), the `light max-w-3xl` `<Content />` 5-block narrative, and the closing callout; `slug={translationSlug}` keeps `hreflang` 1-to-1.
+  - Gate green: `check` 0 errors / 0 warnings (27 hints), `build` **10** static pages, `lint` clean, `format:check` clean, `dist/` **0** `.js` files and 0 `<script>` tags; reciprocal `hreflang` + `x-default` verified on both detail routes.
+- ☐ **Block 2.3C — Project 0 live architecture** `/architecture` & `/de/architektur` — **next**
+- ✅ Project 1 `Solana del Mar` (Berlin nail studio) — case-study content + bilingual detail pages complete (staged for production launch)
+- ✅ Project 2 `Glow Studio BI` (Power BI & retention pipeline) — case-study content + bilingual detail pages complete
 - ☐ Services, About, Contact pages (EN/DE)
 - ☐ Budget selector and pricing transparency UI
 

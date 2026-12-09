@@ -1,0 +1,133 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Badge from '@components/ui/Badge.astro';
+import Button from '@components/ui/Button.astro';
+import CaseStudyCard from '@components/ui/CaseStudyCard.astro';
+import SurfaceSection from '@components/ui/SurfaceSection.astro';
+import { getLocalizedPath } from '@i18n/routes';
+import { useTranslations } from '@i18n/utils';
+
+const t = useTranslations('de');
+
+const projects = (await getCollection('projects', ({ data }) => data.locale === 'de')).sort(
+  (a, b) => a.data.order - b.data.order,
+);
+
+const filterLabels = [
+  t.projects.filterLabels.all,
+  t.projects.filterLabels.web_cro,
+  t.projects.filterLabels.tracking_dsgvo,
+  t.projects.filterLabels.data_analytics,
+];
+
+const contactHref = getLocalizedPath('de', 'contact');
+const servicesHref = getLocalizedPath('de', 'services');
+const architectureHref = getLocalizedPath('de', 'architecture');
+---
+
+<BaseLayout
+  locale="de"
+  routeKey="projects"
+  title={t.projects.header.title}
+  description={t.projects.header.subtitle}
+>
+  <SurfaceSection surface="dark">
+    <Badge variant="tech" surface="dark">
+      {t.projects.header.eyebrow}
+    </Badge>
+    <h1 class="mt-5 font-display text-3xl font-extrabold leading-[1.1] tracking-tight text-dark-text-primary sm:text-4xl lg:text-5xl">
+      {t.projects.header.title}
+    </h1>
+    <p class="mt-5 max-w-[60ch] text-base text-dark-text-secondary md:text-lg">
+      {t.projects.header.subtitle}
+    </p>
+  </SurfaceSection>
+
+  <SurfaceSection surface="light">
+    <h2 class="sr-only">{t.nav.projects}</h2>
+
+    <div class="flex flex-wrap gap-3">
+      {filterLabels.map((label, index) => (
+        <span
+          class:list={[
+            'inline-flex min-h-[44px] items-center rounded-full border bg-light-card px-4 font-mono text-xs tracking-wider uppercase',
+            index === 0
+              ? 'border-light-cta-bg text-light-cta-bg'
+              : 'border-light-border text-light-text-secondary',
+          ]}
+          aria-current={index === 0 ? 'true' : undefined}
+        >
+          {label}
+        </span>
+      ))}
+    </div>
+
+    <div class="mt-8 space-y-8">
+      {projects.map((entry) => (
+        <CaseStudyCard
+          href={getLocalizedPath('de', 'project_detail', entry.data.slug)}
+          categoryLabel={entry.data.categoryLabel}
+          audienceTag={entry.data.audienceTag}
+          title={entry.data.title}
+          summary={entry.data.summary}
+          metrics={entry.data.metrics}
+          stack={entry.data.stack}
+          ctaLabel={t.projects.viewCaseLabel}
+          featured={entry.data.featured}
+        />
+      ))}
+    </div>
+  </SurfaceSection>
+
+  <SurfaceSection surface="mint">
+    <Badge variant="tech" surface="light">
+      {t.home.architectureTeaserEyebrow}
+    </Badge>
+    <h2 class="mt-4 font-display text-2xl font-bold tracking-tight text-light-text-primary md:text-4xl">
+      {t.home.architectureTeaserTitle}
+    </h2>
+    <p class="mt-4 max-w-[60ch] text-base text-light-text-secondary md:text-lg">
+      {t.home.architectureTeaserBody}
+    </p>
+    <div class="mt-8">
+      <Button variant="primary" surface="light" href={architectureHref} class="w-full sm:w-auto">
+        {t.home.architectureTeaserCta}
+      </Button>
+    </div>
+  </SurfaceSection>
+
+  <SurfaceSection surface="light">
+    <div class="rounded-2xl border border-dark-border bg-dark-indigo p-8 text-dark-text-primary md:p-12">
+      <Badge variant="category" surface="dark">
+        {t.home.closingEyebrow}
+      </Badge>
+      <h2 class="mt-4 max-w-2xl font-display text-2xl font-bold tracking-tight text-dark-text-primary md:text-4xl">
+        {t.home.closingHeadline}
+      </h2>
+      <p class="mt-4 max-w-[58ch] text-base text-dark-text-secondary md:text-lg">
+        {t.home.closingSubheadline}
+      </p>
+      <div class="mt-8 flex flex-col gap-4 sm:flex-row sm:items-center">
+        <Button
+          variant="primary"
+          surface="dark"
+          size="lg"
+          href={contactHref}
+          class="w-full sm:w-auto"
+        >
+          {t.home.closingPrimaryCta}
+        </Button>
+        <Button
+          variant="secondary"
+          surface="dark"
+          size="lg"
+          href={servicesHref}
+          class="w-full sm:w-auto"
+        >
+          {t.nav.services}
+        </Button>
+      </div>
+    </div>
+  </SurfaceSection>
+</BaseLayout>
