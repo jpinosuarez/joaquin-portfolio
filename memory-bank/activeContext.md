@@ -7,14 +7,14 @@
 
 ## 1. Current State
 
-| Field        | Value                                                                                                                                                                                                                                                        |
-| ------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Phase        | **Phase 2 — Content & Case Studies**                                                                                                                                                                                                                         |
-| Block        | **Block 2.3B — Projects Index & Dynamic 5-Block Detail Pages** — completed (2026-12-09)                                                                                                                                                                      |
-| Branch       | `feat/projects-architecture`                                                                                                                                                                                                                                 |
-| Base commit  | `d24ca4e` — `Merge pull request #4 from jpinosuarez/refactor/cta-brief-funnel`                                                                                                                                                                               |
-| Working tree | 7 files — `src/components/ui/CaseStudyCard.astro`, `src/pages/projects/index.astro`, `src/pages/de/projekte/index.astro`, `src/pages/projects/[slug].astro`, `src/pages/de/projekte/[slug].astro`, `memory-bank/activeContext.md`, `memory-bank/progress.md` |
-| Next block   | **Phase 2 — Block 2.3C: Project 0 — Live Architecture** (`/architecture` & `/de/architektur`)                                                                                                                                                                |
+| Field        | Value                                                                                                                                                                     |
+| ------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Phase        | **Phase 2 — Content & Case Studies**                                                                                                                                      |
+| Block        | **Block 2.3 — Projects, Case Studies & Project 0** (2.3A, 2.3B, 2.3C) — completed (2026-12-09)                                                                            |
+| Branch       | `feat/projects-architecture`                                                                                                                                              |
+| Base commit  | `d24ca4e` — `Merge pull request #4 from jpinosuarez/refactor/cta-brief-funnel`                                                                                            |
+| Working tree | 6 files — `src/i18n/en.ts`, `src/i18n/de.ts`, `src/pages/architecture.astro`, `src/pages/de/architektur.astro`, `memory-bank/activeContext.md`, `memory-bank/progress.md` |
+| Next block   | **Phase 2 — Block 2.4: About, Contact, Legal Pages & Visual Assets Pack**                                                                                                 |
 
 > **Phase 1 status:** fully completed — the earlier note that Block 1.4 was still open is superseded. Block 1.4 (Cloudflare Pages deploy pipeline + GATE 1 visual audit) is confirmed complete by the maintainer, and Phase 1 is signed off.
 
@@ -72,6 +72,11 @@
   - `src/pages/projects/[slug].astro` + `src/pages/de/projekte/[slug].astro` — `getStaticPaths` detail routes rendering the `dark` executive header (back link, category badge, subtitle, metadata strip, stack badges, optional hardened `repoUrl` link, `MetricCard` grid), the `light max-w-3xl` `<Content />` 5-block narrative, and the closing callout; `slug={translationSlug}` keeps `hreflang` and the language switch 1-to-1.
   - Gate green: `check` 0 errors / 0 warnings (27 hints), `build` **10** static pages, `lint` clean, `format:check` clean, `dist/` ships **0** `.js` files, 0 `<script>` tags, no raw hex outside `global.css`; reciprocal `hreflang` + `x-default` verified on both detail routes.
 
+- **Block 2.3C completed** (2026-12-09, branch `feat/projects-architecture`) — Project 0 live architecture meta-case:
+  - `src/i18n/en.ts` + `src/i18n/de.ts` — additive `architecture` extension (same typed shape, `de` still `satisfies Dictionary`): new `decisionsHeading`, `tags` on each of the 4 `sections`, and a `telemetry` block (`heading`, `intro`, `legalNote`, 6 rows including the explicit "Tracked events — explicit custom events only (zero PII, autocapture disabled)" row).
+  - `src/pages/architecture.astro` + `src/pages/de/architektur.astro` — four alternating bands: `dark` technical header with 3 `MetricCard`s → `light` 2-column pillar cards with `01..04` mono `tabular-nums` badges and tech tags → `mint` § 25 TDDDG telemetry table with the _keine Rechtsberatung_ note → `light` `bg-dark-indigo` closing callout. 0 KB JS.
+  - Gate green: `check` 0 errors / 0 warnings (27 hints), `build` **12** static pages, `lint` clean, `format:check` clean, `dist/` ships **0** `.js` files, 0 `<script>` tags, no raw hex outside `global.css`; reciprocal `hreflang` + `x-default` verified on `/architecture` and `/de/architektur`.
+
 ## 3. What Exists in the Repository Right Now
 
 - Full 0 KB JS global shell + typed bilingual i18n + design-system primitives are in place.
@@ -81,18 +86,18 @@
 - Home-page copy for **Featured Work**, **Process**, **Production Stack**, **Architecture teaser**, and the **Closing CTA** now exists in both dictionaries and is fully rendered by `HomeSections.astro`.
 - `DualRouteCard` and `MetricCard` are now rendered by the Home page (Bands 2 and 5).
 - Four bilingual case-study entries are authored under `src/content/projects/` and rendered by the `/projects` + `/de/projekte` indexes and their dynamic detail routes (`/projects/[slug]`, `/de/projekte/[slug]`).
+- Project 0 is now a live bilingual meta-case at `/architecture` and `/de/architektur` (dark metrics → light 4-pillar guardrails → mint § 25 TDDDG telemetry table → closing CTA), backed by the extended `t.architecture` keys.
 - Build emits `dist/index.html` (EN, `lang="en"`) and `dist/de/index.html` (DE, `lang="de"`) with reciprocal `hreflang` and locale-correct canonical; `dist/` ships **0** `.js` files and 0 `<script>` tags.
 - Verified: no raw hex outside `global.css`, no `<script>` in components/layouts, `path aliases` only, WCAG token classes only.
 
 ## 4. Immediate Next Step
 
-**Phase 2 — Block 2.3C: Project 0 — Live Architecture (`/architecture` & `/de/architektur`)**
+**Phase 2 — Block 2.4: About, Contact, Legal Pages & Visual Assets Pack**
 
-1. Create `src/pages/architecture.astro` and `src/pages/de/architektur.astro` composing `<BaseLayout locale=... routeKey="architecture" title={t.architecture.header.title} description={t.architecture.header.subtitle}>`.
-2. Band 1 on the `dark` surface: `Badge variant="tech" surface="dark"` eyebrow, a single `<h1>`, and the subtitle capped at `max-w-[60ch]`.
-3. Band 2: render `t.architecture.metrics` through the existing `MetricCard` primitive (`surface="dark"`, mono `tabular-nums`) in a responsive 3-column grid.
-4. Band 3: render `t.architecture.sections` as 0 KB JS editorial blocks on a `light` or `mint` surface — no new copy, no hex, aliases only.
-5. Keep the mandatory gate green (`check` / `build` / `lint` / `format:check`), `dist/` at **0** `.js` files, `src/` free of `<script>` tags, and expect **12** static pages (10 + `/architecture` + `/de/architektur`).
+1. Build `/about` + `/de/ueber-mich` from `t.about.*` (header, story paragraphs, download labels, Spanish note, experience/credentials headings) and `/contact` + `/de/kontakt` from `t.contact.*`.
+2. Ship the legal pages `/impressum` + `/de/impressum` (§ 5 DDG, full civil name) and `/datenschutz` + `/de/datenschutz` (Art. 13 DSGVO + § 25 TDDDG, 0 cookies / 0 PostHog requests before opt-in) from the existing `legal.*` dictionary keys.
+3. Add the visual assets pack (CV / 3-minute portfolio downloads) behind `t.about.downloadCvLabel` / `downloadPortfolioLabel`, all 0 KB JS and alias-only imports.
+4. Keep the gate green, `dist/` at **0** `.js` files, `src/` free of `<script>` tags, and expand the static route count from 12 to 20 (About, Contact, Impressum, Datenschutz in both locales).
 
 ## 5. Open Items / Watchlist
 
@@ -114,3 +119,5 @@
 - `astro check` reports **0 errors / 0 warnings / 27 hints**; the hints are Astro's deprecation notice for the `z` re-export from `astro:content`. The import is mandated by the Block 2.3A spec, so it stays until a task explicitly authorizes `astro/zod`.
 - The `/projects` filter pills are static presentational `<span>`s (active "All" carries `aria-current="true"`); interactive filtering is reserved for the Phase 3 `ProjectFilter.tsx` island per the 0 KB JS rule.
 - `CaseStudyCard.featured` is declared for spec parity but intentionally unused in the current layout; revisit it when Phase 3 filtering distinguishes featured entries. Detail pages pass `translationSlug` to `BaseLayout` so `hreflang` and the `LanguageSwitcher` stay 1-to-1, and `t.projects.blockHeadings` remains unused because the author-owned Markdown governs the 5 blocks.
+- `t.architecture.sections[].tags`, `decisionsHeading`, and `telemetry` (heading/intro/legalNote/6 rows) were added in Block 2.3C; `telemetry.legalNote` is the architecture page's _keine Rechtsberatung_ source. Keep `en.ts` and `de.ts` in sync (`de` must keep `satisfies Dictionary`).
+- The architecture telemetry table documents technical measures only; the authoritative § 25 TDDDG / Art. 13 DSGVO copy remains the `/datenschutz` legal page planned for Block 2.4.

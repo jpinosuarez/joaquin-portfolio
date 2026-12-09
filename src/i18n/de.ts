@@ -341,24 +341,62 @@ export const de = {
       { value: '100 %', label: 'Selbst gehostete Fonts' },
       { value: 'EU / Frankfurt', label: 'Standort der Analytics-Daten' },
     ],
+    decisionsHeading: 'Architektur-Entscheidungen & Stack-Disziplin',
     sections: [
       {
         title: 'Statisch aufgebaut, schnell ausgeliefert',
         body: 'Mit Astro als statische Website gebaut und auf Cloudflare Pages bereitgestellt: Seiten werden als vorgerendertes HTML ausgeliefert, ohne clientseitiges Data-Fetching und ohne Framework-Runtime im Kern.',
+        tags: ['Astro statisch', 'Cloudflare Pages', '0 KB Core-JS'],
       },
       {
         title: 'Selbst gehostete Fonts',
         body: 'Alle Fonts sind selbst gehostet und werden von derselben Domain ausgeliefert – keine Anfragen an Drittanbieter-Font- oder CDN-Hosts. Das schützt die Privatsphäre und hält die Ladezeiten kurz.',
+        tags: ['Fontsource', 'Kein Google Fonts', 'Same-Origin'],
       },
       {
         title: 'Datenschutzfreundliche Analytics',
         body: 'Analytics ist Opt-in und EU-gehostet (PostHog Cloud EU, Frankfurt am Main). Es lädt nichts und setzt keine Cookies, bis du ausdrücklich zustimmst.',
+        tags: ['PostHog Cloud EU', 'Opt-in', '§ 25 TDDDG'],
       },
       {
         title: 'Barrierefreiheit von Anfang an',
         body: 'Semantische Landmarks, sichtbare Fokus-Stile, Touch-Ziele mit 44×44 px und Unterstützung für reduzierte Bewegung sind eingebaut – angestrebt wird WCAG 2.1 AA, mit AAA, wo ein konformer Token existiert.',
+        tags: ['WCAG 2.1 AA', 'BFSG', '44-px-Ziele'],
       },
     ],
+    telemetry: {
+      heading: 'Datenschutzfreundliche Telemetrie (§ 25 TDDDG)',
+      intro:
+        'Diese Website betreibt ohne deine ausdrückliche Zustimmung keinerlei Analytics, keine Cookies und keine Drittanbieter-Anfragen. Wenn du zustimmst, erhält ausschließlich EU-gehostetes PostHog Cloud (Frankfurt am Main) pseudonyme Ereignisse. Hier werden technische Maßnahmen dokumentiert – das ist keine rechtliche Zertifizierung und keine Rechtsberatung.',
+      legalNote:
+        'Dokumentation der technischen Umsetzung – keine Rechtsberatung. Lass deine konkrete Konfiguration von einer Anwältin oder einem Anwalt prüfen.',
+      rows: [
+        {
+          label: 'Analytics-Anbieter',
+          value: 'PostHog Cloud EU (Frankfurt am Main)',
+        },
+        {
+          label: 'Rechtsgrundlage für Zugriff',
+          value: '§ 25 TDDDG (Opt-in-Einwilligung)',
+        },
+        {
+          label: 'Verarbeitete Daten',
+          value: 'Pseudonyme Ereignisse; keine IP-Speicherung',
+        },
+        {
+          label: 'Erfasste Ereignisse',
+          value: 'Nur explizite Custom-Events (keine PII, Autocapture deaktiviert)',
+        },
+        {
+          label: 'Cookies vor Opt-in',
+          value: '0',
+        },
+        {
+          label: 'Aufbewahrung',
+          value: 'Konfigurierbar; Minimum, das nötig ist',
+        },
+      ],
+    },
   },
   about: {
     header: {

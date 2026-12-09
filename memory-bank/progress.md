@@ -73,10 +73,14 @@
   - `src/pages/projects/index.astro` + `src/pages/de/projekte/index.astro`: four-band bilingual index (`dark` header → `light` static filter pills + `CaseStudyCard` stack → `mint` Project 0 teaser → `light` `bg-dark-indigo` closing callout), `getCollection('projects')` filtered by `locale` and sorted by `order`.
   - `src/pages/projects/[slug].astro` + `src/pages/de/projekte/[slug].astro`: `getStaticPaths` detail routes rendering the `dark` executive header (back link, category badge, subtitle, metadata strip, stack badges, optional hardened `repoUrl` link, `MetricCard` grid), the `light max-w-3xl` `<Content />` 5-block narrative, and the closing callout; `slug={translationSlug}` keeps `hreflang` 1-to-1.
   - Gate green: `check` 0 errors / 0 warnings (27 hints), `build` **10** static pages, `lint` clean, `format:check` clean, `dist/` **0** `.js` files and 0 `<script>` tags; reciprocal `hreflang` + `x-default` verified on both detail routes.
-- ☐ **Block 2.3C — Project 0 live architecture** `/architecture` & `/de/architektur` — **next**
+- ✅ **Block 2.3C — Project 0 live architecture** (branch `feat/projects-architecture`, 2026-12-09)
+  - `src/i18n/en.ts` + `src/i18n/de.ts`: additive `architecture` extension — `decisionsHeading`, `sections[].tags`, and `telemetry` (`heading`, `intro`, `legalNote`, 6 rows incl. "Tracked events — explicit custom events only / zero PII / autocapture disabled"), mirrored in professional _Du_ with `satisfies Dictionary` intact.
+  - `src/pages/architecture.astro` + `src/pages/de/architektur.astro`: 4-band meta-case (`dark` header + 3 `MetricCard`s → `light` 4 pillar cards with `01..04` badges and tech tags → `mint` § 25 TDDDG telemetry table + _keine Rechtsberatung_ note → `light` `bg-dark-indigo` closing callout), 0 KB JS.
+  - Gate green: `check` 0 errors / 0 warnings (27 hints), `build` **12** static pages, `lint` clean, `format:check` clean, `dist/` **0** `.js`, 0 `<script>` tags, no hex outside `global.css`; reciprocal `hreflang` + `x-default` verified.
+- ☐ **Block 2.4 — About, Contact, Legal Pages & Visual Assets Pack** — **next**
 - ✅ Project 1 `Solana del Mar` (Berlin nail studio) — case-study content + bilingual detail pages complete (staged for production launch)
 - ✅ Project 2 `Glow Studio BI` (Power BI & retention pipeline) — case-study content + bilingual detail pages complete
-- ☐ Services, About, Contact pages (EN/DE)
+- ☐ About & Contact pages (EN/DE) — Block 2.4
 - ☐ Budget selector and pricing transparency UI
 
 ## Phase 3 — Interactive Islands & Integrations
