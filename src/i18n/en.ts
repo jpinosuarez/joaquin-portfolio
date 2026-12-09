@@ -201,7 +201,7 @@ export const en: Dictionary = {
     architecture: 'Architecture',
     about: 'About',
     contact: 'Contact',
-    ctaPrimary: 'Book a 20-min Call',
+    ctaPrimary: 'Start a project',
     menuOpen: 'Open menu',
     menuClose: 'Close menu',
     languageLabel: 'Language',
@@ -221,7 +221,7 @@ export const en: Dictionary = {
     headline: 'Websites & Data that bring you clients — clear, fast, and built to convert.',
     subheadline:
       'I help founders, independent businesses, and digital teams turn visitors into bookings and leads—combining clean web design with clear, actionable business data.',
-    ctaPrimary: 'Book a free 20-min call',
+    ctaPrimary: 'Start a project',
     ctaSecondary: 'Explore real projects',
     trustCardTitle: 'Why clients work with me',
     trustSignals: [
@@ -320,8 +320,8 @@ export const en: Dictionary = {
     closingEyebrow: 'READY TO START?',
     closingHeadline: 'Let’s turn your website and data into a reliable growth engine.',
     closingSubheadline:
-      'Book a free 20-minute intro call to discuss your website, tracking setup, or business analytics.',
-    closingPrimaryCta: 'Book a free 20-min call',
+      'Answer 5 quick questions about your website or analytics goals—I will review your setup beforehand and follow up within 1 business day.',
+    closingPrimaryCta: 'Start a project',
     closingSecondaryCta: 'Learn more about my background',
   },
   dualRouter: {
@@ -432,8 +432,9 @@ export const en: Dictionary = {
       heading: 'A simple, predictable process',
       steps: [
         {
-          title: 'Intro call',
-          description: 'A free 20-minute call to understand your goals, audience, and constraints.',
+          title: 'Quick Project Brief & Assessment Call',
+          description:
+            'Complete the 2-minute interactive project brief so I can review your current website and goals beforehand, followed by a focused 20-minute video call to walk through initial findings and next steps.',
         },
         {
           title: 'Clear proposal',

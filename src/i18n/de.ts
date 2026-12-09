@@ -20,7 +20,7 @@ export const de = {
     architecture: 'Architektur',
     about: 'Über mich',
     contact: 'Kontakt',
-    ctaPrimary: '20-Min. Gespräch buchen',
+    ctaPrimary: 'Projekt anfragen',
     menuOpen: 'Menü öffnen',
     menuClose: 'Menü schließen',
     languageLabel: 'Sprache',
@@ -41,7 +41,7 @@ export const de = {
       'Websites & Daten, die dir Kunden bringen – klar, schnell und auf Anfragen optimiert.',
     subheadline:
       'Ich helfe Gründern, unabhängigen Unternehmen und digitalen Teams, aus Besuchern Buchungen und Anfragen zu machen – mit klarem Webdesign und verständlichen, umsetzbaren Geschäftsdaten.',
-    ctaPrimary: 'Kostenloses 20-Min. Gespräch',
+    ctaPrimary: 'Projekt anfragen',
     ctaSecondary: 'Projekte ansehen',
     trustCardTitle: 'Warum Kund:innen mit mir arbeiten',
     trustSignals: [
@@ -142,8 +142,8 @@ export const de = {
     closingHeadline:
       'Lass uns deine Website und deine Daten zu einer verlässlichen Wachstumsmaschine machen.',
     closingSubheadline:
-      'Buche ein kostenloses 20-minütiges Kennenlerngespräch, um deine Website, dein Tracking-Setup oder deine Business-Analytics zu besprechen.',
-    closingPrimaryCta: 'Kostenloses 20-Min.-Gespräch buchen',
+      'Beantworte 5 kurze Fragen zu deiner Website oder deinen Analytics-Zielen – ich prüfe dein Setup vorab und melde mich innerhalb eines Werktags.',
+    closingPrimaryCta: 'Projekt anfragen',
     closingSecondaryCta: 'Mehr über meinen Hintergrund erfahren',
   },
   dualRouter: {
@@ -254,9 +254,9 @@ export const de = {
       heading: 'Ein einfacher, planbarer Ablauf',
       steps: [
         {
-          title: 'Kennenlerngespräch',
+          title: 'Projekt-Briefing & Ersteinschätzung',
           description:
-            'Ein kostenloses 20-Minuten-Gespräch, um Ziele, Zielgruppe und Rahmenbedingungen zu verstehen.',
+            'Du füllst in 2 Minuten das interaktive Projekt-Briefing aus, damit ich deine aktuelle Website und Ziele vorab prüfen kann – anschließend besprechen wir in einem fokussierten 20-Minuten-Videocall die ersten Erkenntnisse und nächsten Schritte.',
         },
         {
           title: 'Klares Angebot',

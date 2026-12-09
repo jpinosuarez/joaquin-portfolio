@@ -1,6 +1,6 @@
 # Product Context
 
-**Last updated:** 2026-12-08
+**Last updated:** 2026-12-09
 
 ---
 
@@ -71,3 +71,15 @@ Root (EN) / `/de/` (DE) counterparts for: Home, Services, Projects (with the thr
   - a **dedicated web-studio brand scales independently** from the personal analytics/engineering identity.
 - Keeping one domain for v1 preserves consolidated search authority, the 0 €/month cost target, and the cross-reinforcement between the two pillars.
 - The technical seam for a future split already exists: `src/i18n/routes.ts` (1-to-1 route map) and the shared `Dictionary` shape let a second site reuse the same typed contract with a reduced route map.
+
+## 8. Consultative CTA & Interactive Brief Funnel (v1 alignment)
+
+- **Funnel.** The cold calendar-booking CTA is retired. Every primary CTA reads **"Start a project"** (EN) / **"Projekt anfragen"** (DE) and opens a **5-step interactive project brief** (about 2 minutes). The consultant reviews the visitor's current website and stated goals beforehand, then holds a **focused 20-minute assessment video call** on initial findings and next steps, and follows up within **1 business day**.
+- **Where the copy lives.** `nav.ctaPrimary`, `hero.ctaPrimary`, `home.closingPrimaryCta`, and `home.closingSubheadline` in `src/i18n/en.ts` / `src/i18n/de.ts`; Step 1 of the Services methodology (`services.process.steps[0]`) describes the brief plus the assessment call in both locales.
+- **`ProjectBriefWizard.tsx` specification.**
+  - Location: `src/components/islands/ProjectBriefWizard.tsx` — the first pre-authorized island from the Phase 3 registry in `.clinerules/01`.
+  - Implementation: **native React 19**, hydrated with **`client:visible`** (never `client:load`), strict TypeScript, alias-only imports.
+  - Steps: exactly **5 steps** in Precision Tech-Editorial UI, with visible progress, 44×44 px touch targets, `prefers-reduced-motion` support, and a labelled success state.
+  - Cost: **0 €/month** — no SaaS subscription and no third-party embed (**Typeform, Tally, and similar are banned**).
+  - Privacy: **§ 25 TDDDG compliant** — no third-party request and no cookie happens before the visitor interacts or consents; the brief posts only to the first-party Cloudflare endpoint planned for the Contact block (Turnstile plus Brevo EU delivery).
+  - Landing point: entry wiring in **Block 2.4** (Services funnel entry) and first island implementation in **Phase 3 / Block 3.1**.

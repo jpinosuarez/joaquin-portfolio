@@ -1,20 +1,20 @@
 # Active Context
 
-**Last updated:** 2026-12-08
+**Last updated:** 2026-12-09
 **Authoritative for:** current phase, branch, and next action.
 
 ---
 
 ## 1. Current State
 
-| Field        | Value                                                                                                                                                                                                                                       |
-| ------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Phase        | **Phase 2 — Content & Case Studies**                                                                                                                                                                                                        |
-| Block        | **Block 2.2 — Bilingual Services Page** — completed (2026-12-08)                                                                                                                                                                            |
-| Branch       | `feat/services-page`                                                                                                                                                                                                                        |
-| Base commit  | `d7b235e` — `Merge pull request #1 from jpinosuarez/feat/home-page`                                                                                                                                                                         |
-| Working tree | 4 new files — `src/components/ui/ServiceCard.astro`, `src/components/ui/FaqAccordion.astro`, `src/pages/services.astro`, `src/pages/de/leistungen.astro` + 2 memory-bank updates (`activeContext`, `progress`); `en.ts` / `de.ts` untouched |
-| Next block   | **Phase 2 — Block 2.3: Projects page `/projects` & `/de/projekte` + Project 0 `/architecture` & `/de/architektur`**                                                                                                                         |
+| Field        | Value                                                                                                                                                                                                                 |
+| ------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Phase        | **Phase 2 — Content & Case Studies**                                                                                                                                                                                  |
+| Block        | **Block 2.2 — Bilingual Services Page** — completed (2026-12-08); **Consultative CTA & Brief Funnel alignment** — completed (2026-12-09)                                                                              |
+| Branch       | `refactor/cta-brief-funnel`                                                                                                                                                                                           |
+| Base commit  | `0962049` — `Merge pull request #3 from jpinosuarez/feat/services-page`                                                                                                                                               |
+| Working tree | 7 files — `src/i18n/en.ts`, `src/i18n/de.ts`, `.clinerules/01-architecture-astro.md`, `.clinerules/03-i18n-copy-legal.md`, `memory-bank/productContext.md`, `memory-bank/activeContext.md`, `memory-bank/progress.md` |
+| Next block   | **Phase 2 — Block 2.3: Projects page `/projects` & `/de/projekte` + Project 0 `/architecture` & `/de/architektur`**                                                                                                   |
 
 > **Phase 1 status:** fully completed — the earlier note that Block 1.4 was still open is superseded. Block 1.4 (Cloudflare Pages deploy pipeline + GATE 1 visual audit) is confirmed complete by the maintainer, and Phase 1 is signed off.
 
@@ -54,9 +54,16 @@
   - `src/pages/services.astro` + `src/pages/de/leistungen.astro` — five alternating bands (`dark` header → `light` 2-col `ServiceCard` grid with package #1 `featured` → `mint` 5-step process grid with `01`..`05` `tabular-nums` → `light` `max-w-3xl` `FaqAccordion` → `light` `bg-dark-indigo` closing callout reusing `t.home.closing*`), consuming `t.services.*` only; secondary closing CTA routes to `projects` using `t.hero.ctaSecondary` so label matches destination.
   - Gate green: `check` 0 errors / 0 warnings (24 files), `build` 4 static pages, `lint` clean, `format:check` clean, `dist/` ships **0** `.js` files and 0 `<script>` tags; reciprocal `hreflang` + `x-default` verified on both locales.
 
+- **Consultative CTA & Brief Funnel alignment completed** (2026-12-09, branch `refactor/cta-brief-funnel`) — the cold calendar-booking CTA was retired in favour of the consultative brief funnel:
+  - `src/i18n/en.ts` + `src/i18n/de.ts` — values only, `Dictionary` shape untouched: `nav.ctaPrimary`, `hero.ctaPrimary`, and `home.closingPrimaryCta` now read **"Start a project"** / **"Projekt anfragen"**; `home.closingSubheadline` now describes the 5-question brief, the upfront setup review, and the 1-business-day follow-up; `services.process.steps[0]` is now **"Quick Project Brief & Assessment Call"** / **"Projekt-Briefing & Ersteinschätzung"** (2-minute interactive brief → focused 20-minute assessment video call).
+  - `.clinerules/01-architecture-astro.md` — Section 4 retitled **React Islands Policy (Phase 3 ONLY)** with the pre-authorized island registry (`ProjectBriefWizard.tsx`, `ProjectFilter.tsx`, `ConsentBanner.tsx`, `DataLabCalculator.tsx`), the native React 19 `client:visible` rule for interactive multi-step forms, and the Typeform/Tally ban (0 €/month, § 25 TDDDG, Precision Tech-Editorial UI); the Section 6 checklist carries two matching verification items.
+  - `.clinerules/03-i18n-copy-legal.md` — **Consultative CTA & Brief Funnel Standard** added to Section 3, with a matching Section 5 verification item.
+  - `memory-bank/productContext.md` — new §8 records the funnel and the full `ProjectBriefWizard.tsx` specification for Blocks 2.4 and 3.1.
+
 ## 3. What Exists in the Repository Right Now
 
 - Full 0 KB JS global shell + typed bilingual i18n + design-system primitives are in place.
+- Primary CTAs across the Navbar, Hero, Services header/package cards, and the Home/Services closing bands now read **"Start a project"** / **"Projekt anfragen"** and describe the 5-step consultative brief → focused 20-minute assessment call funnel; `src/components/islands/` still does not exist and the `ProjectBriefWizard.tsx` spec lives in `productContext.md` for Block 2.4 / Phase 3.
 - Commercial copy now follows **Proposal A**: one specialist/consultant voice across Hero, DualRouter, Closing CTA, and Services header — no hiring or "analytics role" pitch anywhere in Home or Services copy.
 - Both DualRouter cards link to the now-live Services route (`/services` / `/de/leistungen`), which renders all four transparent-pricing packages, the 5-step process, and the native `<details>` FAQ.
 - Home-page copy for **Featured Work**, **Process**, **Production Stack**, **Architecture teaser**, and the **Closing CTA** now exists in both dictionaries and is fully rendered by `HomeSections.astro`.
@@ -86,3 +93,6 @@
 - Both DualRouter CTAs deep-link to the now-live `/services` / `/de/leistungen` page — keep them pointed there; do not re-point them at other routes.
 - `contact.formLabels.intentOptions[3]` no longer mirrors the fourth package title (`Monthly Website Care & Conversion Retainer`): the selector now offers an advisory/collaboration path while the Services page still lists the retainer package.
 - German copy touched by the Proposal A pass (`hero.*`, `dualRouter.*`, `services.header.subtitle`, `home.*`, `contact.formLabels`) joins the Phase 5 native-speaker proofread.
+- The brief-funnel primary CTAs still link to the Contact route (`contactHref`); Block 2.4 will route **"Start a project"** / **"Projekt anfragen"** into `ProjectBriefWizard.tsx` once the island exists.
+- `contact.calCard.*` ("Open booking calendar") and `contact.header.subtitle` still carry calendar-booking copy; they sit outside the CTA alignment whitelist and are superseded when the Contact block or Phase 3 lands.
+- `home.processSteps[0]` still says "A short call" — untouched by the CTA alignment; reconcile it when the Home process copy is next revised.

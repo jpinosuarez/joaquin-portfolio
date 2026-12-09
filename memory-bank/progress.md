@@ -1,6 +1,6 @@
 # Progress
 
-**Last updated:** 2026-12-08
+**Last updated:** 2026-12-09
 **Legend:** ✅ complete · 🔄 in progress · ☐ not started
 
 ---
@@ -58,6 +58,11 @@
   - `src/components/ui/FaqAccordion.astro`: 0 KB JS native `<details>`/`<summary>` accordion (`min-h-[56px]`, rotating `+`→`×` SVG `group-open:rotate-45`, `open:border-light-cta-bg`) with scoped `<style>` hiding native markers.
   - `src/pages/services.astro` + `src/pages/de/leistungen.astro`: five alternating bands (dark header → light 2-col `ServiceCard` grid → mint 01..05 process grid → light `max-w-3xl` FAQ → light `bg-dark-indigo` closing callout reusing `t.home.closing*` with `t.hero.ctaSecondary` → `projects`).
   - Gate green: `check` 0/0/0 (24 files), `build` 4 static pages, `lint` clean, `format:check` clean, `dist/` **0** `.js` files / 0 `<script>` tags, reciprocal `hreflang` + `x-default` verified.
+- ✅ **Consultative CTA & Brief Funnel alignment** (branch `refactor/cta-brief-funnel`, 2026-12-09)
+  - `src/i18n/en.ts` + `src/i18n/de.ts`: values-only — `nav.ctaPrimary`, `hero.ctaPrimary`, `home.closingPrimaryCta` now read **"Start a project"** / **"Projekt anfragen"**; `home.closingSubheadline` describes the 5-question brief, upfront review, and 1-business-day follow-up; `services.process.steps[0]` is now **"Quick Project Brief & Assessment Call"** / **"Projekt-Briefing & Ersteinschätzung"** (2-minute brief → focused 20-minute video call). `Dictionary` shape and `satisfies Dictionary` unchanged.
+  - `.clinerules/01-architecture-astro.md`: React Islands Policy retitled **Phase 3 ONLY**, pre-authorized island registry (`ProjectBriefWizard`, `ProjectFilter`, `ConsentBanner`, `DataLabCalculator`), native React 19 `client:visible` rule for multi-step forms, Typeform/Tally ban, and two matching verification items.
+  - `.clinerules/03-i18n-copy-legal.md`: **Consultative CTA & Brief Funnel Standard** added to Section 3 plus its Section 5 checklist item.
+  - `memory-bank/productContext.md`: consultative funnel and `ProjectBriefWizard.tsx` specification recorded (§8).
 - ☐ **Block 2.3 — Projects** `/projects` & `/de/projekte` + Project 0 `/architecture` & `/de/architektur` — **next**
 - ☐ Project 0 `/architecture` live meta-case
 - ☐ Project 1 `Solana del Mar` (Berlin nail studio)

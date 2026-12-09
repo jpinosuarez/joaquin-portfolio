@@ -30,6 +30,7 @@
 - Never promise specific rankings, revenue figures, or guaranteed conversion percentages.
 - **Single-Purpose Public Positioning (Proposal A):** Home (`/` and `/de/`) and `/services` must maintain a single specialist/consultant voice—never pitch full-time employment in the Hero, DualRouter cards, or Closing CTA. Tech hiring managers are addressed organically via `/projects`, `/architecture`, and `/about`.
 - **Geographic Origin Rule:** Never restrict the commercial offer to _"in Berlin"_ in headlines, meta descriptions, or service descriptions; frame Berlin strictly as the operating base (_"Based in Berlin · Remote across DACH & EU"_) and as a German-compliance trust signal.
+- **Consultative CTA & Brief Funnel Standard:** The cold calendar-booking CTA is retired. Primary CTAs use **"Start a project"** (EN) / **"Projekt anfragen"** (DE) and flow into a **5-step interactive project brief** — a native React 19 island (`client:visible`, 0 €/month, zero third-party embeds such as Typeform/Tally under § 25 TDDDG) — followed by a **focused 20-minute assessment video call**; the brief lets the consultant review the setup beforehand and follow up within 1 business day. Present the brief as low-friction and outcome-focused, never as a gate.
 
 ## 4. German Legal Accuracy
 
@@ -57,6 +58,7 @@
 - [ ] Reciprocal `hreflang` + `x-default` emitted on both locales.
 - [ ] Hero/Route A copy is approachable, outcome-focused, and free of guaranteed claims.
 - [ ] Home (`/`, `/de/`) and `/services` keep a single specialist/consultant voice; no full-time-employment pitch in the Hero, DualRouter, or Closing CTA (Proposal A).
+- [ ] Primary CTAs use "Start a project" / "Projekt anfragen" and route into the 5-step native project brief; no cold calendar-booking CTAs remain on Navbar, Hero, or Home/Services closing bands.
 - [ ] No commercial offer is restricted to _"in Berlin"_; Berlin appears only as the operating base / trust signal (Geographic Origin Rule).
 - [ ] No legal advice or GDPR-audit promise anywhere (_keine Rechtsberatung_, RDG).
 - [ ] `/impressum` cites **§ 5 DDG** only, shows the full civil name, and has no TMG or EU-OS references.
