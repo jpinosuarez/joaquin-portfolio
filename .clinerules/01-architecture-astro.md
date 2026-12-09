@@ -40,12 +40,18 @@ Deep relative imports inside `src/` are **forbidden**. Always import through ali
   - Transitions and reveals: CSS `transition` / `animation` only, gated behind `prefers-reduced-motion` (see `02-design-tokens-wcag.md`).
 - The core bundle budget is **0 KB of JavaScript** for all UI and section components. If a feature appears to need JS, escalate — do not add it.
 
-## 4. React Islands Policy (`src/components/islands/`)
+## 4. React Islands Policy (Phase 3 ONLY)
 
 - `src/components/islands/` is **strictly prohibited until Phase 3**. It must not exist yet and no React/Vue/Svelte/Preact dependency may be installed before Phase 3 is approved.
 - In Phase 3 and later, islands are allowed only with:
   - **`client:visible`** or **`client:idle`** — and nothing else.
   - **`client:load` is banned** (it defeats the static-first performance budget).
+- **Pre-authorized island registry (Phase 3):** the following islands are pre-approved and are expected to land in Blocks 2.4 and 3.1:
+  - `ProjectBriefWizard.tsx` — the 5-step interactive project brief behind the **"Start a project"** / **"Projekt anfragen"** consultative CTAs.
+  - `ProjectFilter.tsx` — label-based case-study filtering on `/projects` and `/de/projekte`.
+  - `ConsentBanner.tsx` — § 25 TDDDG equal-prominence analytics consent.
+  - `DataLabCalculator.tsx` — interactive Data Lab budget and benchmark calculator.
+- **Native React 19 for interactive multi-step forms:** `ProjectBriefWizard.tsx` and any comparable interactive form must be built natively in React 19 and hydrated with **`client:visible`**. **Third-party form and embed tools (Typeform, Tally, and similar) are banned** — they add external runtime, break the § 25 TDDDG consent boundary, and undermine the **0 €/month** cost target and the Precision Tech-Editorial UI.
 - Every future island must document in a comment why static HTML cannot satisfy the requirement.
 
 ## 5. Self-Hosted Fonts Only
@@ -64,5 +70,6 @@ Deep relative imports inside `src/` are **forbidden**. Always import through ali
 - [ ] `astro/tsconfigs/strict` is extended; no loose TS escapes.
 - [ ] Every `src/` import uses an alias; no deep relative paths.
 - [ ] `src/components/ui/` and `src/components/sections/` contain pure `.astro` files with zero JS.
-- [ ] `src/components/islands/` is absent until Phase 3; no `client:load` anywhere.
+- [ ] `src/components/islands/` is absent until Phase 3; only the four pre-authorized islands (`ProjectBriefWizard`, `ProjectFilter`, `ConsentBanner`, `DataLabCalculator`) may be created; no `client:load` anywhere.
+- [ ] Interactive multi-step forms are native React 19 with `client:visible`; no Typeform, Tally, or comparable third-party form embeds.
 - [ ] Fonts come only from the three Fontsource packages; no external font/CDN requests.
