@@ -7,14 +7,14 @@
 
 ## 1. Current State
 
-| Field        | Value                                                                                                                                                                     |
-| ------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Phase        | **Phase 2 — Content & Case Studies**                                                                                                                                      |
-| Block        | **Block 2.3 — Projects, Case Studies & Project 0** (2.3A, 2.3B, 2.3C) — completed (2026-12-09)                                                                            |
-| Branch       | `feat/projects-architecture`                                                                                                                                              |
-| Base commit  | `d24ca4e` — `Merge pull request #4 from jpinosuarez/refactor/cta-brief-funnel`                                                                                            |
-| Working tree | 6 files — `src/i18n/en.ts`, `src/i18n/de.ts`, `src/pages/architecture.astro`, `src/pages/de/architektur.astro`, `memory-bank/activeContext.md`, `memory-bank/progress.md` |
-| Next block   | **Phase 2 — Block 2.4: About, Contact, Legal Pages & Visual Assets Pack**                                                                                                 |
+| Field        | Value                                                                                                                                                                                                                                 |
+| ------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Phase        | **Phase 2 — Content & Case Studies**                                                                                                                                                                                                  |
+| Block        | **Block 2.4B — Bilingual Legal Pages** (0 KB JS) — completed (2026-12-09)                                                                                                                                                             |
+| Branch       | `feat/about-contact-legal`                                                                                                                                                                                                            |
+| Base commit  | `d24ca4e` — `Merge pull request #4 from jpinosuarez/refactor/cta-brief-funnel`                                                                                                                                                        |
+| Working tree | 8 files — `src/i18n/en.ts`, `src/i18n/de.ts`, `src/pages/impressum.astro`, `src/pages/de/impressum.astro`, `src/pages/datenschutz.astro`, `src/pages/de/datenschutz.astro`, `memory-bank/activeContext.md`, `memory-bank/progress.md` |
+| Next block   | **Phase 2 — Block 2.4C: Brand & Visual Assets Pack (`JP` monogram, favicons, bilingual OG cards)**                                                                                                                                    |
 
 > **Phase 1 status:** fully completed — the earlier note that Block 1.4 was still open is superseded. Block 1.4 (Cloudflare Pages deploy pipeline + GATE 1 visual audit) is confirmed complete by the maintainer, and Phase 1 is signed off.
 
@@ -77,6 +77,17 @@
   - `src/pages/architecture.astro` + `src/pages/de/architektur.astro` — four alternating bands: `dark` technical header with 3 `MetricCard`s → `light` 2-column pillar cards with `01..04` mono `tabular-nums` badges and tech tags → `mint` § 25 TDDDG telemetry table with the _keine Rechtsberatung_ note → `light` `bg-dark-indigo` closing callout. 0 KB JS.
   - Gate green: `check` 0 errors / 0 warnings (27 hints), `build` **12** static pages, `lint` clean, `format:check` clean, `dist/` ships **0** `.js` files, 0 `<script>` tags, no raw hex outside `global.css`; reciprocal `hreflang` + `x-default` verified on `/architecture` and `/de/architektur`.
 
+- **Block 2.4A completed** (2026-12-09, branch `feat/about-contact-legal`) — bilingual About (`/about`, `/de/ueber-mich`) and static Contact (`/contact`, `/de/kontakt`) pages, 0 KB JS:
+  - `src/pages/about.astro` + `src/pages/de/ueber-mich.astro` — five alternating bands (`dark` header → `light` narrative + typographic `J` monogram profile card → `mint` 3-stop `01..03` narrative timeline + credentials grid from `t.home.stackGroups` → `light` `t.about.spanishNote` bridge callout → `light` `bg-dark-indigo` closing CTA reusing `t.home.closing*`), consuming `t.about.*` only. CV / 3-min portfolio download actions are forward-declared native `<a download>` links to `/downloads/joaquin-pino-suarez-tech-cv.pdf` and `/downloads/joaquin-pino-suarez-3-min-portfolio.pdf` (assets land in the 2.4C pack).
+  - `src/pages/contact.astro` + `src/pages/de/kontakt.astro` — `dark` compact header + `light` 12-column layout: `lg:col-span-7` static HTML `<form method="post">` skeleton (intent, budget, name, email, message textarea, Art. 13 DSGVO consent checkbox linking to the localized datenschutz route, submit `Button`) and `lg:col-span-5` `bg-light-mint` side card with `t.contact.calCard.*`, external Cal.com link (`target="_blank" rel="noopener noreferrer"`), `mailto:pinosuarezjoaquin@gmail.com`, and the 1-business-day promise from `t.home.closingSubheadline`. `DIRECT_EMAIL` and `CAL_BOOKING_URL` are typed frontmatter constants (functional data, not UI copy).
+  - Gate green: `check` 0 errors / 0 warnings (27 hints), `build` **16** static pages (`/about`, `/de/ueber-mich`, `/contact`, `/de/kontakt` added to the existing 12), `lint` clean, `format:check` clean, `dist/` ships **0** `.js` files and `src/` has 0 `<script>` tags, 0 raw hex outside `global.css`; reciprocal `hreflang` + `x-default` verified on all four new routes.
+
+- **Block 2.4B completed** (2026-12-09, branch `feat/about-contact-legal`) — bilingual legal pages at `/impressum`, `/de/impressum`, `/datenschutz`, `/de/datenschutz`, 0 KB JS:
+  - `src/i18n/en.ts` + `src/i18n/de.ts` — purely additive `legal` extension (`de` still `satisfies Dictionary`): `legal.impressum` (`contactHeading`, `addressLabel`, `addressValue`, `phoneLabel`, `phoneValue`, `emailLabel`, `taxHeading`, `taxVatId`, `taxKleinunternehmer`) and `legal.privacy` (5 `sections` — controller, Cloudflare hosting/CDN, Cloudflare Workers + Turnstile + Brevo EU contact form, PostHog Cloud EU opt-in analytics, Cal.com booking link — plus `consentHeading`/`consentBody`, `rightsHeading`/`rightsIntro`/`rightsItems`, `authorityNote`). All six pre-existing `legal.*` keys stay byte-identical; German legal copy uses formal _Sie_.
+  - `src/pages/impressum.astro` + `src/pages/de/impressum.astro` — `dark` compact header + `light` `mx-auto max-w-3xl space-y-8` reading column: H2 contact block (`<dl>` with civil name, address, `+49 160 96579389`, `mailto:` link), brand note, H2 tax block (`§ 19 UStG` statement + conditional `taxVatId`), and a localized Datenschutz link. **§ 5 DDG only — no TMG, no EU-OS.**
+  - `src/pages/datenschutz.astro` + `src/pages/de/datenschutz.astro` — `dark` compact header + `light` `mx-auto max-w-3xl space-y-8` column: five H2 sections mapped from the dictionary, an H3 consent/withdrawal subsection under Analytics, the Art. 15–21 rights list, and the Berlin supervisory authority notice, plus localized Impressum/Contact links.
+  - Gate green: `check` 0 errors / 0 warnings (27 hints), `build` **20** static pages, `lint` clean, `format:check` clean, `dist/` ships **0** `.js` files and `src/` has 0 `<script>` tags, 0 raw hex outside `global.css`; **zero** `TMG` / `EU-OS` / `ec.europa.eu` strings in `dist/`; `§ 5 DDG`, `§ 19 UStG`, `Art. 13`, and `§ 25 Abs. 1 TDDDG` verified present; reciprocal `hreflang` + `x-default` verified on all four legal routes.
+
 ## 3. What Exists in the Repository Right Now
 
 - Full 0 KB JS global shell + typed bilingual i18n + design-system primitives are in place.
@@ -87,17 +98,20 @@
 - `DualRouteCard` and `MetricCard` are now rendered by the Home page (Bands 2 and 5).
 - Four bilingual case-study entries are authored under `src/content/projects/` and rendered by the `/projects` + `/de/projekte` indexes and their dynamic detail routes (`/projects/[slug]`, `/de/projekte/[slug]`).
 - Project 0 is now a live bilingual meta-case at `/architecture` and `/de/architektur` (dark metrics → light 4-pillar guardrails → mint § 25 TDDDG telemetry table → closing CTA), backed by the extended `t.architecture` keys.
+- `/about` + `/de/ueber-mich` and `/contact` + `/de/kontakt` are live: About renders the monogram profile card, 3-stop timeline, credentials grid, Spanish bridge note and closing CTA from `t.about.*`; Contact renders the static brief-form skeleton and the `bg-light-mint` Cal.com / direct-email card from `t.contact.*`.
+- The Contact form is a static 0 KB JS skeleton (`method="post"`, no endpoint yet); submission stays inert until the Phase 3 `ProjectBriefWizard.tsx` island and the first-party Cloudflare endpoint (Turnstile + Brevo EU) land.
+- `/impressum` + `/de/impressum` render the `§ 5 DDG` provider block (civil name, address, phone, `mailto:`) and the `§ 19 UStG` small-business statement; `/datenschutz` + `/de/datenschutz` render the five-section Art. 13 policy, the `§ 25 Abs. 1 TDDDG` consent/withdrawal subsection, the Art. 15–21 rights list, and the Berlin authority notice — all from the extended `legal.*` dictionary keys.
 - Build emits `dist/index.html` (EN, `lang="en"`) and `dist/de/index.html` (DE, `lang="de"`) with reciprocal `hreflang` and locale-correct canonical; `dist/` ships **0** `.js` files and 0 `<script>` tags.
 - Verified: no raw hex outside `global.css`, no `<script>` in components/layouts, `path aliases` only, WCAG token classes only.
 
 ## 4. Immediate Next Step
 
-**Phase 2 — Block 2.4: About, Contact, Legal Pages & Visual Assets Pack**
+**Phase 2 — Block 2.4C: Brand & Visual Assets Pack**
 
-1. Build `/about` + `/de/ueber-mich` from `t.about.*` (header, story paragraphs, download labels, Spanish note, experience/credentials headings) and `/contact` + `/de/kontakt` from `t.contact.*`.
-2. Ship the legal pages `/impressum` + `/de/impressum` (§ 5 DDG, full civil name) and `/datenschutz` + `/de/datenschutz` (Art. 13 DSGVO + § 25 TDDDG, 0 cookies / 0 PostHog requests before opt-in) from the existing `legal.*` dictionary keys.
-3. Add the visual assets pack (CV / 3-minute portfolio downloads) behind `t.about.downloadCvLabel` / `downloadPortfolioLabel`, all 0 KB JS and alias-only imports.
-4. Keep the gate green, `dist/` at **0** `.js` files, `src/` free of `<script>` tags, and expand the static route count from 12 to 20 (About, Contact, Impressum, Datenschutz in both locales).
+1. Produce the geometric **`JP` monogram** as SVG (also the favicon source) and ship the favicon set in `public/`.
+2. Add bilingual **Open Graph social cards** (EN + DE) and wire `og:image` / `twitter:image` metadata through `BaseLayout`, keeping the static-first, 0 KB JS architecture intact.
+3. Add the final **CV / 3-min portfolio PDFs** to `public/downloads/` so the About download actions resolve, and confirm the Impressum `addressValue` + `taxVatId` legal data before GATE 2.
+4. Keep the gate green, `dist/` at **0** `.js` files, `src/` free of `<script>` tags; this closes Block 2.4 and GATE 2.
 
 ## 5. Open Items / Watchlist
 
@@ -120,4 +134,11 @@
 - The `/projects` filter pills are static presentational `<span>`s (active "All" carries `aria-current="true"`); interactive filtering is reserved for the Phase 3 `ProjectFilter.tsx` island per the 0 KB JS rule.
 - `CaseStudyCard.featured` is declared for spec parity but intentionally unused in the current layout; revisit it when Phase 3 filtering distinguishes featured entries. Detail pages pass `translationSlug` to `BaseLayout` so `hreflang` and the `LanguageSwitcher` stay 1-to-1, and `t.projects.blockHeadings` remains unused because the author-owned Markdown governs the 5 blocks.
 - `t.architecture.sections[].tags`, `decisionsHeading`, and `telemetry` (heading/intro/legalNote/6 rows) were added in Block 2.3C; `telemetry.legalNote` is the architecture page's _keine Rechtsberatung_ source. Keep `en.ts` and `de.ts` in sync (`de` must keep `satisfies Dictionary`).
-- The architecture telemetry table documents technical measures only; the authoritative § 25 TDDDG / Art. 13 DSGVO copy remains the `/datenschutz` legal page planned for Block 2.4.
+- The architecture telemetry table documents technical measures only; the authoritative § 25 TDDDG / Art. 13 DSGVO copy remains the `/datenschutz` legal page planned for Block 2.4B.
+- `CAL_BOOKING_URL` (`https://cal.com/joaquinpinosuarez/20min`) and `DIRECT_EMAIL` (`pinosuarezjoaquin@gmail.com`) are functional frontmatter constants on both Contact pages, not dictionary keys — verify the Cal.com handle before launch and keep the Phase 3 2-click facade rule (no third-party request before an explicit click).
+- The About download actions point at `/downloads/joaquin-pino-suarez-tech-cv.pdf` and `/downloads/joaquin-pino-suarez-3-min-portfolio.pdf`; the PDF files must exist in `public/downloads/` before production deploy (Block 2.4C assets pack).
+- Contact form: `<form method="post">` with no action and no endpoint — submission is inert until the Phase 3 `ProjectBriefWizard.tsx` island plus the Cloudflare endpoint / Turnstile / Brevo EU delivery land. `current setup/URL` and `target timeline` have no dictionary labels yet, so they fold into the `messageLabel` textarea; add discrete labels together with the Phase 3 wizard.
+- The About timeline reuses `t.about.header.subtitle` as stop 01 because structured timeline / credentials / language keys do not exist in the dictionaries yet; it joins the Phase 5 native-speaker copy pass.
+- `legal.impressum.addressValue` is a pre-launch placeholder (`[Street & House Number, 10XXX Berlin, Germany]` / `[Straße und Hausnummer, 10XXX Berlin]`) and `legal.impressum.taxVatId` is intentionally empty (rendered only when non-empty) — both must be confirmed with the real address / VAT data in Phase 5.1 Go-Live, together with a qualified legal review.
+- The phone number (`+49 160 96579389`) and email (`pinosuarezjoaquin@gmail.com`) appear both in the legal dictionaries and as a functional `DIRECT_EMAIL` constant on the Contact and Impressum pages — keep them in sync if either changes.
+- The privacy policy describes the Phase 3 contact pipeline (Cloudflare Worker + Turnstile + Brevo EU) as active upon deployment; the static form still transmits nothing, and the analytics consent banner remains a placeholder until Phase 3.

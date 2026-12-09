@@ -77,10 +77,20 @@
   - `src/i18n/en.ts` + `src/i18n/de.ts`: additive `architecture` extension — `decisionsHeading`, `sections[].tags`, and `telemetry` (`heading`, `intro`, `legalNote`, 6 rows incl. "Tracked events — explicit custom events only / zero PII / autocapture disabled"), mirrored in professional _Du_ with `satisfies Dictionary` intact.
   - `src/pages/architecture.astro` + `src/pages/de/architektur.astro`: 4-band meta-case (`dark` header + 3 `MetricCard`s → `light` 4 pillar cards with `01..04` badges and tech tags → `mint` § 25 TDDDG telemetry table + _keine Rechtsberatung_ note → `light` `bg-dark-indigo` closing callout), 0 KB JS.
   - Gate green: `check` 0 errors / 0 warnings (27 hints), `build` **12** static pages, `lint` clean, `format:check` clean, `dist/` **0** `.js`, 0 `<script>` tags, no hex outside `global.css`; reciprocal `hreflang` + `x-default` verified.
-- ☐ **Block 2.4 — About, Contact, Legal Pages & Visual Assets Pack** — **next**
+- ✅ **Block 2.4A — Bilingual About & static Contact pages** (branch `feat/about-contact-legal`, 2026-12-09)
+  - `src/pages/about.astro` + `src/pages/de/ueber-mich.astro`: five bands (`dark` header → `light` narrative + typographic `J` monogram profile card → `mint` 3-stop `01..03` narrative timeline + `t.home.stackGroups` credentials grid → `light` `t.about.spanishNote` bridge callout → `light` `bg-dark-indigo` closing CTA), consuming `t.about.*`; forward-declared `/downloads/*.pdf` native `<a download>` actions.
+  - `src/pages/contact.astro` + `src/pages/de/kontakt.astro`: `dark` compact header + `light` 12-column layout — static `method="post"` form skeleton (intent, budget, name, email, message, Art. 13 DSGVO consent → localized `/datenschutz`) and `lg:col-span-5` `bg-light-mint` side card with `t.contact.calCard.*`, external Cal.com link (`target="_blank" rel="noopener noreferrer"`), direct `mailto:` email, and 1-business-day SLA.
+  - Gate green: `check` 0/0/27 hints, `build` **16** static pages, `lint` clean, `format:check` clean, `dist/` **0** `.js` files, 0 `<script>` tags in `src/`, 0 raw hex outside `global.css`, reciprocal `hreflang` + `x-default` verified on all four new routes.
+- ✅ **Block 2.4B — Bilingual Legal Pages** (branch `feat/about-contact-legal`, 2026-12-09)
+  - `src/i18n/en.ts` + `src/i18n/de.ts`: additive `legal.impressum` + `legal.privacy` extension (5 privacy sections, consent/withdrawal, Art. 15–21 rights, Berlin authority); `de` still `satisfies Dictionary`; German legal copy in formal _Sie_.
+  - `src/pages/impressum.astro` + `src/pages/de/impressum.astro`: `dark` compact header + `light` `max-w-3xl` reading column — `§ 5 DDG` only, full civil name, address placeholder, phone `+49 160 96579389`, `mailto:`, `§ 19 UStG` small-business statement + conditional `taxVatId`, no TMG / EU-OS.
+  - `src/pages/datenschutz.astro` + `src/pages/de/datenschutz.astro`: `dark` compact header + `light` `max-w-3xl` column — controller, Cloudflare hosting/CDN, Cloudflare Workers + Turnstile + Brevo EU (France), PostHog Cloud EU opt-in under `§ 25 Abs. 1 TDDDG`, Cal.com booking link, H3 consent/withdrawal, Art. 15–21 rights, Berlin supervisory authority.
+  - Gate green: `check` 0/0/27 hints, `build` **20** static pages, `lint` clean, `format:check` clean, `dist/` **0** `.js`, 0 `<script>` in `src/`, 0 raw hex outside `global.css`, no TMG/EU-OS in `dist/`, reciprocal `hreflang` + `x-default` verified on all four legal routes.
+- 🔄 **Block 2.4C — Brand & Visual Assets Pack (geometric `JP` monogram, favicons, bilingual OG cards)** — **next**
+- ☐ Block 2.4C — Visual assets pack (CV / 3-min portfolio PDFs in `public/downloads/`)
 - ✅ Project 1 `Solana del Mar` (Berlin nail studio) — case-study content + bilingual detail pages complete (staged for production launch)
 - ✅ Project 2 `Glow Studio BI` (Power BI & retention pipeline) — case-study content + bilingual detail pages complete
-- ☐ About & Contact pages (EN/DE) — Block 2.4
+- ✅ About & Contact pages (EN/DE) — Block 2.4A
 - ☐ Budget selector and pricing transparency UI
 
 ## Phase 3 — Interactive Islands & Integrations

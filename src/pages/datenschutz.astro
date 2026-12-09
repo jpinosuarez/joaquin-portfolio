@@ -1,0 +1,80 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import SurfaceSection from '@components/ui/SurfaceSection.astro';
+import { getLocalizedPath } from '@i18n/routes';
+import { useTranslations } from '@i18n/utils';
+
+const t = useTranslations('en');
+
+const impressumHref = getLocalizedPath('en', 'impressum');
+const contactHref = getLocalizedPath('en', 'contact');
+
+const linkClass =
+  'inline-flex min-h-[44px] items-center font-semibold text-light-cta-bg underline underline-offset-4 hover:text-light-cta-hover focus-visible:outline-light-cta-bg';
+---
+
+<BaseLayout
+  locale="en"
+  routeKey="datenschutz"
+  title={t.legal.privacyTitle}
+  description={t.legal.privacyIntro}
+>
+  <SurfaceSection surface="dark" padding="compact">
+    <h1 class="font-display text-3xl font-extrabold leading-[1.1] tracking-tight text-dark-text-primary sm:text-4xl lg:text-5xl">
+      {t.legal.privacyTitle}
+    </h1>
+    <p class="mt-5 max-w-[62ch] text-base text-dark-text-secondary md:text-lg">
+      {t.legal.privacyIntro}
+    </p>
+  </SurfaceSection>
+
+  <SurfaceSection surface="light">
+    <div class="mx-auto max-w-3xl space-y-8">
+      {t.legal.privacy.sections.map((section, index) => (
+        <section class="space-y-3">
+          <h2 class="font-display text-xl font-bold tracking-tight text-light-text-primary md:text-2xl">
+            {section.heading}
+          </h2>
+          {section.paragraphs.map((paragraph) => (
+            <p class="leading-relaxed text-light-text-secondary">{paragraph}</p>
+          ))}
+          {index === 3 && (
+            <div class="mt-4 space-y-2 border-l-2 border-light-accent-mint pl-4">
+              <h3 class="font-display text-base font-bold text-light-text-primary md:text-lg">
+                {t.legal.privacy.consentHeading}
+              </h3>
+              <p class="leading-relaxed text-light-text-secondary">{t.legal.privacy.consentBody}</p>
+            </div>
+          )}
+        </section>
+      ))}
+
+      <section class="space-y-3">
+        <h2 class="font-display text-xl font-bold tracking-tight text-light-text-primary md:text-2xl">
+          {t.legal.privacy.rightsHeading}
+        </h2>
+        <p class="leading-relaxed text-light-text-secondary">{t.legal.privacy.rightsIntro}</p>
+        <ul class="list-disc space-y-2 pl-5 text-light-text-secondary">
+          {t.legal.privacy.rightsItems.map((item) => (
+            <li>{item}</li>
+          ))}
+        </ul>
+        <p class="rounded-xl border border-light-border bg-light-card p-4 text-sm leading-relaxed text-light-text-secondary md:text-base">
+          {t.legal.privacy.authorityNote}
+        </p>
+      </section>
+
+      <nav
+        aria-label={t.footer.legalHeading}
+        class="flex flex-wrap gap-x-6 border-t border-light-border pt-6"
+      >
+        <a href={impressumHref} class={linkClass}>
+          {t.footer.impressum}
+        </a>
+        <a href={contactHref} class={linkClass}>
+          {t.nav.contact}
+        </a>
+      </nav>
+    </div>
+  </SurfaceSection>
+</BaseLayout>
