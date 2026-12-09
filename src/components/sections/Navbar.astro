@@ -3,6 +3,7 @@ import Button from '@components/ui/Button.astro';
 import LanguageSwitcher from '@components/ui/LanguageSwitcher.astro';
 import { getLocalizedPath, type Locale, type RouteKey } from '@i18n/routes';
 import { useTranslations } from '@i18n/utils';
+import wordmarkDark from '@/assets/brand/wordmark-dark.svg';
 
 interface Props {
   locale: Locale;
@@ -36,12 +37,14 @@ const mobileLinkBase =
 
 <header class="sticky top-0 z-40 border-b border-dark-border bg-dark-base/95 text-dark-text-primary backdrop-blur-sm">
   <div class="mx-auto flex h-16 w-full max-w-container items-center justify-between px-5 md:h-20 md:px-8">
-    <a
-      href={homeHref}
-      class="inline-flex min-h-[44px] items-center gap-2 font-display text-lg font-bold tracking-tight"
-    >
-      <span class="inline-block h-2.5 w-2.5 rounded-full bg-dark-cta-bg" aria-hidden="true"></span>
-      {t.meta.siteName}
+    <a href={homeHref} aria-label={t.meta.siteName} class="inline-flex min-h-[44px] items-center">
+      <img
+        src={wordmarkDark.src}
+        width={wordmarkDark.width}
+        height={wordmarkDark.height}
+        alt={t.meta.siteName}
+        class="h-7 w-auto md:h-8"
+      />
     </a>
 
     <nav aria-label={t.footer.navigationHeading} class="hidden items-center gap-7 md:flex">

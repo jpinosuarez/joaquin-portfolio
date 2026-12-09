@@ -5,6 +5,7 @@ import Button from '@components/ui/Button.astro';
 import SurfaceSection from '@components/ui/SurfaceSection.astro';
 import { getLocalizedPath } from '@i18n/routes';
 import { useTranslations } from '@i18n/utils';
+import wordmarkLight from '@/assets/brand/wordmark-light.svg';
 
 const t = useTranslations('en');
 
@@ -18,8 +19,6 @@ const projectsHref = getLocalizedPath('en', 'projects');
  */
 const CV_DOWNLOAD_PATH = '/downloads/joaquin-pino-suarez-tech-cv.pdf';
 const PORTFOLIO_DOWNLOAD_PATH = '/downloads/joaquin-pino-suarez-3-min-portfolio.pdf';
-
-const monogram = t.meta.siteName.charAt(0);
 
 /**
  * Three narrative stops for the editorial timeline. The dictionary provides the
@@ -63,21 +62,17 @@ const downloadLinkClass =
       </div>
       <aside class="lg:col-span-4">
         <div class="rounded-2xl border border-light-border bg-light-card p-6 md:p-8">
-          <div class="flex items-center gap-4">
-            <span
-              aria-hidden="true"
-              class="flex h-16 w-16 shrink-0 items-center justify-center rounded-xl border border-light-border bg-light-mint font-display text-2xl font-extrabold text-light-text-primary"
-            >
-              {monogram}
-            </span>
-            <div>
-              <p class="font-display text-xl font-bold tracking-tight text-light-text-primary">
-                {t.meta.siteName}
-              </p>
-              <p class="mt-1 font-mono text-xs tracking-wider text-light-accent-mint uppercase">
-                {t.hero.trustSignals[2]}
-              </p>
-            </div>
+          <div class="flex flex-col items-start gap-4">
+            <img
+              src={wordmarkLight.src}
+              width={wordmarkLight.width}
+              height={wordmarkLight.height}
+              alt={t.meta.siteName}
+              class="h-auto w-full max-w-[240px]"
+            />
+            <p class="font-mono text-xs tracking-wider text-light-accent-mint uppercase">
+              {t.hero.trustSignals[2]}
+            </p>
           </div>
           <div class="mt-6 flex flex-col gap-3 border-t border-light-border pt-6">
             <a href={CV_DOWNLOAD_PATH} download class={downloadLinkClass}>

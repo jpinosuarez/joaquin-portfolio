@@ -1,6 +1,7 @@
 ---
 import { getLocalizedPath, type Locale } from '@i18n/routes';
 import { useTranslations } from '@i18n/utils';
+import wordmarkDark from '@/assets/brand/wordmark-dark.svg';
 
 interface Props {
   locale: Locale;
@@ -27,13 +28,13 @@ const linkBase = 'inline-flex min-h-[44px] items-center text-sm transition-color
   <div class="mx-auto w-full max-w-container px-5 py-14 md:px-8 md:py-16">
     <div class="grid grid-cols-1 gap-10 md:grid-cols-12">
       <div class="md:col-span-5">
-        <div class="flex items-center gap-2 font-display text-lg font-bold tracking-tight">
-          <span
-            class="inline-block h-2.5 w-2.5 rounded-full bg-dark-cta-bg"
-            aria-hidden="true"
-          ></span>
-          {t.meta.siteName}
-        </div>
+        <img
+          src={wordmarkDark.src}
+          width={wordmarkDark.width}
+          height={wordmarkDark.height}
+          alt={t.meta.siteName}
+          class="h-7 w-auto"
+        />
         <p class="mt-4 max-w-sm text-dark-text-secondary">{t.footer.tagline}</p>
         <p class="mt-4 inline-flex min-h-[32px] items-center rounded-sm border border-dark-border px-2.5 py-1 font-mono text-xs tracking-wider text-dark-accent-mint tabular-nums">
           {t.hero.trustSignals[2]}
