@@ -142,7 +142,14 @@ export interface Dictionary {
   architecture: {
     header: { eyebrow: string; title: string; subtitle: string };
     metrics: Array<{ value: string; label: string }>;
-    sections: Array<{ title: string; body: string }>;
+    decisionsHeading: string;
+    sections: Array<{ title: string; body: string; tags: string[] }>;
+    telemetry: {
+      heading: string;
+      intro: string;
+      legalNote: string;
+      rows: Array<{ label: string; value: string }>;
+    };
   };
   about: {
     header: { eyebrow: string; title: string; subtitle: string };
@@ -516,24 +523,62 @@ export const en: Dictionary = {
       { value: '100 %', label: 'Self-Hosted Fonts' },
       { value: 'EU / Frankfurt', label: 'Analytics Data Location' },
     ],
+    decisionsHeading: 'Architectural decisions & stack guardrails',
     sections: [
       {
         title: 'Static-first performance',
         body: 'Built with Astro as a static site and deployed to Cloudflare Pages, so pages ship as pre-rendered HTML with no client-side data fetching and no framework runtime in the core.',
+        tags: ['Astro static', 'Cloudflare Pages', '0 KB core JS'],
       },
       {
         title: 'Self-hosted fonts',
         body: 'All fonts are self-hosted and served from the same origin—no requests to third-party font or CDN hosts—keeping privacy intact and load times fast.',
+        tags: ['Fontsource', 'No Google Fonts', 'Same-origin'],
       },
       {
         title: 'Privacy-friendly analytics',
         body: 'Analytics is opt-in and EU-hosted (PostHog Cloud EU, Frankfurt am Main). Nothing loads and no cookies are set until you explicitly accept.',
+        tags: ['PostHog Cloud EU', 'Opt-in', '§ 25 TDDDG'],
       },
       {
         title: 'Accessibility by design',
         body: 'Semantic landmarks, visible focus states, 44×44 px touch targets, and reduced-motion support are built in—targeting WCAG 2.1 AA, with AAA where a compliant token exists.',
+        tags: ['WCAG 2.1 AA', 'BFSG', '44 px targets'],
       },
     ],
+    telemetry: {
+      heading: 'Privacy-by-design telemetry (§ 25 TDDDG)',
+      intro:
+        'This site runs no analytics, no cookies, and no third-party requests before you actively opt in. When you do, only EU-hosted PostHog Cloud (Frankfurt am Main) receives pseudonymous events. Technical measures are documented here; they are not legal certification or legal advice.',
+      legalNote:
+        'Documented technical implementation only — not legal advice (keine Rechtsberatung). Review your specific setup with a qualified lawyer.',
+      rows: [
+        {
+          label: 'Analytics provider',
+          value: 'PostHog Cloud EU (Frankfurt am Main)',
+        },
+        {
+          label: 'Legal basis for access',
+          value: '§ 25 TDDDG (opt-in consent)',
+        },
+        {
+          label: 'Data processed',
+          value: 'Pseudonymous events; no IP storage',
+        },
+        {
+          label: 'Tracked events',
+          value: 'Explicit custom events only (zero PII, autocapture disabled)',
+        },
+        {
+          label: 'Cookies before opt-in',
+          value: '0',
+        },
+        {
+          label: 'Retention',
+          value: 'Configurable; minimum necessary',
+        },
+      ],
+    },
   },
   about: {
     header: {
