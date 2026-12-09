@@ -1,0 +1,42 @@
+---
+interface Props {
+  items: Array<{ question: string; answer: string }>;
+}
+
+const { items } = Astro.props;
+---
+
+<div class="space-y-4">
+  {items.map((item) => (
+    <details class="group rounded-xl border border-light-border bg-light-card transition-colors duration-200 open:border-light-cta-bg">
+      <summary class="flex min-h-[56px] cursor-pointer list-none items-center justify-between gap-4 px-6 py-4 font-display text-base font-bold text-light-text-primary md:text-lg">
+        <span>{item.question}</span>
+        <svg
+          class="h-5 w-5 shrink-0 text-light-cta-bg transition-transform duration-200 group-open:rotate-45"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M12 5v14M5 12h14" />
+        </svg>
+      </summary>
+      <div class="border-t border-light-border/70 px-6 pb-5 pt-4 text-sm leading-relaxed text-light-text-secondary md:text-base">
+        {item.answer}
+      </div>
+    </details>
+  ))}
+</div>
+
+<style>
+  summary {
+    list-style: none;
+  }
+
+  summary::-webkit-details-marker {
+    display: none;
+  }
+</style>

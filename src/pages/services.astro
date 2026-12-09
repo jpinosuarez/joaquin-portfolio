@@ -1,0 +1,120 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Badge from '@components/ui/Badge.astro';
+import Button from '@components/ui/Button.astro';
+import FaqAccordion from '@components/ui/FaqAccordion.astro';
+import ServiceCard from '@components/ui/ServiceCard.astro';
+import SurfaceSection from '@components/ui/SurfaceSection.astro';
+import { getLocalizedPath } from '@i18n/routes';
+import { useTranslations } from '@i18n/utils';
+
+const t = useTranslations('en');
+
+const contactHref = getLocalizedPath('en', 'contact');
+const projectsHref = getLocalizedPath('en', 'projects');
+---
+
+<BaseLayout
+  locale="en"
+  routeKey="services"
+  title={t.services.header.title}
+  description={t.services.header.subtitle}
+>
+  <SurfaceSection surface="dark">
+    <Badge variant="tech" surface="dark">
+      {t.services.header.eyebrow}
+    </Badge>
+    <h1 class="mt-5 font-display text-3xl font-extrabold leading-[1.1] tracking-tight text-dark-text-primary sm:text-4xl lg:text-5xl">
+      {t.services.header.title}
+    </h1>
+    <p class="mt-5 max-w-[60ch] text-base text-dark-text-secondary md:text-lg">
+      {t.services.header.subtitle}
+    </p>
+    <div class="mt-8">
+      <Button variant="primary" surface="dark" href={contactHref} class="w-full sm:w-auto">
+        {t.nav.ctaPrimary}
+      </Button>
+    </div>
+  </SurfaceSection>
+
+  <SurfaceSection surface="light">
+    <div class="grid grid-cols-1 gap-8 lg:grid-cols-2">
+      {t.services.packages.map((pkg, index) => (
+        <ServiceCard
+          number={pkg.number}
+          title={pkg.title}
+          price={pkg.price}
+          scope={pkg.scope}
+          deliverables={pkg.deliverables}
+          timeline={pkg.timeline}
+          exclusions={pkg.exclusions}
+          ctaLabel={t.nav.ctaPrimary}
+          ctaHref={contactHref}
+          featured={index === 0}
+        />
+      ))}
+    </div>
+  </SurfaceSection>
+
+  <SurfaceSection surface="mint">
+    <h2 class="font-display text-2xl font-bold tracking-tight text-light-text-primary md:text-4xl">
+      {t.services.process.heading}
+    </h2>
+    <div class="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-5">
+      {t.services.process.steps.map((step, index) => (
+        <div class="rounded-xl border border-light-border bg-light-card p-5">
+          <p class="font-mono text-xs font-semibold tabular-nums text-light-cta-bg">
+            {String(index + 1).padStart(2, '0')}
+          </p>
+          <p class="mt-2 font-display text-base font-bold text-light-text-primary">{step.title}</p>
+          <p class="mt-2 text-sm text-light-text-secondary">{step.description}</p>
+        </div>
+      ))}
+    </div>
+  </SurfaceSection>
+
+  <SurfaceSection surface="light">
+    <div class="mx-auto max-w-3xl">
+      <h2 class="font-display text-2xl font-bold tracking-tight text-light-text-primary md:text-4xl">
+        {t.services.faq.heading}
+      </h2>
+      <div class="mt-8">
+        <FaqAccordion items={t.services.faq.items} />
+      </div>
+    </div>
+  </SurfaceSection>
+
+  <SurfaceSection surface="light">
+    <div class="rounded-2xl border border-dark-border bg-dark-indigo p-8 text-dark-text-primary md:p-12">
+      <Badge variant="category" surface="dark">
+        {t.home.closingEyebrow}
+      </Badge>
+      <h2 class="mt-4 max-w-2xl font-display text-2xl font-bold tracking-tight text-dark-text-primary md:text-4xl">
+        {t.home.closingHeadline}
+      </h2>
+      <p class="mt-4 max-w-[58ch] text-base text-dark-text-secondary md:text-lg">
+        {t.home.closingSubheadline}
+      </p>
+      <div class="mt-8 flex flex-col gap-4 sm:flex-row sm:items-center">
+        <Button
+          variant="primary"
+          surface="dark"
+          size="lg"
+          href={contactHref}
+          class="w-full sm:w-auto"
+        >
+          {t.home.closingPrimaryCta}
+        </Button>
+        <Button
+          variant="secondary"
+          surface="dark"
+          size="lg"
+          href={projectsHref}
+          class="w-full sm:w-auto"
+        >
+          {t.hero.ctaSecondary}
+        </Button>
+      </div>
+    </div>
+  </SurfaceSection>
+</BaseLayout>

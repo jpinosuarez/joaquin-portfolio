@@ -53,7 +53,12 @@
     - `src/components/sections/HomeSections.astro`: Bands 2–6 — Dual Router (`light`), Featured Work (`mint`, Solana del Mar flagship + CSS/SVG studio-routing diagram + 2 secondary cards), Process & Production Stack (`light`), Architecture Benchmark (`dark`, 3 `MetricCard`s), Closing CTA (Deep Indigo panel on `light`).
     - `src/pages/index.astro` + `src/pages/de/index.astro`: rewritten to compose `HeroSection` + `HomeSections` per locale.
     - Gate green: `check` 0 errors / 0 warnings (20 files), `build` 2 static pages, `lint` clean, `format:check` clean, `dist/` ships **0** `.js` files.
-- ☐ **Block 2.2 — Services page** `/services` & `/de/leistungen` — **next**
+- ✅ **Block 2.2 — Services page** `/services` & `/de/leistungen` (branch `feat/services-page`, completed 2026-12-08)
+  - `src/components/ui/ServiceCard.astro`: 0 KB JS hybrid price-transparency card — mono `tabular-nums` step number + `Badge variant="price"` price, display `<h3>`, scope, SVG-checkmark deliverables (`text-light-accent-green`), `bg-light-base` metadata footer (`font-mono tabular-nums` timeline + exclusions), full-width CTA; `featured` tier uses `border-light-cta-bg shadow-sm` + `primary` button, others `border-light-border` + `secondary`.
+  - `src/components/ui/FaqAccordion.astro`: 0 KB JS native `<details>`/`<summary>` accordion (`min-h-[56px]`, rotating `+`→`×` SVG `group-open:rotate-45`, `open:border-light-cta-bg`) with scoped `<style>` hiding native markers.
+  - `src/pages/services.astro` + `src/pages/de/leistungen.astro`: five alternating bands (dark header → light 2-col `ServiceCard` grid → mint 01..05 process grid → light `max-w-3xl` FAQ → light `bg-dark-indigo` closing callout reusing `t.home.closing*` with `t.hero.ctaSecondary` → `projects`).
+  - Gate green: `check` 0/0/0 (24 files), `build` 4 static pages, `lint` clean, `format:check` clean, `dist/` **0** `.js` files / 0 `<script>` tags, reciprocal `hreflang` + `x-default` verified.
+- ☐ **Block 2.3 — Projects** `/projects` & `/de/projekte` + Project 0 `/architecture` & `/de/architektur` — **next**
 - ☐ Project 0 `/architecture` live meta-case
 - ☐ Project 1 `Solana del Mar` (Berlin nail studio)
 - ☐ Project 2 `Glow Studio BI` (Power BI & retention pipeline)
