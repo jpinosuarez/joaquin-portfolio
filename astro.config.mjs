@@ -1,5 +1,6 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
+import react from '@astrojs/react';
 import sitemap from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
 
@@ -30,5 +31,9 @@ export default defineConfig({
         },
       },
     }),
+    // React 19 integration for the Phase 3 islands (ProjectBriefWizard and the
+    // pre-authorized Phase 3 registry). No island is mounted in Sub-step 3.1A,
+    // so the static build still emits zero client-side JavaScript.
+    react(),
   ],
 });

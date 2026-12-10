@@ -113,7 +113,14 @@
 
 ## Phase 3 — Interactive Islands & Integrations
 
-- 🔄 **Block 3.1 — Interactive Islands: `ProjectBriefWizard.tsx` + Cloudflare Worker / Turnstile / Brevo EU** — **next milestone**
+- ✅ **Block 3.1 (Sub-step 3.1A) — React 19 integration, typed 5-step wizard dictionary (EN/DE) & contextual `?intent=` links** (branch `feat/project-brief-wizard`, 2026-12-10)
+  - `package.json` / `package-lock.json`: `@astrojs/react@^7.1.10`, `react@^19.3.1`, `react-dom@^19.3.1` in `dependencies`; `@types/react@^19.3.3`, `@types/react-dom@^19.3.0` in `devDependencies`.
+  - `astro.config.mjs`: `import react from '@astrojs/react';` + `react()` appended after `sitemap(...)`; `site`, `output: 'static'`, `i18n`, and `vite` unchanged.
+  - `src/i18n/en.ts` + `src/i18n/de.ts`: exported `WizardProblemOption`, `WizardIntentOption`, `WizardTimelineOption`, `WizardBudgetOption`, `WizardValidationErrors`, `WizardConfirmation`, and `ContactWizard`; `Dictionary.contact.wizard` populated 1-to-1 in both locales — English source of truth, German mirror `satisfies Dictionary` (professional _Du_, zero `:innen`, spaced en-dash). Option `id`s are literal unions that double as the `?intent=` contract; Steps 01–04 are single-click options (`keyLabel` `A`–`D`), Step 05 carries the DSGVO consent, validation errors, and confirmation copy.
+  - `src/pages/services.astro` + `src/pages/de/leistungen.astro`: `PACKAGE_INTENTS` maps the four `ServiceCard` CTAs to `/contact?intent=audit|web_design|tracking_analytics|retainer_advisory` and `/de/kontakt?intent=…`; the top header CTA and closing band keep the clean contact route.
+  - Gate green: `check` 0 errors / 0 warnings (27 hints), `build` **20** static pages, `lint` clean, `format:check` clean; all four intent hrefs rendered on both Services pages; every `dist/**/*.html` ships **0** `<script>` tags; zero raw hex outside `global.css` / sanctioned `BaseLayout` theme-color / `src/assets/projects/*.svg`; zero `:innen` in `src/` and `dist/`.
+  - Deviation logged: `dist/_astro/client.<hash>.js` (unreferenced ~220 KB React runtime chunk) is emitted by Astro 7 core whenever a renderer is registered (`static-build.js:391`, `getClientInput`); page-level runtime JavaScript remains 0 KB and no build hack was added.
+- 🔄 **Block 3.1 (Sub-step 3.1B) — `ProjectBriefWizard.tsx` native React 19 island (`client:visible`) + `/contact` & `/de/kontakt` mount** — **next milestone**
 - ☐ React islands permitted from this phase only (`client:visible` / `client:idle`; `client:load` banned)
 - ☐ Contact form endpoint (Cloudflare Workers + Turnstile) and Brevo (EU) delivery
 - ☐ Cal.com 2-click facade integration

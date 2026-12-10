@@ -39,6 +39,130 @@ export interface HomeStackGroup {
   items: string[];
 }
 
+/**
+ * One single-click option in Step 01 (`problem`) of the project-brief wizard.
+ * `keyLabel` is the visible keyboard shortcut shown on the card.
+ */
+export interface WizardProblemOption {
+  id: 'low_inquiries' | 'no_website' | 'broken_analytics' | 'second_opinion';
+  keyLabel: 'A' | 'B' | 'C' | 'D';
+  title: string;
+  description: string;
+}
+
+/**
+ * One single-click option in Step 02 (`intent`) of the project-brief wizard.
+ * The `id` doubles as the contextual `?intent=` query contract used by the
+ * Services page package CTAs.
+ */
+export interface WizardIntentOption {
+  id: 'web_design' | 'audit' | 'tracking_analytics' | 'retainer_advisory';
+  keyLabel: 'A' | 'B' | 'C' | 'D';
+  title: string;
+  description?: string;
+}
+
+/**
+ * One single-click option in Step 03 (`timeline`) of the project-brief wizard.
+ */
+export interface WizardTimelineOption {
+  id: 'asap_2_4w' | '1_3_months' | 'flexible';
+  keyLabel: 'A' | 'B' | 'C';
+  title: string;
+}
+
+/**
+ * One single-click option in Step 04 (`budget`) of the project-brief wizard.
+ * The step is skipped automatically for the `audit` and `retainer_advisory`
+ * intents.
+ */
+export interface WizardBudgetOption {
+  id: 'under_1500' | '1500_3500' | 'over_3500' | 'unsure_scope';
+  keyLabel: 'A' | 'B' | 'C' | 'D';
+  title: string;
+}
+
+/**
+ * Inline validation messages for Step 05 (`contact`) of the wizard.
+ */
+export interface WizardValidationErrors {
+  nameRequired: string;
+  emailInvalid: string;
+  urlInvalid: string;
+  consentRequired: string;
+  submitError: string;
+}
+
+/**
+ * Post-submission confirmation screen of the wizard.
+ */
+export interface WizardConfirmation {
+  eyebrow: string;
+  heading: string;
+  body: string;
+  summaryHeading: string;
+  calCtaLabel: string;
+  calPrivacyNote: string;
+  resetLabel: string;
+  simulatedNotice: string;
+}
+
+/**
+ * Full copy set for the 5-step native React project-brief wizard
+ * (`ProjectBriefWizard.tsx`, hydrated with `client:visible`).
+ */
+export interface ContactWizard {
+  stepLabel: string;
+  ofLabel: string;
+  backLabel: string;
+  continueLabel: string;
+  optionalLabel: string;
+  keyboardHint: string;
+  preselectedBanner: string;
+  steps: {
+    problem: {
+      heading: string;
+      subtitle: string;
+      options: WizardProblemOption[];
+    };
+    intent: {
+      heading: string;
+      subtitle: string;
+      urlLabel: string;
+      urlPlaceholder: string;
+      options: WizardIntentOption[];
+    };
+    timeline: {
+      heading: string;
+      subtitle: string;
+      options: WizardTimelineOption[];
+    };
+    budget: {
+      heading: string;
+      subtitle: string;
+      options: WizardBudgetOption[];
+    };
+    contact: {
+      heading: string;
+      subheading: string;
+      nameLabel: string;
+      namePlaceholder: string;
+      emailLabel: string;
+      emailPlaceholder: string;
+      messageLabel: string;
+      messagePlaceholder: string;
+      messageCounterLabel: string;
+      privacyConsentLabel: string;
+      privacyConsentLinkLabel: string;
+      submitLabel: string;
+      submittingLabel: string;
+      turnstilePendingLabel: string;
+      validationErrors: WizardValidationErrors;
+      confirmation: WizardConfirmation;
+    };
+  };
+}
+
 export interface Dictionary {
   meta: {
     siteName: string;
@@ -173,6 +297,7 @@ export interface Dictionary {
       privacyConsentLabel: string;
       submitLabel: string;
     };
+    wizard: ContactWizard;
     calCard: {
       heading: string;
       description: string;
@@ -646,6 +771,162 @@ export const en: Dictionary = {
       privacyConsentLabel:
         'I agree that my details may be used to respond to my request. No analytics or cookies are set before I opt in to them.',
       submitLabel: 'Send message',
+    },
+    wizard: {
+      stepLabel: 'Step',
+      ofLabel: 'of',
+      backLabel: 'Back',
+      continueLabel: 'Continue',
+      optionalLabel: 'Optional',
+      keyboardHint: 'Press 1–4 to select',
+      preselectedBanner:
+        'Pre-selected from Services — click Continue or choose another option below',
+      steps: {
+        problem: {
+          heading: 'What’s the main challenge right now?',
+          subtitle: 'Pick the closest match — you can add details in the last step.',
+          options: [
+            {
+              id: 'low_inquiries',
+              keyLabel: 'A',
+              title: 'My website looks outdated or doesn’t bring inquiries',
+              description: 'Visitors land, look around, and leave without booking or writing.',
+            },
+            {
+              id: 'no_website',
+              keyLabel: 'B',
+              title: 'I don’t have a website yet and want to launch properly',
+              description:
+                'A solid, conversion-focused foundation instead of a placeholder workaround.',
+            },
+            {
+              id: 'broken_analytics',
+              keyLabel: 'C',
+              title: 'My analytics are broken, unclear, or not GDPR-ready',
+              description:
+                'Inconsistent numbers, untrustworthy data, or a setup that isn’t privacy-ready.',
+            },
+            {
+              id: 'second_opinion',
+              keyLabel: 'D',
+              title: 'I want a second opinion before investing in redesign or ads',
+              description:
+                'An independent read on your website, funnel, or tracking before you spend.',
+            },
+          ],
+        },
+        intent: {
+          heading: 'Which service fits your goal?',
+          subtitle: 'Choose one — you can add details in the last step.',
+          urlLabel: 'Current website URL (optional — helps me review before we talk)',
+          urlPlaceholder: 'https://your-website.com',
+          options: [
+            {
+              id: 'web_design',
+              keyLabel: 'A',
+              title: 'New conversion-focused website or redesign',
+            },
+            {
+              id: 'audit',
+              keyLabel: 'B',
+              title: 'Website UX, Speed & Analytics Check (from 590 € net)',
+            },
+            {
+              id: 'tracking_analytics',
+              keyLabel: 'C',
+              title: 'Privacy-friendly tracking & BI dashboards',
+            },
+            {
+              id: 'retainer_advisory',
+              keyLabel: 'D',
+              title: 'Ongoing care, advisory, or custom inquiry',
+            },
+          ],
+        },
+        timeline: {
+          heading: 'When would you like to start?',
+          subtitle: 'A rough timeline is all I need.',
+          options: [
+            {
+              id: 'asap_2_4w',
+              keyLabel: 'A',
+              title: 'As soon as possible (2–4 weeks)',
+            },
+            {
+              id: '1_3_months',
+              keyLabel: 'B',
+              title: 'Within 1–3 months',
+            },
+            {
+              id: 'flexible',
+              keyLabel: 'C',
+              title: 'Flexible / Just exploring options',
+            },
+          ],
+        },
+        budget: {
+          heading: 'What budget do you have in mind?',
+          subtitle: 'It helps me scope the right proposal — no commitment.',
+          options: [
+            {
+              id: 'under_1500',
+              keyLabel: 'A',
+              title: '< 1.500 €',
+            },
+            {
+              id: '1500_3500',
+              keyLabel: 'B',
+              title: '1.500 – 3.500 €',
+            },
+            {
+              id: 'over_3500',
+              keyLabel: 'C',
+              title: '3.500 €+',
+            },
+            {
+              id: 'unsure_scope',
+              keyLabel: 'D',
+              title: 'Not sure yet — let’s scope it together',
+            },
+          ],
+        },
+        contact: {
+          heading: 'One last step',
+          subheading: 'So I can reply to you personally — short and with no detours.',
+          nameLabel: 'Your name',
+          namePlaceholder: 'Your name',
+          emailLabel: 'Email address',
+          emailPlaceholder: 'you@example.com',
+          messageLabel: 'Anything else that helps me prepare for our call?',
+          messagePlaceholder: 'Short context — for example goals, references, or current tools.',
+          messageCounterLabel: 'characters',
+          privacyConsentLabel:
+            'I agree that my details may be used to respond to my request. Please read the',
+          privacyConsentLinkLabel: 'Privacy Policy',
+          submitLabel: 'Send project brief',
+          submittingLabel: 'Sending…',
+          turnstilePendingLabel: 'Running a quick security check…',
+          validationErrors: {
+            nameRequired: 'Please enter your name.',
+            emailInvalid: 'Please enter a valid email address.',
+            urlInvalid: 'That URL doesn’t look valid — you can also leave the field empty.',
+            consentRequired: 'Please accept the privacy notice to continue.',
+            submitError: 'Something went wrong on our side. Please try again.',
+          },
+          confirmation: {
+            eyebrow: 'BRIEF SENT',
+            heading: 'Thank you — I’ll get back to you within 1 business day.',
+            body: 'I’ll review your answers and your current website, then send a focused 20-minute call invite with first findings.',
+            summaryHeading: 'Your brief',
+            calCtaLabel: 'Prefer to book the call directly?',
+            calPrivacyNote:
+              'The scheduling link opens Cal.com externally — nothing loads before you click it.',
+            resetLabel: 'Submit another brief',
+            simulatedNotice:
+              'Preview mode: nothing has been transmitted yet. Secure delivery via the Cloudflare endpoint follows in the next sub-step.',
+          },
+        },
+      },
     },
     calCard: {
       heading: 'Prefer to book directly?',

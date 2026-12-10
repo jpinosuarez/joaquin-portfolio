@@ -12,6 +12,14 @@ const t = useTranslations('de');
 
 const contactHref = getLocalizedPath('de', 'contact');
 const projectsHref = getLocalizedPath('de', 'projects');
+
+/**
+ * Contextual project-brief intents for the four packages, aligned 1-to-1 with
+ * `contact.wizard.steps.intent.options[].id` in the dictionaries. They
+ * pre-select the matching brief option on the contact route, while the top
+ * header CTA and the closing band keep linking to the clean contact route.
+ */
+const PACKAGE_INTENTS = ['audit', 'web_design', 'tracking_analytics', 'retainer_advisory'] as const;
 ---
 
 <BaseLayout
@@ -49,7 +57,7 @@ const projectsHref = getLocalizedPath('de', 'projects');
           timeline={pkg.timeline}
           exclusions={pkg.exclusions}
           ctaLabel={t.nav.ctaPrimary}
-          ctaHref={contactHref}
+          ctaHref={`${contactHref}?intent=${PACKAGE_INTENTS[index] ?? 'web_design'}`}
           featured={index === 0}
         />
       ))}
