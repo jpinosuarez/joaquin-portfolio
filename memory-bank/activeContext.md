@@ -1,20 +1,20 @@
 # Active Context
 
-**Last updated:** 2026-12-09
+**Last updated:** 2026-12-10
 **Authoritative for:** current phase, branch, and next action.
 
 ---
 
 ## 1. Current State
 
-| Field        | Value                                                                                                                                                                                                                                                                                                         |
-| ------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Phase        | **Phase 2 — Content & Case Studies**                                                                                                                                                                                                                                                                          |
-| Block        | **Block 2.4C — Brand & Visual Assets Integration** (0 KB JS) — completed (2026-12-09)                                                                                                                                                                                                                         |
-| Branch       | `feat/about-contact-legal`                                                                                                                                                                                                                                                                                    |
-| Base commit  | `d91dd6c` — `feat(legal): add bilingual impressum and privacy pages`                                                                                                                                                                                                                                          |
-| Working tree | 6 source files + assets — `src/layouts/BaseLayout.astro`, `src/components/sections/Navbar.astro`, `src/components/sections/Footer.astro`, `src/pages/about.astro`, `src/pages/de/ueber-mich.astro`, `public/site.webmanifest` (new), plus the `public/` favicon/PWA/OG pack and `src/assets/brand/` wordmarks |
-| Next block   | **GATE 2 — Visual Audit & Merge to `main`**, then the **Deep Audit of Glow Studio BI**                                                                                                                                                                                                                        |
+| Field        | Value                                                                                                                                                            |
+| ------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Phase        | **Phase 2 — Content & Case Studies**                                                                                                                             |
+| Block        | **Intermediate Milestone Part A — 4:5 Editorial Portrait Integration & German Copy Polish** (0 KB JS) — completed (2026-12-10)                                   |
+| Branch       | `feat/editorial-portrait-and-glow-bi`                                                                                                                            |
+| Base commit  | `800a90b` — `Merge pull request #6 from jpinosuarez/feat/about-contact-legal`                                                                                    |
+| Working tree | 3 source files — `src/i18n/de.ts`, `src/pages/about.astro`, `src/pages/de/ueber-mich.astro` — plus the untracked `src/assets/profile/joaquin-portrait.jpg` asset |
+| Next block   | **Part B — Deep Audit & Enrichment of Glow Studio BI**                                                                                                           |
 
 > **Phase 1 status:** fully completed — the earlier note that Block 1.4 was still open is superseded. Block 1.4 (Cloudflare Pages deploy pipeline + GATE 1 visual audit) is confirmed complete by the maintainer, and Phase 1 is signed off.
 
@@ -95,6 +95,11 @@
   - Astro 7.4.14 asset typing confirmed: `*.svg` default exports are `SvgComponent & ImageMetadata` (`.src` / `.width` / `.height` typed), the build emits `dist/_astro/wordmark-dark.*.svg` and `wordmark-light.*.svg`, and intrinsic dimensions are emitted integer-rounded as `width="759" height="65"`.
   - Gate green: `check` 0 errors / 0 warnings (27 hints, 40 files), `build` **20** static pages, `lint` clean, `format:check` clean; `dist/` ships **0** `.js` files and 0 `<script>` tags; `og:image` = `https://joaquinpinosuarez.com/og-en.png` on `/index.html` and `…/og-de.png` on `/de/index.html`; the only raw hex in `src/` is the sanctioned `#0A0B14` theme-color meta in `BaseLayout.astro`.
 
+- **Intermediate Milestone Part A completed** (2026-12-10, branch `feat/editorial-portrait-and-glow-bi`) — 4:5 editorial portrait integration & German copy polish, 0 KB JS:
+  - `src/i18n/de.ts` — values-only polish, `Dictionary` shape untouched (`de` still `satisfies Dictionary`): `hero.trustCardTitle` now reads `'Warum Kunden mit mir arbeiten'` (was `'Warum Kund:innen mit mir arbeiten'`) and `about.spanishNote` now reads `'… mit spanischsprachigen Gründerinnen und Gründern in Berlin …'` (dative plural; was `Gründer:innen`). Zero `:innen` occurrences remain in `src/`.
+  - `src/pages/about.astro` + `src/pages/de/ueber-mich.astro` — `import { Image } from 'astro:assets'` plus `import joaquinPortrait from '@/assets/profile/joaquin-portrait.jpg'`; the Band 2 right-hand profile card (`lg:col-span-4`, `rounded-2xl border border-light-border bg-light-card p-6`) now opens with the 4:5 editorial portrait (`aspect-[4/5] w-full rounded-xl border border-light-border object-cover`, `width={800}` / `height={1000}`, `widths={[400, 800]}`, `sizes="(max-width: 1024px) 100vw, 360px"`, `loading="eager"`, `alt={t.meta.siteName}`) above `wordmarkLight`; `t.hero.trustSignals[2]` and both PDF download links are preserved.
+  - Gate green: `check` 0 errors / 0 warnings (27 hints), `build` **20** static pages, `lint` clean, `format:check` clean; `dist/` ships **0** `.js` files and 0 `<script>` tags; the portrait is emitted as 400w/800w WebP variants (`dist/_astro/joaquin-portrait.*.webp`) with `srcset` + `sizes` on both locales.
+
 ## 3. What Exists in the Repository Right Now
 
 - Full 0 KB JS global shell + typed bilingual i18n + design-system primitives are in place.
@@ -105,7 +110,7 @@
 - `DualRouteCard` and `MetricCard` are now rendered by the Home page (Bands 2 and 5).
 - Four bilingual case-study entries are authored under `src/content/projects/` and rendered by the `/projects` + `/de/projekte` indexes and their dynamic detail routes (`/projects/[slug]`, `/de/projekte/[slug]`).
 - Project 0 is now a live bilingual meta-case at `/architecture` and `/de/architektur` (dark metrics → light 4-pillar guardrails → mint § 25 TDDDG telemetry table → closing CTA), backed by the extended `t.architecture` keys.
-- `/about` + `/de/ueber-mich` and `/contact` + `/de/kontakt` are live: About renders the monogram profile card, 3-stop timeline, credentials grid, Spanish bridge note and closing CTA from `t.about.*`; Contact renders the static brief-form skeleton and the `bg-light-mint` Cal.com / direct-email card from `t.contact.*`.
+- `/about` + `/de/ueber-mich` and `/contact` + `/de/kontakt` are live: About renders the 4:5 editorial portrait + `wordmarkLight` profile card, 3-stop timeline, credentials grid, Spanish bridge note and closing CTA from `t.about.*`; Contact renders the static brief-form skeleton and the `bg-light-mint` Cal.com / direct-email card from `t.contact.*`.
 - The Contact form is a static 0 KB JS skeleton (`method="post"`, no endpoint yet); submission stays inert until the Phase 3 `ProjectBriefWizard.tsx` island and the first-party Cloudflare endpoint (Turnstile + Brevo EU) land.
 - `/impressum` + `/de/impressum` render the `§ 5 DDG` provider block (civil name, address, phone, `mailto:`) and the `§ 19 UStG` small-business statement; `/datenschutz` + `/de/datenschutz` render the five-section Art. 13 policy, the `§ 25 Abs. 1 TDDDG` consent/withdrawal subsection, the Art. 15–21 rights list, and the Berlin authority notice — all from the extended `legal.*` dictionary keys.
 - The global shell now ships the full brand pack: `wordmarkDark` in the Navbar and Footer, `wordmarkLight` on the About profile cards, the `favicon.ico` / `favicon.svg` / `apple-touch-icon.png` trio, `public/site.webmanifest`, and locale-aware `og:image` / `twitter:image` cards — all static `<img>` / `<meta>` wiring with **0 KB JS**.
@@ -115,11 +120,11 @@
 
 ## 4. Immediate Next Step
 
-**GATE 2 — Visual Audit & Merge to `main` → Deep Audit of Glow Studio BI**
+**Part B — Deep Audit & Enrichment of Glow Studio BI**
 
-1. Run the GATE 2 visual audit on both locales at `1440px` / `375px`: navbar + footer wordmark, About profile card (`wordmarkLight`), favicon trio, PWA manifest icons, and the EN/DE Open Graph cards.
-2. Merge `feat/about-contact-legal` into `main` (manual, by the maintainer) once the audit passes.
-3. Then run the **deep audit of the Glow Studio BI case study**: PII-free framing, metric verifiability, bilingual parity, and stack claims.
+1. GATE 2 is closed: `feat/about-contact-legal` was merged into `main` as PR #6 (`800a90b`), and the GATE 2 visual audit is signed off.
+2. Run the **deep audit of the Glow Studio BI case study**: PII-free framing, metric verifiability, bilingual parity, and stack claims.
+3. Visual-check the new 4:5 portrait profile card on `/about` and `/de/ueber-mich` at `1440px` / `375px` (aspect ratio, crop, `wordmarkLight` spacing, both PDF buttons).
 4. Before production deploy, finish the remaining 2.4C PDF deliverables: `public/downloads/joaquin-pino-suarez-tech-cv.pdf` and `joaquin-pino-suarez-3-min-portfolio.pdf` (generated with `src/assets/brand/header-pdf-a4.svg`), and confirm the Impressum `addressValue` / `taxVatId` legal data.
 
 ## 5. Open Items / Watchlist
@@ -153,5 +158,6 @@
 - The privacy policy describes the Phase 3 contact pipeline (Cloudflare Worker + Turnstile + Brevo EU) as active upon deployment; the static form still transmits nothing, and the analytics consent banner remains a placeholder until Phase 3.
 - `public/site.webmanifest` references `/icon-192.png` and `/icon-512.png` with `purpose: "any maskable"`; confirm Cloudflare Pages serves it as `application/manifest+json` during the GATE 2 deploy audit (`public/_headers` was intentionally left untouched).
 - The wordmark `<img>` tags rely on Astro's integer-rounded intrinsic dimensions (`width="759" height="65"`); keep `w-auto` / `h-auto` alongside them so the aspect ratio holds and no CLS is introduced.
-- The About profile cards render `wordmarkLight` (`h-auto w-full max-w-[240px]`); the former typographic `J` monogram and its `monogram` constant are gone — do not reintroduce a text fallback.
+- The About profile cards render the 4:5 editorial portrait (`joaquinPortrait`, `aspect-[4/5]`, `widths={[400, 800]}`, `sizes="(max-width: 1024px) 100vw, 360px"`, `loading="eager"`, alt `t.meta.siteName`) above `wordmarkLight` (`h-auto w-full max-w-[240px]`); the former typographic `J` monogram and its `monogram` constant are gone — do not reintroduce a text fallback.
+- `src/assets/profile/joaquin-portrait.jpg` (1845×2306, exact 4:5) is the only portrait asset; the build emits 400w/800w WebP variants into `dist/_astro/`. Keep `widths={[400, 800]}` + `sizes` in sync with the `lg:col-span-4` card width if the layout changes.
 - `og:image:alt` / `twitter:image:alt` use the raw `title` prop (not `buildPageTitle`), matching the Block 2.4C spec; revisit if the social-card alt should mirror the full page title.

@@ -1,6 +1,6 @@
 # Progress
 
-**Last updated:** 2026-12-09
+**Last updated:** 2026-12-10
 **Legend:** ✅ complete · 🔄 in progress · ☐ not started
 
 ---
@@ -92,8 +92,13 @@
   - `src/components/sections/Navbar.astro` + `src/components/sections/Footer.astro`: `wordmarkDark` SVG replaces the lime-dot + text brand block (`<img src={wordmarkDark.src} width={wordmarkDark.width} height={wordmarkDark.height} …>`; `h-7 w-auto md:h-8` / `h-7 w-auto`); the navbar home link keeps `min-h-[44px]` and gains `aria-label={t.meta.siteName}`.
   - `src/pages/about.astro` + `src/pages/de/ueber-mich.astro`: `wordmarkLight` SVG (`h-auto w-full max-w-[240px]`) replaces the `J` monogram chip and plain-text name; the unused `monogram` constant was removed; `t.hero.trustSignals[2]` and both PDF download actions preserved.
   - Gate green: `check` 0 errors / 0 warnings (27 hints, 40 files), `build` **20** static pages, `lint` clean, `format:check` clean; `dist/` **0** `.js` files and 0 `<script>` tags; locale-correct OG cards verified in `dist/index.html` (`og-en.png`) and `dist/de/index.html` (`og-de.png`); single sanctioned `#0A0B14` hex in `src/`.
+- ✅ **Intermediate Milestone Part A — 4:5 editorial portrait & German copy polish** (branch `feat/editorial-portrait-and-glow-bi`, 2026-12-10)
+  - `src/i18n/de.ts`: values-only polish — `hero.trustCardTitle` → `'Warum Kunden mit mir arbeiten'` and `about.spanishNote` → `'… spanischsprachigen Gründerinnen und Gründern in Berlin …'` (dative plural); `satisfies Dictionary` intact; zero `:innen` left in `src/` and `dist/`.
+  - `src/pages/about.astro` + `src/pages/de/ueber-mich.astro`: `<Image>` from `astro:assets` renders the 4:5 portrait at the top of the Band 2 profile card (`aspect-[4/5]`, `width={800}` / `height={1000}`, `widths={[400, 800]}`, `sizes="(max-width: 1024px) 100vw, 360px"`, `loading="eager"`, alt `t.meta.siteName`) above `wordmarkLight`, `t.hero.trustSignals[2]`, and both PDF download links; 0 KB JS.
+  - Gate green: `check` 0 errors / 0 warnings (27 hints), `build` **20** static pages, `lint` clean, `format:check` clean; `dist/` **0** `.js` files, 0 `<script>` tags; portrait emitted as 400w/800w WebP variants in `dist/_astro/`.
+- ☐ **Intermediate Milestone Part B — Deep Audit & Enrichment of Glow Studio BI** — **next**
 - ☐ **Block 2.4C (PDF deliverables)** — CV / 3-min portfolio PDFs in `public/downloads/`, generated with the staged `src/assets/brand/header-pdf-a4.svg`
-- 🔄 **GATE 2 — Visual Audit & Merge to `main`, then Deep Audit of Glow Studio BI** — **next**
+- ✅ **GATE 2 — Visual Audit & Merge to `main`** — merged as PR #6 (`800a90b`); visual audit signed off
 - ✅ Project 1 `Solana del Mar` (Berlin nail studio) — case-study content + bilingual detail pages complete (staged for production launch)
 - ✅ Project 2 `Glow Studio BI` (Power BI & retention pipeline) — case-study content + bilingual detail pages complete
 - ✅ About & Contact pages (EN/DE) — Block 2.4A

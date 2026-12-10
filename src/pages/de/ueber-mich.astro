@@ -1,4 +1,5 @@
 ---
+import { Image } from 'astro:assets';
 import BaseLayout from '@layouts/BaseLayout.astro';
 import Badge from '@components/ui/Badge.astro';
 import Button from '@components/ui/Button.astro';
@@ -6,6 +7,7 @@ import SurfaceSection from '@components/ui/SurfaceSection.astro';
 import { getLocalizedPath } from '@i18n/routes';
 import { useTranslations } from '@i18n/utils';
 import wordmarkLight from '@/assets/brand/wordmark-light.svg';
+import joaquinPortrait from '@/assets/profile/joaquin-portrait.jpg';
 
 const t = useTranslations('de');
 
@@ -62,6 +64,16 @@ const downloadLinkClass =
       </div>
       <aside class="lg:col-span-4">
         <div class="rounded-2xl border border-light-border bg-light-card p-6 md:p-8">
+          <Image
+            src={joaquinPortrait}
+            alt={t.meta.siteName}
+            class="mb-5 aspect-[4/5] w-full rounded-xl border border-light-border object-cover"
+            width={800}
+            height={1000}
+            loading="eager"
+            sizes="(max-width: 1024px) 100vw, 360px"
+            widths={[400, 800]}
+          />
           <div class="flex flex-col items-start gap-4">
             <img
               src={wordmarkLight.src}

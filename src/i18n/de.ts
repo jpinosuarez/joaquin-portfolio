@@ -43,7 +43,7 @@ export const de = {
       'Ich helfe Gründern, unabhängigen Unternehmen und digitalen Teams, aus Besuchern Buchungen und Anfragen zu machen – mit klarem Webdesign und verständlichen, umsetzbaren Geschäftsdaten.',
     ctaPrimary: 'Projekt anfragen',
     ctaSecondary: 'Projekte ansehen',
-    trustCardTitle: 'Warum Kund:innen mit mir arbeiten',
+    trustCardTitle: 'Warum Kunden mit mir arbeiten',
     trustSignals: [
       'Schnell & Mobile-First',
       'Datenschutzfreundlich von Haus aus',
@@ -413,7 +413,7 @@ export const de = {
     downloadCvLabel: 'Tech-CV herunterladen (PDF)',
     downloadPortfolioLabel: '3-Min-Portfolio herunterladen (PDF)',
     spanishNote:
-      '¿Hablas español? Ich arbeite auch mit spanischsprachigen Gründer:innen in Berlin und mit DACH-LATAM-Unternehmen zusammen, die einen zweisprachigen, datenschutzfreundlichen Auftritt wollen. Ein Gespräch auf Spanisch ist jederzeit möglich.',
+      '¿Hablas español? Ich arbeite auch mit spanischsprachigen Gründerinnen und Gründern in Berlin und mit DACH-LATAM-Unternehmen zusammen, die einen zweisprachigen, datenschutzfreundlichen Auftritt wollen. Ein Gespräch auf Spanisch ist jederzeit möglich.',
     experienceHeading: 'Erfahrung',
     credentialsHeading: 'Qualifikationen',
   },
