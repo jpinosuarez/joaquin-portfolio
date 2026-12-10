@@ -50,3 +50,17 @@
 - No component in `ui/` imports from `sections/` or `pages/`; no shared mutable state across components.
 - Utilities in `@lib/*` must be pure TypeScript with no DOM access.
 - Styling enters only through `@theme` tokens and Tailwind utilities — never inline styles with hex values.
+
+## 7. Case Study Editorial & Static DataViz SVG Pattern (0 KB JS)
+
+**Dual-width prose rhythm.** The Band 2 `<Content />` wrapper on project detail pages uses **`max-w-5xl`** (`1024px`) so figures breathe, while every prose element (`h2`, `h3`, `p`, `ul`, `ol`) stays centered at **`mx-auto max-w-3xl`** (`768px`). Figures break out of the reading measure through **`[&_p:has(img)]:max-w-none`**, then render edge-to-edge with **`[&_img]:my-8 [&_img]:w-full [&_img]:rounded-xl [&_img]:border [&_img]:border-light-border [&_img]:bg-light-card`**. Lists keep their native markers (`[&_ul]:list-disc [&_ul]:pl-6`, `[&_ol]:list-decimal [&_ol]:pl-6`) so the Markdown output stays semantically intact.
+
+**Standalone SVG specification (`src/assets/projects/*.svg`).** Case-study diagrams are pure XML with **0 KB JS** and follow one fixed standard:
+
+- `viewBox="0 0 960 <height>"` (1:1 desktop scale) with explicit `width`/`height` on the root.
+- Minimum internal font size **`12.5px`**; headings **`22px`**; card titles **`14–15px`**.
+- Universal system font stacks only: `system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif` and `ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace`.
+- Light-surface, colorblind-safe DataViz palette (`#1129D3`, `#007A5E`, `#7D39EB`, `#C83E5B`, `#5B637A`) on `#FFFDFD` / `#F7FAF8` cards with `#CFD8D3` `1px` borders.
+- Accessible by construction: `role="img"` + `aria-labelledby` pointing at a `<title>` and a `<desc>` that carries the full data story.
+
+Raw hex is allowed **only inside these SVG assets** — never in `.astro`, `.ts`, or `.md` files.

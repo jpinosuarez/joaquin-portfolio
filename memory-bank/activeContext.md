@@ -7,14 +7,14 @@
 
 ## 1. Current State
 
-| Field        | Value                                                                                                                                                            |
-| ------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Phase        | **Phase 2 — Content & Case Studies**                                                                                                                             |
-| Block        | **Intermediate Milestone Part A — 4:5 Editorial Portrait Integration & German Copy Polish** (0 KB JS) — completed (2026-12-10)                                   |
-| Branch       | `feat/editorial-portrait-and-glow-bi`                                                                                                                            |
-| Base commit  | `800a90b` — `Merge pull request #6 from jpinosuarez/feat/about-contact-legal`                                                                                    |
-| Working tree | 3 source files — `src/i18n/de.ts`, `src/pages/about.astro`, `src/pages/de/ueber-mich.astro` — plus the untracked `src/assets/profile/joaquin-portrait.jpg` asset |
-| Next block   | **Part B — Deep Audit & Enrichment of Glow Studio BI**                                                                                                           |
+| Field        | Value                                                                                                                                                                     |
+| ------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Phase        | **Phase 2 — Content & Case Studies**                                                                                                                                      |
+| Block        | **Intermediate Milestone Part B — Deep Audit Enrichment of Glow Studio BI** (0 KB JS) — completed (2026-12-10)                                                            |
+| Branch       | `feat/editorial-portrait-and-glow-bi`                                                                                                                                     |
+| Base commit  | `800a90b` — `Merge pull request #6 from jpinosuarez/feat/about-contact-legal`                                                                                             |
+| Working tree | Part A changes (3 source files + `src/assets/profile/joaquin-portrait.jpg`) plus Part B's 8 implementation files (2 SVGs, 2 case studies, 2 detail pages, 2 dictionaries) |
+| Next block   | **Phase 3 — Block 3.1: `ProjectBriefWizard.tsx` island + Cloudflare Worker / Turnstile / Brevo EU**                                                                       |
 
 > **Phase 1 status:** fully completed — the earlier note that Block 1.4 was still open is superseded. Block 1.4 (Cloudflare Pages deploy pipeline + GATE 1 visual audit) is confirmed complete by the maintainer, and Phase 1 is signed off.
 
@@ -100,6 +100,15 @@
   - `src/pages/about.astro` + `src/pages/de/ueber-mich.astro` — `import { Image } from 'astro:assets'` plus `import joaquinPortrait from '@/assets/profile/joaquin-portrait.jpg'`; the Band 2 right-hand profile card (`lg:col-span-4`, `rounded-2xl border border-light-border bg-light-card p-6`) now opens with the 4:5 editorial portrait (`aspect-[4/5] w-full rounded-xl border border-light-border object-cover`, `width={800}` / `height={1000}`, `widths={[400, 800]}`, `sizes="(max-width: 1024px) 100vw, 360px"`, `loading="eager"`, `alt={t.meta.siteName}`) above `wordmarkLight`; `t.hero.trustSignals[2]` and both PDF download links are preserved.
   - Gate green: `check` 0 errors / 0 warnings (27 hints), `build` **20** static pages, `lint` clean, `format:check` clean; `dist/` ships **0** `.js` files and 0 `<script>` tags; the portrait is emitted as 400w/800w WebP variants (`dist/_astro/joaquin-portrait.*.webp`) with `srcset` + `sizes` on both locales.
 
+- **Intermediate Milestone Part B completed** (2026-12-10, branch `feat/editorial-portrait-and-glow-bi`) — deep audit enrichment of the Glow Studio BI case study, 0 KB JS:
+  - `src/assets/projects/glow-studio-etl-architecture.svg` — pure-XML 4-column ETL/architecture diagram (`1120×530`, `role="img"`, `aria-labelledby="etl-title etl-desc"`), colorblind-safe light-surface palette (`#5B637A` sources, `#1129D3` Power Query M, `#7D39EB` semantic model, `#007A5E` outcomes), universal system font stacks, zero `<script>`.
+  - `src/assets/projects/glow-studio-retention-operations.svg` — pure-XML two-panel analytical chart (`1120×515`): 12-quarter returning-client line (41.9% → 86.1%, `#1129D3` with `#007A5E` terminal nodes) and 6-quarter no-show bars (7.09% → 2.89%, `#C83E5B → #5B637A → #007A5E` ramp), each with its insight box.
+  - `src/content/projects/en/glow-studio-bi.md` + `src/content/projects/de/glow-studio-bi.md` — complete bilingual 5-block rewrites with verified, PII-free figures (14,844 raw → 14,475 completed appointments; 2,431 client profiles; 18 specialists across 36 months; 7.0% fixed rent; 85.4% variable payroll; 92.6% / 6.7% / <1% service mix; 322 → 6 service families; RFM 25.1 / 56.6 / 18.3%; walk-ins 1,357 / 9.4% / 8.8%; Index 100 → 1,158; 42.2% / 57.8% commission split; 60.6% repeat clients → 93.1% of revenue; 19-day median cycle; 86.1% within 35 days; top-20% Pareto 76.6%; cash 71.9% → 39.1%; transfers 0% → 49.0%). Honest stack only: `Power BI (DAX)`, `Power Query (M)`, `Excel`, `DoyTurnos CRM`, `Inflation-Adjusted Unit Economics`; `SQL` removed; `BigQuery + dbt` documented solely as v1.1 roadmap. Both diagrams embedded with localized alt text.
+  - `src/pages/projects/[slug].astro` + `src/pages/de/projekte/[slug].astro` — Band 2 `<Content />` wrapper gains `[&_img]:my-8 [&_img]:w-full [&_img]:rounded-xl [&_img]:border [&_img]:border-light-border [&_img]:bg-light-card`; all other markup untouched.
+  - `src/i18n/en.ts` + `src/i18n/de.ts` — values only inside `home.featuredCards[1]`: summary, metrics (`51.7% net margin` / `86.5% returning clients` / `−59.2% no-shows`; DE `51,7 %` / `86,5 %` / `−59,2 %`), stack (`Power BI (DAX)`, `Power Query (M)`, `Excel`, `CPI Deflation` / `VPI-Bereinigung`). Title, badge, audienceTag, ctaLabel, and routeKey unchanged; `Dictionary` shape untouched.
+  - Visual-scale refinement (same branch, same block) — Band 2 `<Content />` wrapper widened from `max-w-3xl` to `max-w-5xl` with prose re-centred via `[&_h2]/[&_p]/[&_ul]:mx-auto max-w-3xl` and image paragraphs expanding through `[&_p:has(img)]:max-w-none`, so both diagrams render ~33% larger on desktop while prose keeps its reading width; inside the SVGs, `10`/`10.5` labels were raised to `11.5`, `11` to `12.5`, and `12` to `13` with zero clipping or overlap (verified against card/panel bounds).
+  - Gate green: `check` 0 errors / 0 warnings (27 hints), `build` **20** static pages, `lint` clean, `format:check` clean; `dist/` ships **0** `.js` files and 0 `<script>` tags; both diagrams emitted as hashed assets in `dist/_astro/glow-studio-*.svg`; both locale detail pages render both `<img>` elements inside the `[&_img]` wrapper; reciprocal `hreflang` + `x-default` verified; zero raw hex outside `global.css`, the sanctioned `BaseLayout` theme-color, and `src/assets/projects/*.svg`; zero `:innen` in `src/` and `dist/`.
+
 ## 3. What Exists in the Repository Right Now
 
 - Full 0 KB JS global shell + typed bilingual i18n + design-system primitives are in place.
@@ -109,6 +118,7 @@
 - Home-page copy for **Featured Work**, **Process**, **Production Stack**, **Architecture teaser**, and the **Closing CTA** now exists in both dictionaries and is fully rendered by `HomeSections.astro`.
 - `DualRouteCard` and `MetricCard` are now rendered by the Home page (Bands 2 and 5).
 - Four bilingual case-study entries are authored under `src/content/projects/` and rendered by the `/projects` + `/de/projekte` indexes and their dynamic detail routes (`/projects/[slug]`, `/de/projekte/[slug]`).
+- The Glow Studio BI entry is now the deep-audit flagship: bilingual 5-block narratives built on verified, PII-free figures plus two static architecture/retention diagrams in `src/assets/projects/`, styled through the Band 2 `[&_img]:*` wrapper utilities (0 KB JS, English-labelled shared assets referenced by relative path from both locales).
 - Project 0 is now a live bilingual meta-case at `/architecture` and `/de/architektur` (dark metrics → light 4-pillar guardrails → mint § 25 TDDDG telemetry table → closing CTA), backed by the extended `t.architecture` keys.
 - `/about` + `/de/ueber-mich` and `/contact` + `/de/kontakt` are live: About renders the 4:5 editorial portrait + `wordmarkLight` profile card, 3-stop timeline, credentials grid, Spanish bridge note and closing CTA from `t.about.*`; Contact renders the static brief-form skeleton and the `bg-light-mint` Cal.com / direct-email card from `t.contact.*`.
 - The Contact form is a static 0 KB JS skeleton (`method="post"`, no endpoint yet); submission stays inert until the Phase 3 `ProjectBriefWizard.tsx` island and the first-party Cloudflare endpoint (Turnstile + Brevo EU) land.
@@ -120,12 +130,12 @@
 
 ## 4. Immediate Next Step
 
-**Part B — Deep Audit & Enrichment of Glow Studio BI**
+**Phase 3 — Block 3.1: Interactive Islands (`ProjectBriefWizard.tsx` + Cloudflare Worker / Turnstile / Brevo EU)**
 
-1. GATE 2 is closed: `feat/about-contact-legal` was merged into `main` as PR #6 (`800a90b`), and the GATE 2 visual audit is signed off.
-2. Run the **deep audit of the Glow Studio BI case study**: PII-free framing, metric verifiability, bilingual parity, and stack claims.
-3. Visual-check the new 4:5 portrait profile card on `/about` and `/de/ueber-mich` at `1440px` / `375px` (aspect ratio, crop, `wordmarkLight` spacing, both PDF buttons).
-4. Before production deploy, finish the remaining 2.4C PDF deliverables: `public/downloads/joaquin-pino-suarez-tech-cv.pdf` and `joaquin-pino-suarez-3-min-portfolio.pdf` (generated with `src/assets/brand/header-pdf-a4.svg`), and confirm the Impressum `addressValue` / `taxVatId` legal data.
+1. GATE 2 is closed (`800a90b`, PR #6), and the intermediate milestone Parts A + B are complete on `feat/editorial-portrait-and-glow-bi`.
+2. Start Block 3.1: build `src/components/islands/ProjectBriefWizard.tsx` as native React 19 hydrated with `client:visible` (5 steps, 44×44 px targets, `prefers-reduced-motion`, labelled success state), wire it behind the **"Start a project"** / **"Projekt anfragen"** CTAs, and stand up the first-party Cloudflare Worker endpoint with Turnstile plus Brevo EU delivery.
+3. Keep the § 25 TDDDG boundary intact: no third-party request and no cookie before explicit interaction or consent; Typeform/Tally remain banned.
+4. Before production deploy, still finish the remaining 2.4C PDF deliverables: `public/downloads/joaquin-pino-suarez-tech-cv.pdf` and `joaquin-pino-suarez-3-min-portfolio.pdf` (generated with `src/assets/brand/header-pdf-a4.svg`), and confirm the Impressum `addressValue` / `taxVatId` legal data.
 
 ## 5. Open Items / Watchlist
 
@@ -161,3 +171,6 @@
 - The About profile cards render the 4:5 editorial portrait (`joaquinPortrait`, `aspect-[4/5]`, `widths={[400, 800]}`, `sizes="(max-width: 1024px) 100vw, 360px"`, `loading="eager"`, alt `t.meta.siteName`) above `wordmarkLight` (`h-auto w-full max-w-[240px]`); the former typographic `J` monogram and its `monogram` constant are gone — do not reintroduce a text fallback.
 - `src/assets/profile/joaquin-portrait.jpg` (1845×2306, exact 4:5) is the only portrait asset; the build emits 400w/800w WebP variants into `dist/_astro/`. Keep `widths={[400, 800]}` + `sizes` in sync with the `lg:col-span-4` card width if the layout changes.
 - `og:image:alt` / `twitter:image:alt` use the raw `title` prop (not `buildPageTitle`), matching the Block 2.4C spec; revisit if the social-card alt should mirror the full page title.
+- The two Glow Studio diagrams in `src/assets/projects/` are shared, English-labelled static assets referenced from both locale Markdown files with relative paths (`../../../assets/projects/…`); if a German-only asset variant is ever required, duplicate the SVG instead of localizing labels inside one shared file.
+- Detail-page Markdown images are styled through the `[&_img]:*` utilities on the Band 2 wrapper; `w-full` relies on Tailwind Preflight's `height: auto` to preserve the intrinsic aspect ratio carried by the SVG root `width`/`height` attributes.
+- `glow-studio-bi` stack arrays everywhere now name only `Power BI (DAX)`, `Power Query (M)`, `Excel`, `DoyTurnos CRM`, and `Inflation-Adjusted Unit Economics`; `SQL` is gone and `BigQuery + dbt` appears solely as the v1.1 roadmap deferral — do not reintroduce either into v1 copy.

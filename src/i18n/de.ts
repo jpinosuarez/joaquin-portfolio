@@ -76,9 +76,9 @@ export const de = {
         title: 'Glow Studio BI – Retention-Analytics-Pipeline',
         audienceTag: 'Für wachsende Unternehmen & Data-Teams',
         summary:
-          'Eine durchgängige Power-BI- und Retention-Pipeline, die rohe Buchungs- und Kassen-Exports in Kohorten- und Wiederkaufs-KPIs verwandelt.',
-        metrics: ['Kohortenmodell', 'Power-BI-Dashboard', 'SQL-Pipeline'],
-        stack: ['Power BI', 'dbt', 'Python', 'SQL'],
+          'Eine 9-Tabellen-Pipeline aus Power BI und Power Query (M), die 36 Monate Produktionsbetrieb bis zum profitablen Exit begleitet hat – VPI-bereinigte GuV, RFM-Retention-Kohorten und What-If-Preissimulationen.',
+        metrics: ['51,7 % Nettomarge', '86,5 % Stammkunden', '−59,2 % No-Shows'],
+        stack: ['Power BI (DAX)', 'Power Query (M)', 'Excel', 'VPI-Bereinigung'],
         ctaLabel: 'Fallstudie ansehen',
         routeKey: 'projects',
       },
