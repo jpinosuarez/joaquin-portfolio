@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '@layouts/BaseLayout.astro';
-import Button from '@components/ui/Button.astro';
+import ProjectBriefWizard from '@components/islands/ProjectBriefWizard';
 import SurfaceSection from '@components/ui/SurfaceSection.astro';
 import { getLocalizedPath } from '@i18n/routes';
 import { useTranslations } from '@i18n/utils';
@@ -17,9 +17,6 @@ const CAL_BOOKING_URL = 'https://cal.com/joaquinpinosuarez/20min';
 
 const datenschutzHref = getLocalizedPath('en', 'datenschutz');
 
-const labelClass = 'block text-sm font-semibold text-light-text-primary';
-const fieldClass =
-  'mt-2 min-h-[44px] w-full rounded-md border border-light-border bg-light-card px-4 py-2.5 text-base text-light-text-primary focus-visible:outline-light-cta-bg';
 const externalLinkClass =
   'mt-6 inline-flex min-h-[44px] w-full cursor-pointer select-none items-center justify-center gap-2 rounded-md border border-light-text-primary/25 bg-light-card px-5 text-sm font-semibold text-light-text-primary transition-colors duration-200 hover:border-light-cta-bg hover:text-light-cta-bg focus-visible:outline-light-cta-bg md:text-base';
 ---
@@ -42,98 +39,29 @@ const externalLinkClass =
   <SurfaceSection surface="light">
     <div class="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
       <div class="lg:col-span-7">
-        <h2 class="sr-only">{t.nav.contact}</h2>
-        <form method="post" class="space-y-6">
-          <div>
-            <label for="intent" class={labelClass}>
-              {t.contact.formLabels.intentLabel}
-            </label>
-            <select id="intent" name="intent" class={fieldClass}>
-              {t.contact.formLabels.intentOptions.map((option) => (
-                <option value={option}>{option}</option>
-              ))}
-            </select>
+        <ProjectBriefWizard
+          client:visible
+          locale="en"
+          wizard={t.contact.wizard}
+          privacyHref={datenschutzHref}
+          calUrl={CAL_BOOKING_URL}
+        />
+        <noscript>
+          <div class="mt-6 rounded-2xl border border-light-border bg-light-card p-6 md:p-8">
+            <h2 class="font-display text-xl font-bold tracking-tight text-light-text-primary md:text-2xl">
+              {t.contact.calCard.heading}
+            </h2>
+            <p class="mt-3 text-sm leading-relaxed text-light-text-secondary md:text-base">
+              {t.contact.calCard.description}
+            </p>
+            <p class="mt-6 border-t border-light-border pt-6 font-mono text-xs uppercase tracking-wider text-light-text-secondary">
+              {t.contact.calCard.directEmailLabel}
+            </p>
+            <a href={`mailto:${DIRECT_EMAIL}`} class={externalLinkClass}>
+              {DIRECT_EMAIL}
+            </a>
           </div>
-
-          <div>
-            <label for="budget" class={labelClass}>
-              {t.contact.formLabels.budgetLabel}
-            </label>
-            <select id="budget" name="budget" class={fieldClass}>
-              {t.contact.formLabels.budgetOptions.map((option) => (
-                <option value={option}>{option}</option>
-              ))}
-            </select>
-          </div>
-
-          <div class="grid grid-cols-1 gap-6 sm:grid-cols-2">
-            <div>
-              <label for="name" class={labelClass}>
-                {t.contact.formLabels.nameLabel}
-              </label>
-              <input
-                id="name"
-                name="name"
-                type="text"
-                autocomplete="name"
-                required
-                class={fieldClass}
-              />
-            </div>
-            <div>
-              <label for="email" class={labelClass}>
-                {t.contact.formLabels.emailLabel}
-              </label>
-              <input
-                id="email"
-                name="email"
-                type="email"
-                autocomplete="email"
-                required
-                class={fieldClass}
-              />
-            </div>
-          </div>
-
-          <div>
-            <label for="message" class={labelClass}>
-              {t.contact.formLabels.messageLabel}
-            </label>
-            <textarea id="message" name="message" rows={5} class={fieldClass}></textarea>
-          </div>
-
-          <div class="rounded-xl border border-light-border bg-light-card p-4 md:p-5">
-            <div class="flex items-start gap-3">
-              <input
-                id="consent"
-                name="consent"
-                type="checkbox"
-                required
-                class="mt-1 h-5 w-5 shrink-0 rounded border-light-border accent-light-cta-bg focus-visible:outline-light-cta-bg"
-              />
-              <div>
-                <label
-                  for="consent"
-                  class="inline-flex min-h-[44px] cursor-pointer items-center text-sm leading-relaxed text-light-text-secondary"
-                >
-                  {t.contact.formLabels.privacyConsentLabel}
-                </label>
-                <a
-                  href={datenschutzHref}
-                  class="mt-1 inline-flex min-h-[44px] items-center text-sm font-semibold text-light-cta-bg underline underline-offset-4 hover:text-light-cta-hover focus-visible:outline-light-cta-bg"
-                >
-                  {t.footer.privacy}
-                </a>
-              </div>
-            </div>
-          </div>
-
-          <div>
-            <Button type="submit" variant="primary" surface="light" class="w-full sm:w-auto">
-              {t.contact.formLabels.submitLabel}
-            </Button>
-          </div>
-        </form>
+        </noscript>
       </div>
 
       <aside class="lg:col-span-5">
