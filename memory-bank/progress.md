@@ -1,6 +1,6 @@
 # Progress
 
-**Last updated:** 2026-12-09
+**Last updated:** 2026-12-10
 **Legend:** ✅ complete · 🔄 in progress · ☐ not started
 
 ---
@@ -92,8 +92,20 @@
   - `src/components/sections/Navbar.astro` + `src/components/sections/Footer.astro`: `wordmarkDark` SVG replaces the lime-dot + text brand block (`<img src={wordmarkDark.src} width={wordmarkDark.width} height={wordmarkDark.height} …>`; `h-7 w-auto md:h-8` / `h-7 w-auto`); the navbar home link keeps `min-h-[44px]` and gains `aria-label={t.meta.siteName}`.
   - `src/pages/about.astro` + `src/pages/de/ueber-mich.astro`: `wordmarkLight` SVG (`h-auto w-full max-w-[240px]`) replaces the `J` monogram chip and plain-text name; the unused `monogram` constant was removed; `t.hero.trustSignals[2]` and both PDF download actions preserved.
   - Gate green: `check` 0 errors / 0 warnings (27 hints, 40 files), `build` **20** static pages, `lint` clean, `format:check` clean; `dist/` **0** `.js` files and 0 `<script>` tags; locale-correct OG cards verified in `dist/index.html` (`og-en.png`) and `dist/de/index.html` (`og-de.png`); single sanctioned `#0A0B14` hex in `src/`.
+- ✅ **Intermediate Milestone Part A — 4:5 editorial portrait & German copy polish** (branch `feat/editorial-portrait-and-glow-bi`, 2026-12-10)
+  - `src/i18n/de.ts`: values-only polish — `hero.trustCardTitle` → `'Warum Kunden mit mir arbeiten'` and `about.spanishNote` → `'… spanischsprachigen Gründerinnen und Gründern in Berlin …'` (dative plural); `satisfies Dictionary` intact; zero `:innen` left in `src/` and `dist/`.
+  - `src/pages/about.astro` + `src/pages/de/ueber-mich.astro`: `<Image>` from `astro:assets` renders the 4:5 portrait at the top of the Band 2 profile card (`aspect-[4/5]`, `width={800}` / `height={1000}`, `widths={[400, 800]}`, `sizes="(max-width: 1024px) 100vw, 360px"`, `loading="eager"`, alt `t.meta.siteName`) above `wordmarkLight`, `t.hero.trustSignals[2]`, and both PDF download links; 0 KB JS.
+  - Gate green: `check` 0 errors / 0 warnings (27 hints), `build` **20** static pages, `lint` clean, `format:check` clean; `dist/` **0** `.js` files, 0 `<script>` tags; portrait emitted as 400w/800w WebP variants in `dist/_astro/`.
+- ✅ **Intermediate Milestone Part B — Deep Audit & Enrichment of Glow Studio BI** (branch `feat/editorial-portrait-and-glow-bi`, 2026-12-10)
+  - `src/assets/projects/glow-studio-etl-architecture.svg`: pure-XML 4-column ETL/semantic diagram (`1120×530`, `role="img"` + `aria-labelledby`), colorblind-safe light-surface palette (`#5B637A`, `#1129D3`, `#7D39EB`, `#007A5E`, `#FFFDFD`/`#F7FAF8` cards, `#CFD8D3` borders, `#14034B`/`#4A5268` text), universal system font stacks, zero `<script>`.
+  - `src/assets/projects/glow-studio-retention-operations.svg`: pure-XML two-panel chart (`1120×515`) — 12-quarter returning-client line (41.9% → 86.1%, `#1129D3` with `#007A5E` terminal nodes) and 6-quarter no-show bars (7.09% → 2.89%, `#C83E5B → #5B637A → #007A5E` ramp), both with insight boxes.
+  - `src/content/projects/en/glow-studio-bi.md` + `de/glow-studio-bi.md`: complete bilingual 5-block rewrites with verified PII-free figures (14,844 raw → 14,475 completed appointments; 2,431 client profiles; 18 specialists across 36 months; 7.0% fixed rent; 85.4% variable payroll; 92.6% / 6.7% / <1% service mix; 322 → 6 service families; RFM 25.1/56.6/18.3%; walk-ins 1,357/9.4%/8.8%; Index 100 → 1,158; 42.2%/57.8% split; 60.6% repeat clients → 93.1% revenue; 19-day median cycle; 86.1% within 35 days; top-20% Pareto 76.6%; cash 71.9% → 39.1%; transfers 0% → 49.0%). Honest stack only (`Power BI (DAX)`, `Power Query (M)`, `Excel`, `DoyTurnos CRM`, `Inflation-Adjusted Unit Economics`); SQL removed; BigQuery + dbt deferred to v1.1. Both diagrams embedded with localized alt text.
+  - `src/pages/projects/[slug].astro` + `src/pages/de/projekte/[slug].astro`: Band 2 `<Content />` wrapper gains `[&_img]:my-8 [&_img]:w-full [&_img]:rounded-xl [&_img]:border [&_img]:border-light-border [&_img]:bg-light-card`.
+  - `src/i18n/en.ts` + `src/i18n/de.ts`: values only inside `home.featuredCards[1]` — summary, metrics (`51.7% net margin` / `86.5% returning clients` / `−59.2% no-shows`; DE `51,7 %` / `86,5 %` / `−59,2 %`), stack (`Power BI (DAX)`, `Power Query (M)`, `Excel`, `CPI Deflation` / `VPI-Bereinigung`); title/badge/audienceTag/ctaLabel/routeKey untouched.
+  - Visual-scale refinement: Band 2 wrapper widened to `max-w-5xl` with prose re-centred (`[&_h2]/[&_p]/[&_ul]:mx-auto max-w-3xl`) and image paragraphs expanding via `[&_p:has(img)]:max-w-none`; SVG labels raised (`10`/`10.5` → `11.5`, `11` → `12.5`, `12` → `13`) with zero clipping or overlap; gate re-run green (20 pages, 0 `.js`).
+  - Gate green: `check` 0 errors / 0 warnings (27 hints), `build` **20** static pages, `lint` clean, `format:check` clean; `dist/` **0** `.js` files, 0 `<script>` tags; both SVGs emitted as hashed `dist/_astro/glow-studio-*.svg` assets; both locale detail pages render both `<img>` elements inside the `[&_img]` wrapper; reciprocal `hreflang` + `x-default` verified; zero raw hex outside `global.css`, the sanctioned `BaseLayout` theme-color, and `src/assets/projects/*.svg`; zero `:innen` in `src/` and `dist/`.
 - ☐ **Block 2.4C (PDF deliverables)** — CV / 3-min portfolio PDFs in `public/downloads/`, generated with the staged `src/assets/brand/header-pdf-a4.svg`
-- 🔄 **GATE 2 — Visual Audit & Merge to `main`, then Deep Audit of Glow Studio BI** — **next**
+- ✅ **GATE 2 — Visual Audit & Merge to `main`** — merged as PR #6 (`800a90b`); visual audit signed off
 - ✅ Project 1 `Solana del Mar` (Berlin nail studio) — case-study content + bilingual detail pages complete (staged for production launch)
 - ✅ Project 2 `Glow Studio BI` (Power BI & retention pipeline) — case-study content + bilingual detail pages complete
 - ✅ About & Contact pages (EN/DE) — Block 2.4A
@@ -101,6 +113,7 @@
 
 ## Phase 3 — Interactive Islands & Integrations
 
+- 🔄 **Block 3.1 — Interactive Islands: `ProjectBriefWizard.tsx` + Cloudflare Worker / Turnstile / Brevo EU** — **next milestone**
 - ☐ React islands permitted from this phase only (`client:visible` / `client:idle`; `client:load` banned)
 - ☐ Contact form endpoint (Cloudflare Workers + Turnstile) and Brevo (EU) delivery
 - ☐ Cal.com 2-click facade integration

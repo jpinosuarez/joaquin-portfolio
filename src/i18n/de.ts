@@ -43,7 +43,7 @@ export const de = {
       'Ich helfe Gründern, unabhängigen Unternehmen und digitalen Teams, aus Besuchern Buchungen und Anfragen zu machen – mit klarem Webdesign und verständlichen, umsetzbaren Geschäftsdaten.',
     ctaPrimary: 'Projekt anfragen',
     ctaSecondary: 'Projekte ansehen',
-    trustCardTitle: 'Warum Kund:innen mit mir arbeiten',
+    trustCardTitle: 'Warum Kunden mit mir arbeiten',
     trustSignals: [
       'Schnell & Mobile-First',
       'Datenschutzfreundlich von Haus aus',
@@ -76,9 +76,9 @@ export const de = {
         title: 'Glow Studio BI – Retention-Analytics-Pipeline',
         audienceTag: 'Für wachsende Unternehmen & Data-Teams',
         summary:
-          'Eine durchgängige Power-BI- und Retention-Pipeline, die rohe Buchungs- und Kassen-Exports in Kohorten- und Wiederkaufs-KPIs verwandelt.',
-        metrics: ['Kohortenmodell', 'Power-BI-Dashboard', 'SQL-Pipeline'],
-        stack: ['Power BI', 'dbt', 'Python', 'SQL'],
+          'Eine 9-Tabellen-Pipeline aus Power BI und Power Query (M), die 36 Monate Produktionsbetrieb bis zum profitablen Exit begleitet hat – VPI-bereinigte GuV, RFM-Retention-Kohorten und What-If-Preissimulationen.',
+        metrics: ['51,7 % Nettomarge', '86,5 % Stammkunden', '−59,2 % No-Shows'],
+        stack: ['Power BI (DAX)', 'Power Query (M)', 'Excel', 'VPI-Bereinigung'],
         ctaLabel: 'Fallstudie ansehen',
         routeKey: 'projects',
       },
@@ -413,7 +413,7 @@ export const de = {
     downloadCvLabel: 'Tech-CV herunterladen (PDF)',
     downloadPortfolioLabel: '3-Min-Portfolio herunterladen (PDF)',
     spanishNote:
-      '¿Hablas español? Ich arbeite auch mit spanischsprachigen Gründer:innen in Berlin und mit DACH-LATAM-Unternehmen zusammen, die einen zweisprachigen, datenschutzfreundlichen Auftritt wollen. Ein Gespräch auf Spanisch ist jederzeit möglich.',
+      '¿Hablas español? Ich arbeite auch mit spanischsprachigen Gründerinnen und Gründern in Berlin und mit DACH-LATAM-Unternehmen zusammen, die einen zweisprachigen, datenschutzfreundlichen Auftritt wollen. Ein Gespräch auf Spanisch ist jederzeit möglich.',
     experienceHeading: 'Erfahrung',
     credentialsHeading: 'Qualifikationen',
   },

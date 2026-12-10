@@ -51,7 +51,11 @@ Rules derived from the table:
 - **Semantics:** use real landmarks (`header`, `nav`, `main`, `section`, `footer`), one `h1` per page, ordered headings, and labelled controls. Decorative images use empty `alt`; informative images require meaningful `alt`.
 - Icon-only controls require an accessible name (`aria-label` or visually hidden text).
 
-## 5. Compliance Checklist
+## 5. DataViz / Media Guidelines
+
+- **Case Study Static SVG Standard:** case-study figures under `src/assets/projects/` ship as pure XML with `viewBox="0 0 960 …"`, a minimum `12.5px` internal font size, colorblind-safe light-surface DataViz tokens (`#1129D3`, `#007A5E`, `#7D39EB`, `#C83E5B`, `#5B637A`), and `role="img"` + `aria-labelledby` + `<title>`/`<desc>`. They break out of the `max-w-3xl` prose measure inside a `max-w-5xl` figure wrapper (`[&_p:has(img)]:max-w-none`) and stay at **0 KB JS**.
+
+## 6. Compliance Checklist
 
 - [ ] Section uses its assigned surface; no theme toggle was introduced.
 - [ ] All colors/typography/radii/container widths come from `@theme`.

@@ -1,0 +1,147 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 580" width="960" height="580" role="img" aria-labelledby="etl-title etl-desc">
+  <title id="etl-title">Glow Studio BI — four-stage ETL and semantic architecture</title>
+  <desc id="etl-desc">Four-column architecture diagram. Column 1 lists five data sources: DoyTurnos CRM CSV with 2,431 registered client profiles; the Excel revenue ledger with 14,844 appointment rows, 322 raw service labels and 4 payment columns; the Excel expenses ledger with fixed versus variable cost lines; per-specialist commission rules; and the official CPI and IPC index series for Argentina 2022 to 2025. Column 2 shows the Power Query M ETL layer with 7 queries and more than 90 steps: client master and RFM preparation with 16 plus 28 steps covering deduplication, 1,357 isolated walk-ins at 9.4 percent of appointments, and RFM tiers; service and schema cleansing with 20 steps that consolidate 322 free-text labels into 6 families, resolve payment schema drift and parse no-shows; and CPI deflation plus cost rules with 17 plus 6 plus 3 steps joining monthly revenue to the IPC series and splitting fixed 12.5 percent against variable 87.5 percent cost. Column 3 shows the Power BI semantic model, a 9-table star schema: 3 fact tables (Fact_Revenue, Fact_Expenses, Fact_Monthly_Revenue), 5 dimensions and lookups (Dim_Calendar, Dim_Clients plus Dim_CRM, Dim_Commission_Rules, Dim_IPC) and 1 disconnected What-If DAX parameter driving Dynamic Average Price and Dynamic Revenue with a 42.2 percent studio and 57.8 percent team split. Column 4 lists eight report pages: nominal versus real profit and loss with a 51.7 percent net operating margin, zero-error weekly payroll splits, RFM and retention cohorts at 86.5 percent returning with a 19-day cycle, capacity and no-shows with a minus 59.2 percent no-show rate drop, and treasury and pricing shifting from 71.9 percent cash to 49 percent bank transfer with exit-ready unit economics.</desc>
+  <rect x="0" y="0" width="960" height="580" fill="#FFFDFD"/>
+  <text x="24" y="38" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="22" font-weight="700" fill="#14034B">Glow Studio BI — ETL &amp; Semantic Architecture</text>
+  <text x="24" y="60" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" fill="#4A5268">Four production stages: raw exports → Power Query (M) transforms → 9-table star schema → decision pages</text>
+  <g>
+    <rect x="24" y="76" width="219" height="58" rx="8" fill="#F7FAF8" stroke="#CFD8D3" stroke-width="1"/>
+    <rect x="24" y="76" width="5" height="58" rx="2.5" fill="#5B637A"/>
+    <text x="36" y="100" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="14" font-weight="700" fill="#5B637A">01 · DATA SOURCES (5)</text>
+    <text x="36" y="120" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12.5" fill="#4A5268">RAW EXPORTS &amp; INDEX</text>
+  </g>
+  <g>
+    <rect x="255" y="76" width="219" height="58" rx="8" fill="#F7FAF8" stroke="#CFD8D3" stroke-width="1"/>
+    <rect x="255" y="76" width="5" height="58" rx="2.5" fill="#1129D3"/>
+    <text x="267" y="100" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="14" font-weight="700" fill="#1129D3">02 · POWER QUERY (M) ETL</text>
+    <text x="267" y="120" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12.5" fill="#4A5268">7 QUERIES · 90+ STEPS</text>
+  </g>
+  <g>
+    <rect x="486" y="76" width="219" height="58" rx="8" fill="#F7FAF8" stroke="#CFD8D3" stroke-width="1"/>
+    <rect x="486" y="76" width="5" height="58" rx="2.5" fill="#7D39EB"/>
+    <text x="498" y="100" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="14" font-weight="700" fill="#7D39EB">03 · POWER BI SEMANTIC</text>
+    <text x="498" y="120" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12.5" fill="#4A5268">MODEL · 9-TABLE STAR + DAX</text>
+  </g>
+  <g>
+    <rect x="717" y="76" width="219" height="58" rx="8" fill="#F7FAF8" stroke="#CFD8D3" stroke-width="1"/>
+    <rect x="717" y="76" width="5" height="58" rx="2.5" fill="#007A5E"/>
+    <text x="729" y="100" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="14" font-weight="700" fill="#007A5E">04 · DECISION OUTPUTS</text>
+    <text x="729" y="120" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12.5" fill="#4A5268">8 REPORT PAGES</text>
+  </g>
+  <polygon points="245,334 253,340 245,346" fill="#CFD8D3"/>
+  <polygon points="476,334 484,340 476,346" fill="#CFD8D3"/>
+  <polygon points="707,334 715,340 707,346" fill="#CFD8D3"/>
+  <g>
+    <rect x="24" y="148" width="219" height="73" rx="8" fill="#FFFDFD" stroke="#CFD8D3" stroke-width="1"/>
+    <text x="36" y="173" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#14034B">DoyTurnos CRM (CSV)</text>
+    <text x="36" y="193" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5" fill="#4A5268">2,431 registered client profiles</text>
+  </g>
+  <g>
+    <rect x="24" y="231" width="219" height="73" rx="8" fill="#FFFDFD" stroke="#CFD8D3" stroke-width="1"/>
+    <text x="36" y="256" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#14034B">Revenue Ledger (Excel)</text>
+    <text x="36" y="276" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5" fill="#4A5268">14,844 appointment rows</text>
+    <text x="36" y="293" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5" fill="#4A5268">322 raw labels · 4 pay cols</text>
+  </g>
+  <g>
+    <rect x="24" y="314" width="219" height="73" rx="8" fill="#FFFDFD" stroke="#CFD8D3" stroke-width="1"/>
+    <text x="36" y="339" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#14034B">Expenses Ledger (Excel)</text>
+    <text x="36" y="359" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5" fill="#4A5268">Fixed vs. variable cost lines</text>
+  </g>
+  <g>
+    <rect x="24" y="397" width="219" height="73" rx="8" fill="#FFFDFD" stroke="#CFD8D3" stroke-width="1"/>
+    <text x="36" y="422" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#14034B">Commission Rules</text>
+    <text x="36" y="442" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5" fill="#4A5268">Per-specialist payout splits</text>
+  </g>
+  <g>
+    <rect x="24" y="480" width="219" height="73" rx="8" fill="#FFFDFD" stroke="#CFD8D3" stroke-width="1"/>
+    <text x="36" y="505" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#14034B">Official CPI / IPC Index</text>
+    <text x="36" y="525" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5" fill="#4A5268">Argentina 2022–2025 series</text>
+  </g>
+  <g>
+    <rect x="255" y="148" width="219" height="133" rx="8" fill="#FFFDFD" stroke="#CFD8D3" stroke-width="1"/>
+    <text x="267" y="172" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#14034B">Client Master &amp; RFM Prep</text>
+    <text x="267" y="191" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12.5" font-weight="700" fill="#1129D3">16 + 28 STEPS</text>
+    <text x="267" y="208" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5" fill="#4A5268">Deduplication · walk-in isolation</text>
+    <text x="267" y="224" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5" fill="#4A5268">1,357 anonymous visits · 9.4%</text>
+    <text x="267" y="240" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5" fill="#4A5268">RFM tiers — 25.1% High</text>
+    <text x="267" y="256" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5" fill="#4A5268">56.6% Medium · 18.3% Low</text>
+    <text x="267" y="272" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5" fill="#4A5268">CRM + Google Calendar merged</text>
+  </g>
+  <g>
+    <rect x="255" y="291" width="219" height="129" rx="8" fill="#FFFDFD" stroke="#CFD8D3" stroke-width="1"/>
+    <text x="267" y="315" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#14034B">Service &amp; Schema Cleansing</text>
+    <text x="267" y="334" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12.5" font-weight="700" fill="#1129D3">20 STEPS</text>
+    <text x="267" y="351" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5" fill="#4A5268">322 free-text labels → 6 families</text>
+    <text x="267" y="367" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5" fill="#4A5268">Payment schema drift · 4 pay cols</text>
+    <text x="267" y="383" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5" fill="#4A5268">No-show parsing · status mapping</text>
+    <text x="267" y="399" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5" fill="#4A5268">Revenue at appointment grain</text>
+  </g>
+  <g>
+    <rect x="255" y="430" width="219" height="126" rx="8" fill="#FFFDFD" stroke="#CFD8D3" stroke-width="1"/>
+    <text x="267" y="454" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#14034B">CPI Deflation &amp; Cost Rules</text>
+    <text x="267" y="473" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12.5" font-weight="700" fill="#1129D3">17 + 6 + 3 STEPS</text>
+    <text x="267" y="490" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5" fill="#4A5268">Monthly revenue joined to IPC</text>
+    <text x="267" y="506" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5" fill="#4A5268">Fixed 12.5% vs. variable 87.5%</text>
+    <text x="267" y="522" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5" fill="#4A5268">Cost rules map each expense line</text>
+    <text x="267" y="538" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5" fill="#4A5268">CPI deflation factor per month</text>
+  </g>
+  <g>
+    <rect x="486" y="148" width="219" height="133" rx="8" fill="#FFFDFD" stroke="#CFD8D3" stroke-width="1"/>
+    <text x="498" y="172" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#14034B">Fact Tables (3)</text>
+    <text x="498" y="191" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12.5" font-weight="700" fill="#7D39EB">3 FACT TABLES</text>
+    <text x="498" y="208" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5" fill="#4A5268">Fact_Revenue · transaction grain</text>
+    <text x="498" y="224" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5" fill="#4A5268">Fact_Expenses · monthly costs</text>
+    <text x="498" y="240" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5" fill="#4A5268">Fact_Monthly_Revenue · CPI</text>
+    <text x="498" y="256" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5" fill="#4A5268">One row per event · one grain</text>
+  </g>
+  <g>
+    <rect x="486" y="291" width="219" height="129" rx="8" fill="#FFFDFD" stroke="#CFD8D3" stroke-width="1"/>
+    <text x="498" y="315" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#14034B">Dimensions &amp; Lookup (5)</text>
+    <text x="498" y="334" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12.5" font-weight="700" fill="#7D39EB">5 DIMENSIONS &amp; LOOKUPS</text>
+    <text x="498" y="351" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5" fill="#4A5268">Dim_Calendar · Dim_Clients</text>
+    <text x="498" y="367" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5" fill="#4A5268">Dim_CRM · Commission Rules</text>
+    <text x="498" y="383" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5" fill="#4A5268">Dim_IPC · official CPI series</text>
+    <text x="498" y="399" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5" fill="#4A5268">Conformed keys, one definition</text>
+  </g>
+  <g>
+    <rect x="486" y="430" width="219" height="126" rx="8" fill="#FFFDFD" stroke="#CFD8D3" stroke-width="1"/>
+    <text x="498" y="454" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#14034B">Disconnected DAX</text>
+    <text x="498" y="471" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#14034B">Parameter (1)</text>
+    <text x="498" y="491" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12.5" font-weight="700" fill="#7D39EB">WHAT-IF TARIFF SIMULATOR</text>
+    <text x="498" y="508" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5" fill="#4A5268">Parameter applies +% to price</text>
+    <text x="498" y="524" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5" fill="#4A5268">Dynamic Average Price · Revenue</text>
+    <text x="498" y="540" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5" fill="#4A5268">42.2% studio / 57.8% team</text>
+  </g>
+  <g>
+    <rect x="717" y="148" width="219" height="73" rx="8" fill="#FFFDFD" stroke="#CFD8D3" stroke-width="1"/>
+    <text x="729" y="170" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="13" font-weight="700" fill="#007A5E">NOMINAL VS. REAL P&amp;L</text>
+    <text x="729" y="191" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#14034B">51.7% net operating margin</text>
+    <text x="729" y="209" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5" fill="#4A5268">CPI-deflated, monthly</text>
+  </g>
+  <g>
+    <rect x="717" y="231" width="219" height="73" rx="8" fill="#FFFDFD" stroke="#CFD8D3" stroke-width="1"/>
+    <text x="729" y="253" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="13" font-weight="700" fill="#007A5E">WEEKLY PAYROLL SPLIT</text>
+    <text x="729" y="274" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#14034B">Zero-error weekly payouts</text>
+    <text x="729" y="292" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5" fill="#4A5268">42.2% / 57.8% blended split</text>
+  </g>
+  <g>
+    <rect x="717" y="314" width="219" height="73" rx="8" fill="#FFFDFD" stroke="#CFD8D3" stroke-width="1"/>
+    <text x="729" y="336" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="13" font-weight="700" fill="#007A5E">RFM &amp; RETENTION COHORTS</text>
+    <text x="729" y="357" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#14034B">86.5% returning clients</text>
+    <text x="729" y="375" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5" fill="#4A5268">19-day median rebooking cycle</text>
+  </g>
+  <g>
+    <rect x="717" y="397" width="219" height="73" rx="8" fill="#FFFDFD" stroke="#CFD8D3" stroke-width="1"/>
+    <text x="729" y="419" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="13" font-weight="700" fill="#007A5E">CAPACITY &amp; NO-SHOWS</text>
+    <text x="729" y="440" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#14034B">−59.2% no-show rate drop</text>
+    <text x="729" y="458" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5" fill="#4A5268">7.09% → 2.89% in 18 months</text>
+  </g>
+  <g>
+    <rect x="717" y="480" width="219" height="73" rx="8" fill="#FFFDFD" stroke="#CFD8D3" stroke-width="1"/>
+    <text x="729" y="502" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="13" font-weight="700" fill="#007A5E">TREASURY &amp; PRICING</text>
+    <text x="729" y="523" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#14034B">Cash 71.9% → Transfer 49%</text>
+    <text x="729" y="541" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5" fill="#4A5268">Exit-ready unit economics</text>
+  </g>
+  <text x="24" y="568" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5" fill="#4A5268">Aggregated, pseudonymized data only — no client names, staff names, or raw peso amounts enter the model.</text>
+</svg>

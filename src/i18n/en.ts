@@ -283,9 +283,9 @@ export const en: Dictionary = {
         title: 'Glow Studio BI — retention analytics pipeline',
         audienceTag: 'For growing companies & data teams',
         summary:
-          'An end-to-end Power BI & retention analytics pipeline that turns raw booking and POS exports into client cohort and rebooking KPIs.',
-        metrics: ['Cohort model', 'Power BI dashboard', 'SQL pipeline'],
-        stack: ['Power BI', 'dbt', 'Python', 'SQL'],
+          'A 9-table Power BI & Power Query (M) pipeline that ran 36 months of live operations through a profitable exit — CPI-deflated P&L, RFM retention cohorts, and What-If pricing simulations.',
+        metrics: ['51.7% net margin', '86.5% returning clients', '−59.2% no-shows'],
+        stack: ['Power BI (DAX)', 'Power Query (M)', 'Excel', 'CPI Deflation'],
         ctaLabel: 'View case study',
         routeKey: 'projects',
       },
