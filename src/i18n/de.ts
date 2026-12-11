@@ -11,7 +11,7 @@ export const de = {
   meta: {
     siteName: 'Joaquín Pino Suárez',
     defaultDescription:
-      'Conversion-fokussierte Websites, datenschutzfreundliches Tracking und Business-Analytics – Basis in Berlin, Remote in DACH & EU.',
+      'Websites, die auf Anfragen und Buchungen ausgelegt sind, datenschutzfreundliches Tracking und klare Business-Dashboards – Basis in Berlin, Remote in DACH & EU.',
     skipToContent: 'Zum Hauptinhalt springen',
   },
   nav: {
@@ -27,7 +27,7 @@ export const de = {
   },
   footer: {
     tagline:
-      'Conversion-fokussierte Websites & Business-Analytics – Basis in Berlin, Remote in DACH & EU.',
+      'Websites für mehr Anfragen & Buchungen · klare Business-Dashboards – Basis in Berlin, Remote in DACH & EU.',
     navigationHeading: 'Navigation',
     legalHeading: 'Rechtliches',
     impressum: 'Impressum',
@@ -55,17 +55,17 @@ export const de = {
   home: {
     featuredHeading: 'Ausgewählte Arbeiten',
     featuredSubtitle:
-      'Echte Ergebnisse in Conversion-Webdesign, datenschutzfreundlicher Analytics und Business Intelligence.',
+      'Echte Ergebnisse: Websites für mehr Anfragen und Buchungen, datenschutzfreundliche Analytics und klare Business-Dashboards.',
     featuredViewAllLabel: 'Alle Projekte ansehen',
     featuredCards: [
       {
         id: 'solana-del-mar',
-        badge: 'Web / CRO',
-        title: 'Solana del Mar – Website & Buchungsrouter',
+        badge: 'Websites & Buchung',
+        title: 'Solana del Mar – geführte Buchung für zwei Standorte',
         audienceTag: 'Für Solo-Selbstständige & lokale Unternehmen',
         summary:
-          'Ein zweisprachiger Astro-7-Conversion-Auftritt mit Buchungsrouter, der Abbrüche im Buchungsprozess verringert – für eine Nagelkünstlerin in Berlin mit zwei Studios in Charlottenburg und Prenzlauer Berg.',
-        metrics: ['2 Standorte', 'EN / DE', '0 KB Core-JavaScript'],
+          'Ein zweisprachiger Buchungsablauf, der Kunden einer Nagelkünstlerin in Berlin sicher zum richtigen Studio führt – zwei Standorte, ein klarer Weg zur Buchung, weniger Abbrüche.',
+        metrics: ['2 Standorte', 'EN / DE', 'Lädt auf dem Smartphone fast sofort'],
         stack: ['Astro 7', 'TypeScript', 'Tailwind CSS v4', 'Cloudflare Pages'],
         ctaLabel: 'Fallstudie ansehen',
         routeKey: 'projects',
@@ -73,12 +73,12 @@ export const de = {
       {
         id: 'glow-studio-bi',
         badge: 'Data & Analytics',
-        title: 'Glow Studio BI – Retention-Analytics-Pipeline',
+        title: 'Glow Studio – System für Rentabilität, Stammkunden & Preise',
         audienceTag: 'Für wachsende Unternehmen & Data-Teams',
         summary:
-          'Eine 9-Tabellen-Pipeline aus Power BI und Power Query (M), die 36 Monate Produktionsbetrieb bis zum profitablen Exit begleitet hat – VPI-bereinigte GuV, RFM-Retention-Kohorten und What-If-Preissimulationen.',
+          'Aus 36 Monaten Rohdaten zu Buchungen habe ich klare Dashboards für Gewinn, Stammkunden und Preise gebaut – und das Studio bis zum profitablen Exit begleitet.',
         metrics: ['51,7 % Nettomarge', '86,5 % Stammkunden', '−59,2 % No-Shows'],
-        stack: ['Power BI (DAX)', 'Power Query (M)', 'Excel', 'VPI-Bereinigung'],
+        stack: ['Power BI (DAX)', 'Power Query (M)', 'Excel'],
         ctaLabel: 'Fallstudie ansehen',
         routeKey: 'projects',
       },
@@ -88,8 +88,8 @@ export const de = {
         title: 'Project 0 – Live-Architektur',
         audienceTag: 'Für Gründer & technische Teams',
         summary:
-          'Diese Website selbst, gebaut als überprüfbares Benchmark: 0 KB Core-JavaScript, selbst gehostete Fonts und Opt-in-Telemetrie nach § 25 TDDDG mit PostHog Cloud EU.',
-        metrics: ['0 KB Core-JS', '100 % selbst gehostete Fonts', 'EU / Frankfurt'],
+          'Diese Website selbst, gebaut als überprüfbare Fallstudie: Sie lädt auf dem Smartphone fast sofort, nutzt Fonts von ihrem eigenen Server und betreibt Analytics nur nach deiner Zustimmung.',
+        metrics: ['Lädt fast sofort', '100 % selbst gehostete Fonts', 'EU / Frankfurt'],
         stack: ['Astro 7', 'Cloudflare Pages', 'PostHog Cloud EU', '§ 25 TDDDG'],
         ctaLabel: 'Live-Architektur ansehen',
         routeKey: 'architecture',
@@ -101,42 +101,42 @@ export const de = {
     processSteps: [
       {
         number: '01',
-        title: 'Discovery & Messplan',
+        title: 'Ziele & Zahlen verstehen',
         description:
           'Ein kurzes Gespräch über deine Ziele, Zielgruppe und deine aktuellen Zahlen – danach ein klarer Messplan, damit Erfolg von Tag eins sichtbar ist.',
       },
       {
         number: '02',
-        title: 'Schneller, iterativer Build',
+        title: 'Design & Umsetzung, mobile-first',
         description:
           'Mobile-first Design und Umsetzung in fokussierten Etappen, mit regelmäßigen Checkpoints – du siehst den Fortschritt, und am Ende gibt es keine Überraschungen.',
       },
       {
         number: '03',
-        title: 'Launch, QA & 30-Tage-Review',
+        title: 'Launch, Tests & 30-Tage-Review',
         description:
           'Deployment, Qualitäts-Checks für Performance und Barrierefreiheit sowie ein gemeinsames Review der ersten 30 Tage mit echten Daten.',
       },
     ],
-    stackHeading: 'Produktions-Stack',
+    stackHeading: 'Tools & Technologien',
     stackGroups: [
       {
         category: 'Web & Performance',
-        items: ['Astro 7', 'TypeScript', 'Tailwind CSS v4', 'Cloudflare Edge'],
+        items: ['Astro 7', 'TypeScript', 'Tailwind CSS v4', 'Cloudflare'],
       },
       {
         category: 'Datenschutzfreundliches Tracking',
-        items: ['PostHog Cloud EU', 'GTM Server-Side', 'Consent Mode v2', '§ 25 TDDDG'],
+        items: ['PostHog Cloud EU', '§ 25 TDDDG'],
       },
       {
         category: 'Daten & Business-Analytics',
-        items: ['SQL (BigQuery / Postgres)', 'dbt', 'Python', 'Power BI / Looker Studio'],
+        items: ['Power BI', 'Power Query (M)', 'Excel'],
       },
     ],
     architectureTeaserEyebrow: 'PROJECT 0 · OFFENES BENCHMARK',
-    architectureTeaserTitle: 'Gebaut wie ein Produktions-Datenprodukt – keine Blackbox.',
+    architectureTeaserTitle: 'Transparent gebaut, damit du es prüfen kannst – keine Blackbox.',
     architectureTeaserBody:
-      'Jede Architektur-Entscheidung dieser Website – von Cookie-freien Standards bis zum WCAG-2.1-AA-Kontrast – ist dokumentiert und überprüfbar.',
+      'Jede Design- und Technik-Entscheidung dieser Website – vom Cookie-freien Standard bis zum barrierefreien Kontrast – ist dokumentiert und überprüfbar.',
     architectureTeaserCta: 'Live-Architektur ansehen',
     closingEyebrow: 'BEREIT ZU STARTEN?',
     closingHeadline:
@@ -149,13 +149,13 @@ export const de = {
   dualRouter: {
     heading: 'Wie kann ich dir heute helfen?',
     businessCard: {
-      badge: 'WEBSITES & CONVERSION',
+      badge: 'WEBSITES & BUCHUNGEN',
       title: 'Brauchst du eine schnelle Website, die Besucher zu Kunden macht?',
       description:
         'Für unabhängige Studios, lokale Unternehmen und wachsende Firmen, die eine schnelle, glaubwürdige Website mit klarem Angebot und transparenten Preisen wollen – gebaut, um aus Besuchen Buchungen und Anfragen zu machen.',
       highlights: [
-        'Conversion-fokussiertes Design und Copy',
-        'Schnelle, mobile-first Performance (Core Web Vitals)',
+        'Ausgelegt auf Anfragen & Buchungen',
+        'Schnelle mobile Ladezeit',
         'Zweisprachige Websites (EN / DE)',
       ],
       ctaLabel: 'Web-Pakete ansehen',
@@ -164,10 +164,10 @@ export const de = {
       badge: 'TRACKING & ANALYTICS',
       title: 'Willst du verlässliche Zahlen dazu, was den Umsatz wirklich antreibt?',
       description:
-        'Datenschutzfreundliches, EU-gehostetes Tracking und klare Power-BI- / Looker-Studio-Dashboards, die deine Traffic- und Kundendaten in Entscheidungen verwandeln.',
+        'Datenschutzfreundliches, EU-gehostetes Tracking und klare Business-Dashboards (Power BI / Looker Studio), die deine Traffic- und Kundendaten in Entscheidungen verwandeln.',
       highlights: [
         'Datenschutzfreundliches, EU-gehostetes Tracking',
-        'Power-BI- / Looker-Studio-Dashboards',
+        'Klare Business-Dashboards (Power BI / Looker Studio)',
         'Tracking- & Analytics-Audits',
       ],
       ctaLabel: 'Analytics-Leistungen ansehen',
@@ -183,13 +183,13 @@ export const de = {
     packages: [
       {
         number: '#1',
-        title: 'Website-UX-, Speed- & Analytics-Check',
+        title: 'Website-Speed-, Usability- & Analytics-Check',
         price: 'Ab 590 € netto',
         scope:
-          'Ein Audit mit festem Umfang für eine bestehende Website: UX-Reibung, Core Web Vitals, Barrierefreiheit und Analytics-Bereitschaft.',
+          'Ein Audit mit festem Umfang für eine bestehende Website: mobile Ladezeit, Usability, Barrierefreiheit und Analytics-Bereitschaft.',
         deliverables: [
-          'Priorisierter UX-Reibungsbericht mit Screenshots',
-          'Core Web Vitals (LCP, INP, CLS) messen und beheben',
+          'Priorisierter Usability-Bericht mit Screenshots',
+          'Messung der mobilen Ladezeit (Core Web Vitals) und priorisierte Verbesserungen',
           'Kurz-Scan zur Barrierefreiheit (WCAG 2.1 AA) mit Maßnahmenliste',
           'Prüfung der Analytics-Bereitschaft (datenschutzfreundliches Setup)',
           'Ein 45-minütiger Walkthrough-Call',
@@ -200,15 +200,15 @@ export const de = {
       },
       {
         number: '#2',
-        title: 'Conversion-Webdesign + Analytics',
+        title: 'Webdesign + Analytics (ausgelegt auf Anfragen)',
         price: 'Ab 1.900 € netto',
         scope:
-          'Eine schnelle, barrierefreie Website in Editorial-Qualität, die auf Anfragen ausgelegt ist – mit Analytics von Anfang an.',
+          'Eine schnelle, barrierefreie Website, die auf Anfragen und Buchungen ausgelegt ist – mit Analytics von Anfang an.',
         deliverables: [
           'Astro/Tailwind Design und Build (mobile-first)',
           'Klare Angebots- und Preisstruktur',
           'Datenschutzfreundliches Analytics-Setup (Opt-in)',
-          'SEO-Grundlagen und strukturierte Metadaten',
+          'SEO-Grundlagen (Auffindbarkeit bei Google) und strukturierte Metadaten',
           'Deployment auf Cloudflare Pages',
         ],
         timeline: 'In der Regel 2–4 Wochen',
@@ -222,7 +222,7 @@ export const de = {
         scope:
           'Verwandle Traffic in Entscheidungen – mit einem datenschutzfreundlichen Mess-Setup und einem klaren Business-Dashboard.',
         deliverables: [
-          'Events und Funnel definieren',
+          'Die Aktionen und Schritte definieren, die du messen willst',
           'EU-gehostete, cookiefreie Analytics-Konfiguration',
           'Business-Dashboard (Traffic, Conversions, Retention)',
           'Dokumentation von Dienstleistern und Datenstandort',
@@ -234,14 +234,14 @@ export const de = {
       },
       {
         number: '#4',
-        title: 'Monatliche Website-Betreuung & Conversion-Retainer',
+        title: 'Monatliche Website-Betreuung & Verbesserungs-Retainer',
         price: 'Ab 290 € netto / Monat',
         scope:
-          'Laufende Betreuung, damit deine Website schnell, sicher und besser wird – gemessen an klaren Conversion-Zielen.',
+          'Laufende Betreuung, damit deine Website schnell, sicher und besser wird – gemessen an klaren Zielen für Anfragen und Buchungen.',
         deliverables: [
           'Monatliche Performance- und Uptime-Checks',
-          'Kleine UI- und Copy-Verbesserungen',
-          'Analytics-Review mit umsetzbaren Hinweisen',
+          'Kontrolle von Kontaktformularen, Buchungslinks und Tracking nach Updates',
+          'Monatliche Verbesserungen an Usability und Auffindbarkeit',
           'Abhängigkeits- und Sicherheitsupdates',
           'Eine kurze monatliche Zusammenfassung',
         ],
@@ -291,7 +291,7 @@ export const de = {
         {
           question: 'Wie schnell wird meine Website?',
           answer:
-            'Geschwindigkeit ist ein Kernziel, kein Nachgedanke. Ich messe Core Web Vitals vorher und nachher und strebe schnelle, mobile-first Performance an – mit selbst gehosteten Fonts und minimalem JavaScript.',
+            'Geschwindigkeit ist ein Kernziel, kein Nachgedanke. Ich messe die mobile Ladezeit (Core Web Vitals) vorher und nachher und strebe schnelle, mobile-first Performance an – mit selbst gehosteten Fonts und minimalem JavaScript.',
         },
         {
           question: 'Arbeitest du auch mit bestehenden Websites?',
@@ -311,20 +311,20 @@ export const de = {
       eyebrow: 'PROJEKTE',
       title: 'Echte Projekte, echte Ergebnisse',
       subtitle:
-        'Eine Auswahl an Arbeiten aus Conversion-Webdesign, datenschutzfreundlichem Tracking und Business-Analytics – ehrlich beschrieben, ohne übertriebene Versprechen.',
+        'Eine Auswahl an Arbeiten aus Websites für mehr Anfragen, datenschutzfreundlichem Tracking und klaren Business-Dashboards – ehrlich beschrieben, ohne übertriebene Versprechen.',
     },
     filterLabels: {
       all: 'Alle',
-      web_cro: 'Web / CRO',
-      tracking_dsgvo: 'Tracking (Datenschutz)',
-      data_analytics: 'Data & Analytics',
+      web_cro: 'Websites & Buchung',
+      tracking_dsgvo: 'Datenschutz & Tracking',
+      data_analytics: 'Geschäftsdaten & BI',
     },
     filterGroupLabel: 'Fallstudien nach Fachgebiet filtern',
     resultCountSingular: '{count} Projekt',
     resultCountPlural: '{count} Projekte',
     emptyTitle: 'Noch keine Fallstudie in diesem Fachgebiet',
     emptyBody:
-      'Dieses Fachgebiet folgt mit den v1.1-Fallstudien. Bis dahin kannst du die Live-Architektur von Projekt 0 ansehen oder alle Projekte anzeigen.',
+      'Dieses Fachgebiet ist in Arbeit. Bis dahin kannst du die Live-Architektur von Projekt 0 ansehen oder alle Projekte anzeigen.',
     emptyResetLabel: 'Alle Projekte anzeigen',
     viewCaseLabel: 'Fallstudie ansehen',
     backToProjectsLabel: 'Zurück zu allen Projekten',
@@ -339,34 +339,34 @@ export const de = {
   architecture: {
     header: {
       eyebrow: 'ARCHITEKTUR',
-      title: 'Die Technik hinter dieser Website',
+      title: 'So funktioniert diese Website – gebaut für Schnelligkeit und Datenschutz',
       subtitle:
-        'Diese Website ist ihre eigene Fallstudie: statisch, barrierefrei und von Haus aus datenschutzfreundlich. So ist sie gebaut und gemessen.',
+        'Diese Website ist ihre eigene offene Fallstudie: schnell, barrierefrei und von Haus aus datenschutzfreundlich. So ist sie gebaut und gemessen.',
     },
     metrics: [
-      { value: '0 KB', label: 'Core-JavaScript' },
+      { value: '0 KB', label: 'Client-JavaScript (Kernseiten)' },
       { value: '100 %', label: 'Selbst gehostete Fonts' },
       { value: 'EU / Frankfurt', label: 'Standort der Analytics-Daten' },
     ],
     decisionsHeading: 'Architektur-Entscheidungen & Stack-Disziplin',
     sections: [
       {
-        title: 'Statisch aufgebaut, schnell ausgeliefert',
+        title: 'Lädt auf dem Smartphone fast sofort',
         body: 'Mit Astro als statische Website gebaut und auf Cloudflare Pages bereitgestellt: Seiten werden als vorgerendertes HTML ausgeliefert, ohne clientseitiges Data-Fetching und ohne Framework-Runtime im Kern.',
         tags: ['Astro statisch', 'Cloudflare Pages', '0 KB Core-JS'],
       },
       {
-        title: 'Selbst gehostete Fonts',
+        title: 'Fonts direkt von unserem eigenen Server',
         body: 'Alle Fonts sind selbst gehostet und werden von derselben Domain ausgeliefert – keine Anfragen an Drittanbieter-Font- oder CDN-Hosts. Das schützt die Privatsphäre und hält die Ladezeiten kurz.',
         tags: ['Fontsource', 'Kein Google Fonts', 'Same-Origin'],
       },
       {
-        title: 'Datenschutzfreundliche Analytics',
+        title: 'Analytics nur nach deiner Zustimmung',
         body: 'Analytics ist Opt-in und EU-gehostet (PostHog Cloud EU, Frankfurt am Main). Es lädt nichts und setzt keine Cookies, bis du ausdrücklich zustimmst.',
         tags: ['PostHog Cloud EU', 'Opt-in', '§ 25 TDDDG'],
       },
       {
-        title: 'Barrierefreiheit von Anfang an',
+        title: 'Barrierefrei für alle',
         body: 'Semantische Landmarks, sichtbare Fokus-Stile, Touch-Ziele mit 44×44 px und Unterstützung für reduzierte Bewegung sind eingebaut – angestrebt wird WCAG 2.1 AA, mit AAA, wo ein konformer Token existiert.',
         tags: ['WCAG 2.1 AA', 'BFSG', '44-px-Ziele'],
       },
@@ -452,11 +452,11 @@ export const de = {
       eyebrow: 'ÜBER MICH',
       title: 'Hi, ich bin Joaquín Pino Suárez',
       subtitle:
-        'Designer und Entwickler in Berlin – ich verbinde Conversion-Webdesign mit datenschutzfreundlicher Business-Analytics.',
+        'Designer und Entwickler in Berlin – ich verbinde Websites für mehr Anfragen und Buchungen mit datenschutzfreundlicher Business-Analytics.',
     },
     storyParagraphs: [
       'Ich bin Freelancer in Berlin und arbeite an der Schnittstelle von Webdesign und Business-Analytics. Ich baue schnelle, barrierefreie Websites, die aus Besuchern Buchungen und Anfragen machen – und ich mache die Ergebnisse messbar.',
-      'Mein Hintergrund umfasst Frontend-Arbeit mit Astro und Tailwind, Cloudflare-Edge-Hosting, TypeScript-Tooling und BI-Reporting. So werden Website und Zahlen von Anfang an zusammen gedacht, statt später angeflanscht.',
+      'Mein Hintergrund umfasst Frontend-Arbeit mit Astro und Tailwind, Cloudflare-Hosting, TypeScript-Tooling und klare Business-Dashboards – zum Beispiel habe ich unser System für Gewinn, Preise und Kundenbindung von Grund auf aufgebaut. So werden Website und Zahlen von Anfang an zusammen gedacht, statt später angeflanscht.',
       'Ich arbeite in klarer Sprache, mit festem Umfang und transparenten Preisen. Kein Agentur-Overhead, kein Fachjargon und keine Angst-Macherei – sondern ein klarer Plan, damit dein Business wächst.',
     ],
     downloadCvLabel: 'Tech-CV herunterladen (PDF)',
@@ -475,8 +475,8 @@ export const de = {
     formLabels: {
       intentLabel: 'Was brauchst du?',
       intentOptions: [
-        'Website-UX-, Speed- & Analytics-Check',
-        'Conversion-Webdesign + Analytics',
+        'Website-Speed-, Usability- & Analytics-Check',
+        'Webdesign + Analytics (ausgelegt auf Anfragen)',
         'Business-Dashboards & datenschutzfreundliche Analytics',
         'Beratung, Zusammenarbeit oder individuelle Anfrage',
       ],
@@ -519,12 +519,13 @@ export const de = {
               id: 'no_website',
               keyLabel: 'B',
               title: 'Ich habe noch keine Website und möchte sauber starten',
-              description: 'Ein solides, conversion-fokussiertes Fundament statt einer Notlösung.',
+              description:
+                'Ein solides Fundament, das auf Anfragen ausgelegt ist, statt einer Notlösung.',
             },
             {
               id: 'broken_analytics',
               keyLabel: 'C',
-              title: 'Meine Analytics sind kaputt, unklar oder nicht DSGVO-bereit',
+              title: 'Meine Analytics sind kaputt, unklar oder nicht datenschutzkonform',
               description:
                 'Widersprüchliche Zahlen, wenig belastbare Daten oder ein Setup, das datenschutztechnisch nicht sauber ist.',
             },
@@ -533,7 +534,7 @@ export const de = {
               keyLabel: 'D',
               title: 'Ich möchte eine zweite Meinung, bevor ich in Redesign oder Ads investiere',
               description:
-                'Eine unabhängige Einschätzung zu Website, Funnel oder Tracking, bevor du Geld ausgibst.',
+                'Eine unabhängige Einschätzung zu Website, Buchungsablauf oder Tracking, bevor du Geld ausgibst.',
             },
           ],
         },
@@ -546,17 +547,17 @@ export const de = {
             {
               id: 'web_design',
               keyLabel: 'A',
-              title: 'Neue conversion-fokussierte Website oder Redesign',
+              title: 'Neue Website oder Redesign, ausgelegt auf Anfragen',
             },
             {
               id: 'audit',
               keyLabel: 'B',
-              title: 'Website-UX-, Speed- & Analytics-Check (ab 590 € netto)',
+              title: 'Website-Speed-, Usability- & Analytics-Check (ab 590 € netto)',
             },
             {
               id: 'tracking_analytics',
               keyLabel: 'C',
-              title: 'Datenschutzfreundliches Tracking & BI-Dashboards',
+              title: 'Datenschutzfreundliches Tracking & klare Business-Dashboards',
             },
             {
               id: 'retainer_advisory',

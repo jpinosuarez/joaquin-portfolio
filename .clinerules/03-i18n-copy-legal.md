@@ -32,6 +32,40 @@
 - **Geographic Origin Rule:** Never restrict the commercial offer to _"in Berlin"_ in headlines, meta descriptions, or service descriptions; frame Berlin strictly as the operating base (_"Based in Berlin · Remote across DACH & EU"_) and as a German-compliance trust signal.
 - **Consultative CTA & Brief Funnel Standard:** The cold calendar-booking CTA is retired. Primary CTAs use **"Start a project"** (EN) / **"Projekt anfragen"** (DE) and flow into a **5-step interactive project brief** — a native React 19 island (`client:visible`, 0 €/month, zero third-party embeds such as Typeform/Tally under § 25 TDDDG) — followed by a **focused 20-minute assessment video call**; the brief lets the consultant review the setup beforehand and follow up within 1 business day. Present the brief as low-friction and outcome-focused, never as a gate.
 
+### Editorial Clarity & Progressive Disclosure (Two-Layer Copy Standard)
+
+Every user-facing string is written in **two deliberate layers**, and both layers live in `src/i18n/en.ts` / `src/i18n/de.ts` — never inline in markup.
+
+**Tone of voice — "Clear, Approachable & Empirical Senior Consultant".** Speak like a trusted partner explaining business outcomes over coffee in Berlin: direct, warm, concrete, and jargon-free. Never sound like an engineering manual in first-layer copy, and never use empty agency hype ("10x", "skyrocket", "rockstar", "dominate").
+
+**Layer 1 — The 5-Second Rule (plain-language layer).**
+
+- Applies to: page titles, subtitles, card labels and card copy, filter labels, process-step titles, wizard/onboarding copy, CTAs, `meta.defaultDescription`, and `footer.tagline`.
+- Test: a non-technical founder, local business owner, or HR/Product recruiter must understand in **under 5 seconds** _what problem is solved, for whom, and what concrete outcome it produces_.
+- Unexplained acronyms and engineering jargon are banned from this layer (`CRO`, `Conversion-focused`, bare `UX`, bare `BI`, `LTV/CAC`, `RFM`, `CPI`, `static-first`, `0 KB core JS`, `Core Web Vitals`, `funnel`).
+- Mandatory replacements:
+
+| Banned in Layer 1                                                                                    | Required replacement                                                                                      |
+| ---------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------- |
+| `CRO` / `Conversion-focused`                                                                         | **"Built to bring inquiries & bookings"** / **"Auf Anfragen & Buchungen ausgelegt"**                      |
+| `0 KB core JS` / `static-first` in headlines and cards                                               | **"Loads almost instantly on mobile"** / **"Lädt auf dem Smartphone fast sofort"**                        |
+| `Anti-drop-off booking router`                                                                       | **"Guided two-studio booking flow"** / **"Geführte Buchung für zwei Standorte"**                          |
+| `Core Web Vitals speed` (Services Package #1)                                                        | **"mobile loading speed"** / **"mobile Ladezeit"**                                                        |
+| `Star-schema BI` / `retention analytics pipeline` / `CPI-deflated P&L` / `RFM cohorts` on Home cards | **"Profitability, repeat-client & pricing system"** / **"System für Rentabilität, Stammkunden & Preise"** |
+| `BI dashboards`                                                                                      | **"clear business dashboards"**                                                                           |
+| `GDPR-ready`                                                                                         | **"privacy-compliant"** / **"datenschutzkonform"**                                                        |
+| `funnel` (in consumer-facing simulators)                                                             | **"website"**                                                                                             |
+
+- An acronym may stay only when it is expanded or immediately glossed (for example "mobile loading speed (Core Web Vitals)").
+
+**Layer 2 — Technical Proof (progressive disclosure layer).**
+
+- Applies to: case-study detail sections 3–4, `/architecture` metrics, stack tags and the telemetry table, stack pills, and the legal pages.
+- Technical terminology is allowed and expected here — but every term must carry clear context or a plain-language label, and the raw `0 KB` proof belongs here, never as a Layer-1 headline or card claim.
+- Layer 2 never replaces honest measurement: this is where the verifiable evidence lives, not where marketing claims are parked.
+
+**Stack Honesty Rule.** `home.stackGroups` lists **only verified, active tools** actually used on delivered work. Speculative, unverified, or roadmap-only items (for example `GTM Server-Side`, `Consent Mode v2`, or the v1.1 `BigQuery + dbt` layer) must never appear.
+
 ## 4. German Legal Accuracy
 
 ### `/impressum` (Legal Notice)
@@ -63,3 +97,6 @@
 - [ ] No legal advice or GDPR-audit promise anywhere (_keine Rechtsberatung_, RDG).
 - [ ] `/impressum` cites **§ 5 DDG** only, shows the full civil name, and has no TMG or EU-OS references.
 - [ ] `/datenschutz` cites **Art. 13 DSGVO** + **§ 25 TDDDG** with 0 cookies / 0 PostHog requests before opt-in.
+- [ ] Layer-1 copy (titles, subtitles, cards, filter labels, process steps, wizard, meta, footer tagline) passes the 5-second rule with no unexplained acronyms or jargon.
+- [ ] Layer-2 technical depth stays in case-study sections 3–4, `/architecture` metrics/tags/telemetry, stack pills, and legal pages, always with plain-language context.
+- [ ] `home.stackGroups` lists only verified, active stack tools (no speculative or roadmap items).
