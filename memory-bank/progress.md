@@ -145,14 +145,20 @@
   - `src/layouts/BaseLayout.astro`: mounts `<ConsentBanner client:idle … />` after `<Footer />` with localized `privacyHref` and guarded `PUBLIC_POSTHOG_KEY`.
   - `public/_headers`: CSP `connect-src` gains `https://eu.i.posthog.com`; all other directives byte-identical.
   - Gate green: `check` **0/0/27 hints (45 files)**, `build` **20** static pages, `lint` clean, `format:check` clean; `posthog-js` code-split into `_astro/module.*.js` referenced **only** by the ConsentBanner chunk (no page HTML, no external `<script src>`); `dist/_headers` identical to source; zero `client:load`, zero raw hex outside sanctioned files, zero `:innen`.
-- 🔄 **Phase 3 — Block 3.3: interactive Data Lab island (`DataLabCalculator.tsx`)** — **next milestone**
+- ✅ **Block 3.3 — Interactive `DataLabCalculator.tsx` island (`client:visible`) on `/architecture` & `/de/architektur`** (branch `feat/data-lab-calculator`, 2026-12-11) — **Phase 3 feature work COMPLETE**
+  - `src/components/islands/DataLabCalculator.tsx` (new, 540 lines) — exports `DataLabPresetId` (`local_studio | b2b_consultancy | ecommerce_saas`) and `DataLabInteractionType` (`slider | preset | reset`); strict `Props` (`locale`, `copy: Dictionary['architecture']['dataLab']`, `ctaHref`, `ctaLabel`); 2×2 grid of four `h-11` range inputs with accessible `<label htmlFor>` plus `Intl.NumberFormat(locale)` readouts (visitors 500–50,000/500 default 4,000; baseline 0.5–8.0/0.1 default 1.4; target 0.8–12.0/0.1 default 2.6; deal 150–5,000/50 default 650); three `aria-pressed` preset pills (1,500/1.2/2.6/250 · 2,500/2.0/4.2/1,800 · 12,000/1.0/2.4/450) plus Reset, all `min-h-[44px]`; deterministic model in three dark metric cards with signed `+` / `−` (U+2212) values; responsive `<svg role="img" aria-label>` chart (`fill-viz-dark-2` cyan baseline vs `fill-viz-dark-1` lime projected, `Math.max(..., 1)` zero-division guard, measured viewBox with a 960 SSR fallback so `<text>` labels stay crisp); `portfolio:analytics` `datalab_interacted` event (`tool_name: 'conversion_lift_simulator'`, `interaction_type`, `locale`) debounced 800 ms on slider input and immediate on preset/reset — zero PII, zero network; plain-language disclaimer + dark primary CTA.
+  - `src/i18n/en.ts` + `src/i18n/de.ts` — additive `architecture.dataLab` (exported `DataLabCopy`) in plain English and professional _Du_ (zero `:innen`), with `{delta}` / `{value}` / `{current}` / `{projected}` templates.
+  - `src/pages/architecture.astro` + `src/pages/de/architektur.astro` — new `dark` band between the mint telemetry table and the closing CTA mounting `<DataLabCalculator client:visible … />`.
+  - Gate green: `check` **0 errors / 0 warnings** (27 hints, **46 files**), `build` **20** static pages, `lint` clean, `format:check` clean; `DataLabCalculator.*.js` referenced only by the two architecture pages; chunk has zero `fetch(` / `XMLHttpRequest`; SSR renders 4 sliders + 3 presets + the live chart `aria-label`; zero eager-load hydration attribute, zero raw hex outside sanctioned files, zero `:innen` in `src/` and `dist/`; reciprocal `hreflang` + `x-default` verified.
+- 🔄 **GATE 3 — Data Lab visual audit & merge to `main`** — branch `feat/data-lab-calculator` ready for the 1440 px / 375 px review and merge
 - ✅ React islands permitted from this phase only (`client:visible` / `client:idle`; `client:load` banned) — `ProjectBriefWizard` is the first island
 - ✅ Contact form endpoint (Cloudflare Worker + Turnstile) and Brevo (EU) dual delivery
 - ☐ Cal.com 2-click facade integration
-- ☐ § 25 TDDDG consent gate + PostHog Cloud EU (Frankfurt) opt-in analytics
+- ✅ § 25 TDDDG consent gate + PostHog Cloud EU (Frankfurt) opt-in analytics (Block 3.2B)
 
 ## Phase 4 — Quality, Accessibility & SEO
 
+- ☐ **Block 4.0 — Editorial & UX Anti-Jargon Simplification Audit** (next after the GATE 3 merge)
 - ☐ WCAG 2.1 AA/AAA audit against the `.clinerules/02` prohibition table
 - ☐ Core Web Vitals and Lighthouse targets (performance/SEO ≥ 95, accessibility ≥ 95)
 - ☐ Metadata, Open Graph, structured data, sitemap + reciprocal `hreflang` validation
@@ -165,3 +171,9 @@
 - ☐ Bilingual content proofread (EN + professional _Du_ DE)
 - ☐ Legal pages final review (§ 5 DDG, Art. 13 DSGVO, § 25 TDDDG)
 - ☐ Handover documentation and v1.1 backlog (`BigQuery + dbt` attribution engine deferred)
+
+## v1.1 / Project 4 Backlog
+
+- ☐ **Option B — Bayesian A/B Test Calculator.** Future Data Lab extension that upgrades the deterministic conversion-lift estimate into a proper A/B significance / credible-interval calculator: prior selection, expected uplift distribution, and minimum detectable effect at realistic traffic volumes. Recorded only — explicitly out of scope for v1, nothing scaffolded, and no v1.1 promise made in v1 copy.
+- ☐ `BigQuery + dbt` attribution engine (deferred from v1).
+- ☐ `tracking_dsgvo` case study to replace the `/projects` filter empty state.

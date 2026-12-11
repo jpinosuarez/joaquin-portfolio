@@ -404,6 +404,48 @@ export const de = {
         },
       ],
     },
+    dataLab: {
+      eyebrow: 'DATA LAB',
+      heading: 'Was kann eine bessere Conversion für deinen Umsatz bedeuten?',
+      subtitle:
+        'Verschiebe die Regler für dein eigenes Szenario. Diese einfache Berechnung zeigt, wie eine höhere Anfrage- und Buchungsrate deine monatlichen Anfragen und deinen Umsatz verändert – ganz ohne Daten-Upload.',
+      controls: {
+        monthlyVisitorsLabel: 'Qualifizierte Besucher pro Monat',
+        monthlyVisitorsUnit: 'Besucher / Monat',
+        baselineRateLabel: 'Aktuelle Anfrage- / Buchungsrate',
+        baselineRateUnit: ' %',
+        targetRateLabel: 'Ziel-Anfrage- / Buchungsrate',
+        targetRateUnit: ' %',
+        avgDealValueLabel: 'Durchschnittlicher Kunden- / Bestellwert',
+        avgDealValueUnit: ' €',
+      },
+      presets: {
+        groupLabel: 'Probier ein realistisches Szenario',
+        localStudio: 'Lokales Studio / Dienstleistung',
+        b2bConsultancy: 'B2B-Beratung',
+        ecommerceSaaS: 'E-Commerce / SaaS',
+        resetLabel: 'Zurücksetzen',
+      },
+      outputs: {
+        currentLeadsLabel: 'Aktuelle Anfragen',
+        projectedLeadsLabel: 'Prognostizierte Anfragen',
+        leadsUnit: 'Anfragen / Monat',
+        leadsDeltaTemplate: '{delta} / Monat',
+        monthlyLiftLabel: 'Geschätzter monatlicher Umsatz-Zuwachs',
+        monthlyLiftTemplate: '{value} € / Monat',
+        annualLiftLabel: 'Wirkung über 12 Monate',
+        annualLiftTemplate: '{value} € / Jahr',
+      },
+      chart: {
+        ariaLabelTemplate:
+          'Balkendiagramm: {current} aktuelle monatliche Anfragen im Vergleich zu {projected} prognostizierten monatlichen Anfragen nach der Optimierung.',
+        baselineLegend: 'Aktueller Stand',
+        projectedLegend: 'Prognose-Szenario',
+        verticalLabel: 'Monatliche Anfragen',
+      },
+      disclaimer:
+        'Nur eine veranschaulichende Modellrechnung – die tatsächlichen Ergebnisse hängen von deinem Markt, deinem Angebot und deiner Traffic-Qualität ab. Keine Garantie und keine Prognose.',
+    },
   },
   about: {
     header: {
