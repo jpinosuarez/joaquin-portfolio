@@ -2,7 +2,8 @@
 import '@styles/global.css';
 import Footer from '@components/sections/Footer.astro';
 import Navbar from '@components/sections/Navbar.astro';
-import { getAlternateLinks, type Locale, type RouteKey } from '@i18n/routes';
+import ConsentBanner from '@components/islands/ConsentBanner';
+import { getAlternateLinks, getLocalizedPath, type Locale, type RouteKey } from '@i18n/routes';
 import { buildPageTitle, useTranslations } from '@i18n/utils';
 
 interface Props {
@@ -23,6 +24,9 @@ const siteUrl = Astro.site?.toString() ?? 'https://joaquinpinosuarez.com';
 const alternates = getAlternateLinks(siteUrl, routeKey, slug, locale);
 const ogImageUrl = new URL(locale === 'en' ? '/og-en.png' : '/og-de.png', siteUrl).href;
 const ogLocale = locale === 'de' ? 'de_DE' : 'en_US';
+const privacyHref = getLocalizedPath(locale, 'datenschutz');
+const posthogKey =
+  typeof import.meta.env.PUBLIC_POSTHOG_KEY === 'string' ? import.meta.env.PUBLIC_POSTHOG_KEY : '';
 ---
 
 <!doctype html>
@@ -69,5 +73,14 @@ const ogLocale = locale === 'de' ? 'de_DE' : 'en_US';
       <slot />
     </main>
     <Footer locale={locale} />
+    <ConsentBanner
+      client:idle
+      locale={locale}
+      routeKey={routeKey}
+      surfaceType="dark"
+      privacyHref={privacyHref}
+      posthogKey={posthogKey}
+      copy={t.consentBanner}
+    />
   </body>
 </html>

@@ -622,6 +622,8 @@ export const de = {
       'Diese Website nutzt datenschutzfreundliche Analytics (PostHog Cloud EU, Frankfurt am Main). Wir speichern keine IP-Adressen und setzen standardmäßig 0 Cookies – Analytics läuft nur, wenn du zustimmst.',
     acceptLabel: 'Analytics akzeptieren',
     declineLabel: 'Ablehnen',
+    privacyLinkLabel: 'Datenschutzerklärung',
+    ariaLabel: 'Datenschutz- und Analyse-Einstellungen',
   },
   legal: {
     impressumTitle: 'Impressum',

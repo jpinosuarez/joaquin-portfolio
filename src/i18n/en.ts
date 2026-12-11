@@ -315,6 +315,8 @@ export interface Dictionary {
     message: string;
     acceptLabel: string;
     declineLabel: string;
+    privacyLinkLabel: string;
+    ariaLabel: string;
   };
   legal: {
     impressumTitle: string;
@@ -954,6 +956,8 @@ export const en: Dictionary = {
       'This site uses privacy-friendly analytics (PostHog Cloud EU, Frankfurt am Main). We store no IP addresses and set zero cookies by default—analytics only runs if you accept.',
     acceptLabel: 'Accept Analytics',
     declineLabel: 'Decline',
+    privacyLinkLabel: 'Privacy Policy',
+    ariaLabel: 'Privacy and analytics preferences',
   },
   legal: {
     impressumTitle: 'Legal Notice (Impressum)',
