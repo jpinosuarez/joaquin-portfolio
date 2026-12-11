@@ -403,7 +403,7 @@ export const en: Dictionary = {
   meta: {
     siteName: 'Joaquín Pino Suárez',
     defaultDescription:
-      'Conversion-focused websites, privacy-friendly tracking, and business analytics — based in Berlin, working across DACH & EU.',
+      'Websites built to bring inquiries and bookings, privacy-friendly tracking, and clear business dashboards — based in Berlin, working across DACH & EU.',
     skipToContent: 'Skip to main content',
   },
   nav: {
@@ -419,7 +419,7 @@ export const en: Dictionary = {
   },
   footer: {
     tagline:
-      'Conversion-focused websites & business analytics — based in Berlin, working across DACH & EU.',
+      'Websites built to bring inquiries & clear business dashboards — based in Berlin, working across DACH & EU.',
     navigationHeading: 'Navigation',
     legalHeading: 'Legal',
     impressum: 'Legal Notice (Impressum)',
@@ -446,17 +446,17 @@ export const en: Dictionary = {
   home: {
     featuredHeading: 'Featured Work',
     featuredSubtitle:
-      'Real outcomes across conversion web design, privacy-friendly analytics, and business intelligence.',
+      'Real outcomes: websites built to bring inquiries, privacy-friendly analytics, and clear business dashboards.',
     featuredViewAllLabel: 'View all projects',
     featuredCards: [
       {
         id: 'solana-del-mar',
-        badge: 'Web / CRO',
-        title: 'Solana del Mar — conversion site & booking router',
+        badge: 'Websites & Booking',
+        title: 'Solana del Mar — guided two-studio booking flow',
         audienceTag: 'For solo founders & local businesses',
         summary:
-          'A bilingual Astro 7 conversion site with an anti-drop-off booking router for a Berlin nail artist across two studios in Charlottenburg and Prenzlauer Berg.',
-        metrics: ['2 studios', 'EN / DE', '0 KB core JS'],
+          'A bilingual booking flow that guides clients of a Berlin nail artist to the right studio — two locations, one clear path to book, without drop-offs.',
+        metrics: ['2 studios', 'EN / DE', 'Loads almost instantly on mobile'],
         stack: ['Astro 7', 'TypeScript', 'Tailwind CSS v4', 'Cloudflare Pages'],
         ctaLabel: 'View case study',
         routeKey: 'projects',
@@ -464,12 +464,12 @@ export const en: Dictionary = {
       {
         id: 'glow-studio-bi',
         badge: 'Data & Analytics',
-        title: 'Glow Studio BI — retention analytics pipeline',
+        title: 'Glow Studio — profitability, repeat-client & pricing system',
         audienceTag: 'For growing companies & data teams',
         summary:
-          'A 9-table Power BI & Power Query (M) pipeline that ran 36 months of live operations through a profitable exit — CPI-deflated P&L, RFM retention cohorts, and What-If pricing simulations.',
+          'Turned 36 months of raw booking records into clear profit, repeat-client, and pricing dashboards — and ran the studio through a profitable exit.',
         metrics: ['51.7% net margin', '86.5% returning clients', '−59.2% no-shows'],
-        stack: ['Power BI (DAX)', 'Power Query (M)', 'Excel', 'CPI Deflation'],
+        stack: ['Power BI (DAX)', 'Power Query (M)', 'Excel'],
         ctaLabel: 'View case study',
         routeKey: 'projects',
       },
@@ -479,8 +479,8 @@ export const en: Dictionary = {
         title: 'Project 0 — live architecture',
         audienceTag: 'For founders & technical teams',
         summary:
-          'This site itself, engineered as a verifiable benchmark: 0 KB core JavaScript, self-hosted fonts, and § 25 TDDDG opt-in telemetry with PostHog Cloud EU.',
-        metrics: ['0 KB core JS', '100 % self-hosted fonts', 'EU / Frankfurt'],
+          'This site itself, built as a verifiable case study: it loads almost instantly on mobile, uses fonts from its own server, and runs privacy-friendly analytics only after you opt in.',
+        metrics: ['Loads almost instantly', '100 % self-hosted fonts', 'EU / Frankfurt'],
         stack: ['Astro 7', 'Cloudflare Pages', 'PostHog Cloud EU', '§ 25 TDDDG'],
         ctaLabel: 'Inspect live architecture',
         routeKey: 'architecture',
@@ -491,42 +491,42 @@ export const en: Dictionary = {
     processSteps: [
       {
         number: '01',
-        title: 'Discovery & Measurement Plan',
+        title: 'Understand your goals & numbers',
         description:
           'A short call to understand your goals, audience, and current numbers—then a clear measurement plan so success is visible from day one.',
       },
       {
         number: '02',
-        title: 'Fast Iterative Build',
+        title: 'Design & build, mobile-first',
         description:
           'Mobile-first design and build in focused sprints, with regular checkpoints so you see progress and there are no surprises at the end.',
       },
       {
         number: '03',
-        title: 'Launch, QA & 30-Day Review',
+        title: 'Launch, test & review the first 30 days',
         description:
           'Deploy, run quality checks for performance and accessibility, and review the first 30 days of real data together.',
       },
     ],
-    stackHeading: 'Production Stack',
+    stackHeading: 'Tools & Technology',
     stackGroups: [
       {
         category: 'Web & Performance',
-        items: ['Astro 7', 'TypeScript', 'Tailwind CSS v4', 'Cloudflare Edge'],
+        items: ['Astro 7', 'TypeScript', 'Tailwind CSS v4', 'Cloudflare'],
       },
       {
         category: 'Privacy-Friendly Tracking',
-        items: ['PostHog Cloud EU', 'GTM Server-Side', 'Consent Mode v2', '§ 25 TDDDG'],
+        items: ['PostHog Cloud EU', '§ 25 TDDDG'],
       },
       {
         category: 'Data & Business Analytics',
-        items: ['SQL (BigQuery / Postgres)', 'dbt', 'Python', 'Power BI / Looker Studio'],
+        items: ['Power BI', 'Power Query (M)', 'Excel'],
       },
     ],
     architectureTeaserEyebrow: 'PROJECT 0 · OPEN BENCHMARK',
-    architectureTeaserTitle: 'Built like a production data product, not a black box.',
+    architectureTeaserTitle: 'Built to be verifiable — not a black box.',
     architectureTeaserBody:
-      'Every architectural decision on this site—from zero-cookie defaults to WCAG 2.1 AA contrast—is documented and verifiable.',
+      'Every design and engineering choice on this site — from the no-cookie default to accessible contrast — is documented and verifiable.',
     architectureTeaserCta: 'Inspect live architecture',
     closingEyebrow: 'READY TO START?',
     closingHeadline: 'Let’s turn your website and data into a reliable growth engine.',
@@ -538,13 +538,13 @@ export const en: Dictionary = {
   dualRouter: {
     heading: 'How can I help you today?',
     businessCard: {
-      badge: 'WEBSITES & CONVERSION',
+      badge: 'WEBSITES & BOOKINGS',
       title: 'Need a fast website that turns visitors into clients?',
       description:
         'For independent studios, local businesses, and growing companies that want a fast, credible website with a clear offer—built to turn visits into bookings and leads.',
       highlights: [
-        'Conversion-focused design and copy',
-        'Fast, mobile-first performance (Core Web Vitals)',
+        'Built to bring inquiries & bookings',
+        'Fast mobile loading speed',
         'Bilingual websites (EN / DE)',
       ],
       ctaLabel: 'Explore web packages',
@@ -553,10 +553,10 @@ export const en: Dictionary = {
       badge: 'TRACKING & ANALYTICS',
       title: 'Want reliable numbers on what actually drives revenue?',
       description:
-        'Privacy-friendly, EU-hosted tracking and clear Power BI / Looker Studio dashboards that turn traffic and customer data into decisions.',
+        'Privacy-friendly, EU-hosted tracking and clear business dashboards (Power BI / Looker Studio) that turn traffic and customer data into decisions.',
       highlights: [
         'Privacy-friendly, EU-hosted tracking',
-        'Power BI / Looker Studio dashboards',
+        'Clear business dashboards (Power BI / Looker Studio)',
         'Tracking & analytics audits',
       ],
       ctaLabel: 'See analytics services',
@@ -572,13 +572,13 @@ export const en: Dictionary = {
     packages: [
       {
         number: '#1',
-        title: 'Website UX, Speed & Analytics Check',
+        title: 'Website Speed, Usability & Analytics Check',
         price: 'From 590 € net',
         scope:
-          'A fixed-scope audit of one existing website covering UX friction, Core Web Vitals, accessibility, and analytics readiness.',
+          'A fixed-scope audit of one existing website covering mobile loading speed, usability, accessibility, and analytics readiness.',
         deliverables: [
-          'Prioritised UX friction report with screenshots',
-          'Core Web Vitals (LCP, INP, CLS) measurements and fixes',
+          'Prioritised usability report with screenshots',
+          'Mobile loading speed measurements (Core Web Vitals) and prioritized fixes',
           'Accessibility quick-scan (WCAG 2.1 AA) with a fix list',
           'Analytics readiness review (privacy-friendly setup)',
           'A 45-minute walkthrough call',
@@ -589,15 +589,15 @@ export const en: Dictionary = {
       },
       {
         number: '#2',
-        title: 'Conversion Website Design + Analytics',
+        title: 'Website Design + Analytics (Built to Bring Inquiries)',
         price: 'From 1.900 € net',
         scope:
-          'A fast, accessible, editorial-grade website built to convert, with analytics wired in from day one.',
+          'A fast, accessible website designed to bring inquiries and bookings, with analytics set up from day one.',
         deliverables: [
           'Astro/Tailwind design and build (mobile-first)',
           'Clear offer and pricing structure',
           'Privacy-friendly analytics setup (opt-in)',
-          'SEO foundations and structured metadata',
+          'SEO foundations (search visibility) and structured metadata',
           'Deployment to Cloudflare Pages',
         ],
         timeline: 'Typically 2–4 weeks',
@@ -611,7 +611,7 @@ export const en: Dictionary = {
         scope:
           'Turn traffic into decisions with a privacy-friendly measurement setup and a clear business dashboard.',
         deliverables: [
-          'Event and funnel definition',
+          'Clear definition of the actions and steps to measure',
           'EU-hosted, cookieless-first analytics configuration',
           'Business dashboard (traffic, conversions, retention)',
           'Documentation of processors and data location',
@@ -623,14 +623,14 @@ export const en: Dictionary = {
       },
       {
         number: '#4',
-        title: 'Monthly Website Care & Conversion Retainer',
+        title: 'Monthly Website Care & Improvement Retainer',
         price: 'From 290 € net / month',
         scope:
-          'Ongoing care to keep your site fast, secure, and improving—measured against clear conversion goals.',
+          'Ongoing care to keep your site fast, secure, and improving — measured against clear goals for bookings and inquiries.',
         deliverables: [
           'Monthly performance and uptime checks',
-          'Small UI and copy improvements',
-          'Analytics review with actionable notes',
+          'Checking contact forms, booking links, and tracking after updates',
+          'Monthly usability and search improvements',
           'Dependency and security updates',
           'A short monthly summary',
         ],
@@ -677,7 +677,7 @@ export const en: Dictionary = {
         {
           question: 'How fast will my website be?',
           answer:
-            'Speed is a core goal, not an afterthought. I measure Core Web Vitals before and after and target fast, mobile-first performance, with self-hosted fonts and minimal JavaScript.',
+            'Speed is a core goal, not an afterthought. I measure mobile loading speed (Core Web Vitals) before and after and target fast, mobile-first performance, with self-hosted fonts and minimal JavaScript.',
         },
         {
           question: 'Do you work with existing websites?',
@@ -697,20 +697,20 @@ export const en: Dictionary = {
       eyebrow: 'PROJECTS',
       title: 'Real projects, real outcomes',
       subtitle:
-        'A selection of work across conversion web design, privacy-friendly tracking, and business analytics—described honestly, without inflated claims.',
+        'A selection of work across websites built to bring inquiries, privacy-friendly tracking, and clear business dashboards — described honestly, without inflated claims.',
     },
     filterLabels: {
       all: 'All',
-      web_cro: 'Web / CRO',
-      tracking_dsgvo: 'Tracking (privacy)',
-      data_analytics: 'Data & Analytics',
+      web_cro: 'Websites & Booking',
+      tracking_dsgvo: 'Privacy & Tracking',
+      data_analytics: 'Business Data & BI',
     },
     filterGroupLabel: 'Filter case studies by specialty',
     resultCountSingular: '{count} project',
     resultCountPlural: '{count} projects',
     emptyTitle: 'No case study in this specialty yet',
     emptyBody:
-      'This specialty ships with the v1.1 case studies. Meanwhile, inspect the live Project 0 architecture or show all projects.',
+      'This focus area is in the works. Meanwhile, inspect the live Project 0 architecture or show all projects.',
     emptyResetLabel: 'Show all projects',
     viewCaseLabel: 'View case study',
     backToProjectsLabel: 'Back to all projects',
@@ -725,34 +725,34 @@ export const en: Dictionary = {
   architecture: {
     header: {
       eyebrow: 'ARCHITECTURE',
-      title: 'The engineering behind this site',
+      title: 'How this website works — built for speed and privacy',
       subtitle:
-        'This website is its own case study: static-first, accessible, and privacy-friendly by default. Here is how it is built and measured.',
+        'This website is its own open case study: fast, accessible, and privacy-friendly by default. Here is how it is built and measured.',
     },
     metrics: [
-      { value: '0 KB', label: 'Core JavaScript' },
+      { value: '0 KB', label: 'Client-side JavaScript (core pages)' },
       { value: '100 %', label: 'Self-Hosted Fonts' },
       { value: 'EU / Frankfurt', label: 'Analytics Data Location' },
     ],
     decisionsHeading: 'Architectural decisions & stack guardrails',
     sections: [
       {
-        title: 'Static-first performance',
+        title: 'Loads almost instantly on mobile',
         body: 'Built with Astro as a static site and deployed to Cloudflare Pages, so pages ship as pre-rendered HTML with no client-side data fetching and no framework runtime in the core.',
         tags: ['Astro static', 'Cloudflare Pages', '0 KB core JS'],
       },
       {
-        title: 'Self-hosted fonts',
+        title: 'Fonts served from our own server',
         body: 'All fonts are self-hosted and served from the same origin—no requests to third-party font or CDN hosts—keeping privacy intact and load times fast.',
         tags: ['Fontsource', 'No Google Fonts', 'Same-origin'],
       },
       {
-        title: 'Privacy-friendly analytics',
+        title: 'Analytics only after you opt in',
         body: 'Analytics is opt-in and EU-hosted (PostHog Cloud EU, Frankfurt am Main). Nothing loads and no cookies are set until you explicitly accept.',
         tags: ['PostHog Cloud EU', 'Opt-in', '§ 25 TDDDG'],
       },
       {
-        title: 'Accessibility by design',
+        title: 'Accessible to everyone',
         body: 'Semantic landmarks, visible focus states, 44×44 px touch targets, and reduced-motion support are built in—targeting WCAG 2.1 AA, with AAA where a compliant token exists.',
         tags: ['WCAG 2.1 AA', 'BFSG', '44 px targets'],
       },
@@ -794,7 +794,7 @@ export const en: Dictionary = {
       eyebrow: 'DATA LAB',
       heading: 'What could better conversion mean for your revenue?',
       subtitle:
-        'Move the sliders to model your own funnel. This simple estimate shows how a higher inquiry and booking rate changes your monthly inquiries and revenue — no data upload required.',
+        'Move the sliders to model your own website. This simple estimate shows how a higher inquiry and booking rate changes your monthly inquiries and revenue — no data upload required.',
       controls: {
         monthlyVisitorsLabel: 'Monthly qualified visitors',
         monthlyVisitorsUnit: 'visitors / mo',
@@ -838,11 +838,11 @@ export const en: Dictionary = {
       eyebrow: 'ABOUT',
       title: 'Hi, I’m Joaquín Pino Suárez',
       subtitle:
-        'A Berlin-based designer and engineer combining conversion web design with privacy-friendly business analytics.',
+        'A Berlin-based designer and engineer combining websites built to bring inquiries with privacy-friendly business analytics.',
     },
     storyParagraphs: [
       'I’m a Berlin-based freelancer working at the intersection of web design and business analytics. I build fast, accessible websites that turn visitors into bookings and leads—and I make the results measurable.',
-      'My background spans Astro and Tailwind front-end work, Cloudflare edge hosting, TypeScript tooling, and BI reporting. That means the site and the numbers behind it are designed together, not bolted on later.',
+      'My background spans Astro and Tailwind front-end work, Cloudflare hosting, TypeScript tooling, and clear business dashboards — for example building our profit, pricing, and repeat-client tracking from scratch. That means the site and the numbers behind it are designed together, not bolted on later.',
       'I work in plain language, with clear scope and transparent pricing. No agency overhead, no jargon walls, and no fear-based urgency—just a clear plan to help your business grow.',
     ],
     downloadCvLabel: 'Download Tech CV (PDF)',
@@ -861,8 +861,8 @@ export const en: Dictionary = {
     formLabels: {
       intentLabel: 'What do you need?',
       intentOptions: [
-        'Website UX, Speed & Analytics Check',
-        'Conversion Website Design + Analytics',
+        'Website Speed, Usability & Analytics Check',
+        'Website Design + Analytics (Built to Bring Inquiries)',
         'Business Dashboards & Privacy-Friendly Analytics',
         'Advisory, collaboration, or custom inquiry',
       ],
@@ -905,12 +905,12 @@ export const en: Dictionary = {
               keyLabel: 'B',
               title: 'I don’t have a website yet and want to launch properly',
               description:
-                'A solid, conversion-focused foundation instead of a placeholder workaround.',
+                'A solid foundation built to bring inquiries, instead of a placeholder workaround.',
             },
             {
               id: 'broken_analytics',
               keyLabel: 'C',
-              title: 'My analytics are broken, unclear, or not GDPR-ready',
+              title: 'My analytics are broken, unclear, or not privacy-compliant',
               description:
                 'Inconsistent numbers, untrustworthy data, or a setup that isn’t privacy-ready.',
             },
@@ -919,7 +919,7 @@ export const en: Dictionary = {
               keyLabel: 'D',
               title: 'I want a second opinion before investing in redesign or ads',
               description:
-                'An independent read on your website, funnel, or tracking before you spend.',
+                'An independent read on your website, booking flow, or tracking before you spend.',
             },
           ],
         },
@@ -932,17 +932,17 @@ export const en: Dictionary = {
             {
               id: 'web_design',
               keyLabel: 'A',
-              title: 'New conversion-focused website or redesign',
+              title: 'New website or redesign built to bring inquiries',
             },
             {
               id: 'audit',
               keyLabel: 'B',
-              title: 'Website UX, Speed & Analytics Check (from 590 € net)',
+              title: 'Website Speed, Usability & Analytics Check (from 590 € net)',
             },
             {
               id: 'tracking_analytics',
               keyLabel: 'C',
-              title: 'Privacy-friendly tracking & BI dashboards',
+              title: 'Privacy-friendly tracking & clear business dashboards',
             },
             {
               id: 'retainer_advisory',
