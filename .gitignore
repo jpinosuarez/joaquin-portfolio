@@ -17,6 +17,10 @@ pnpm-debug.log*
 .env
 .env.production
 
+# Cloudflare Workers local secrets — never commit these
+.dev.vars
+.dev.vars.*
+
 # macOS-specific files
 .DS_Store
 

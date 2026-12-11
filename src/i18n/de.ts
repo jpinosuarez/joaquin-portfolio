@@ -445,6 +445,163 @@ export const de = {
         'Ich bin einverstanden, dass meine Angaben zur Bearbeitung meiner Anfrage verwendet werden. Vor meiner Zustimmung werden keine Analytics geladen und keine Cookies gesetzt.',
       submitLabel: 'Nachricht senden',
     },
+    wizard: {
+      stepLabel: 'Schritt',
+      ofLabel: 'von',
+      backLabel: 'Zurück',
+      continueLabel: 'Weiter',
+      optionalLabel: 'Optional',
+      keyboardHint: 'Drücke 1–4 zur Auswahl',
+      preselectedBanner:
+        'Aus „Leistungen“ vorausgewählt – klicke auf „Weiter“ oder wähle unten eine andere Option',
+      steps: {
+        problem: {
+          heading: 'Was ist gerade deine größte Herausforderung?',
+          subtitle: 'Wähle, was am besten passt – Details kannst du gleich ergänzen.',
+          options: [
+            {
+              id: 'low_inquiries',
+              keyLabel: 'A',
+              title: 'Meine Website wirkt veraltet oder bringt keine Anfragen',
+              description:
+                'Besucher schauen vorbei, entscheiden sich aber nicht zum Buchen oder Schreiben.',
+            },
+            {
+              id: 'no_website',
+              keyLabel: 'B',
+              title: 'Ich habe noch keine Website und möchte sauber starten',
+              description: 'Ein solides, conversion-fokussiertes Fundament statt einer Notlösung.',
+            },
+            {
+              id: 'broken_analytics',
+              keyLabel: 'C',
+              title: 'Meine Analytics sind kaputt, unklar oder nicht DSGVO-bereit',
+              description:
+                'Widersprüchliche Zahlen, wenig belastbare Daten oder ein Setup, das datenschutztechnisch nicht sauber ist.',
+            },
+            {
+              id: 'second_opinion',
+              keyLabel: 'D',
+              title: 'Ich möchte eine zweite Meinung, bevor ich in Redesign oder Ads investiere',
+              description:
+                'Eine unabhängige Einschätzung zu Website, Funnel oder Tracking, bevor du Geld ausgibst.',
+            },
+          ],
+        },
+        intent: {
+          heading: 'Welche Leistung passt zu deinem Ziel?',
+          subtitle: 'Wähle eine Option – weitere Details kannst du im letzten Schritt ergänzen.',
+          urlLabel: 'Aktuelle Website-URL (optional – hilft mir, vorab zu prüfen)',
+          urlPlaceholder: 'https://deine-website.de',
+          options: [
+            {
+              id: 'web_design',
+              keyLabel: 'A',
+              title: 'Neue conversion-fokussierte Website oder Redesign',
+            },
+            {
+              id: 'audit',
+              keyLabel: 'B',
+              title: 'Website-UX-, Speed- & Analytics-Check (ab 590 € netto)',
+            },
+            {
+              id: 'tracking_analytics',
+              keyLabel: 'C',
+              title: 'Datenschutzfreundliches Tracking & BI-Dashboards',
+            },
+            {
+              id: 'retainer_advisory',
+              keyLabel: 'D',
+              title: 'Laufende Betreuung, Beratung oder individuelle Anfrage',
+            },
+          ],
+        },
+        timeline: {
+          heading: 'Wann möchtest du starten?',
+          subtitle: 'Eine grobe Zeitspanne reicht völlig.',
+          options: [
+            {
+              id: 'asap_2_4w',
+              keyLabel: 'A',
+              title: 'So bald wie möglich (2–4 Wochen)',
+            },
+            {
+              id: '1_3_months',
+              keyLabel: 'B',
+              title: 'Innerhalb von 1–3 Monaten',
+            },
+            {
+              id: 'flexible',
+              keyLabel: 'C',
+              title: 'Flexibel / Ich orientiere mich gerade',
+            },
+          ],
+        },
+        budget: {
+          heading: 'Welches Budget hast du im Sinn?',
+          subtitle: 'Damit kann ich das passende Angebot eingrenzen – ganz unverbindlich.',
+          options: [
+            {
+              id: 'under_1500',
+              keyLabel: 'A',
+              title: '< 1.500 €',
+            },
+            {
+              id: '1500_3500',
+              keyLabel: 'B',
+              title: '1.500 – 3.500 €',
+            },
+            {
+              id: 'over_3500',
+              keyLabel: 'C',
+              title: '3.500 €+',
+            },
+            {
+              id: 'unsure_scope',
+              keyLabel: 'D',
+              title: 'Noch unsicher – lass uns den Umfang gemeinsam festlegen',
+            },
+          ],
+        },
+        contact: {
+          heading: 'Ein letzter Schritt',
+          subheading: 'Damit ich dir persönlich antworten kann – kurz und ohne Umwege.',
+          nameLabel: 'Dein Name',
+          namePlaceholder: 'Dein Name',
+          emailLabel: 'E-Mail-Adresse',
+          emailPlaceholder: 'du@beispiel.de',
+          messageLabel: 'Gibt es noch etwas, das mir bei der Vorbereitung hilft?',
+          messagePlaceholder:
+            'Kurzer Kontext – zum Beispiel Ziele, Referenzen oder aktuelle Tools.',
+          messageCounterLabel: 'Zeichen',
+          privacyConsentLabel:
+            'Ich bin einverstanden, dass meine Angaben zur Bearbeitung meiner Anfrage verwendet werden. Bitte lies die',
+          privacyConsentLinkLabel: 'Datenschutzerklärung',
+          submitLabel: 'Projekt-Briefing senden',
+          submittingLabel: 'Wird gesendet…',
+          turnstilePendingLabel: 'Kurze Sicherheitsprüfung läuft…',
+          validationErrors: {
+            nameRequired: 'Bitte gib deinen Namen ein.',
+            emailInvalid: 'Bitte gib eine gültige E-Mail-Adresse ein.',
+            urlInvalid: 'Diese URL sieht nicht gültig aus – du kannst das Feld auch leer lassen.',
+            consentRequired: 'Bitte stimme dem Datenschutzhinweis zu, um fortzufahren.',
+            submitError: 'Etwas ist schiefgelaufen. Bitte versuch es erneut.',
+          },
+          confirmation: {
+            eyebrow: 'BRIEFING GESENDET',
+            heading: 'Danke – ich melde mich innerhalb eines Werktags bei dir.',
+            body: 'Ich prüfe deine Antworten und deine aktuelle Website und sende dir danach eine Einladung zum fokussierten 20-Minuten-Call mit ersten Erkenntnissen.',
+            summaryHeading: 'Dein Briefing',
+            calCtaLabel: 'Lieber den Call direkt buchen?',
+            calPrivacyNote:
+              'Der Buchungslink öffnet Cal.com extern – es wird nichts geladen, bevor du klickst.',
+            resetLabel: 'Ein weiteres Briefing senden',
+            simulatedNotice:
+              'Vorschaumodus: Es wurde noch nichts übertragen. Die sichere Übertragung über den Cloudflare-Endpunkt folgt im nächsten Schritt.',
+          },
+        },
+      },
+    },
     calCard: {
       heading: 'Lieber direkt buchen?',
       description:
