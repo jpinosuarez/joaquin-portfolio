@@ -7,9 +7,10 @@
  * conditional steps (Step 04 is skipped for fixed-fee intents), needs keyboard
  * shortcuts, focus management and contextual `?intent=` pre-selection from the
  * Services page, and ends in an asynchronous first-party submission with
- * simulated and confirmed states. Everything runs natively in React 19 — zero
- * third-party embeds, zero network requests before the visitor submits, and
- * every visible string comes from the typed `wizard` prop.
+ * simulated and confirmed states. Everything runs natively in React 19 — no
+ * third-party embeds, no third-party requests until the visitor reaches Step 05
+ * (where Cloudflare Turnstile is lazy-loaded for bot protection), and every
+ * visible string comes from the typed `wizard` prop.
  */
 
 import { useCallback, useEffect, useRef, useState } from 'react';
@@ -22,6 +23,7 @@ interface Props {
   privacyHref: string;
   calUrl: string;
   apiEndpoint?: string;
+  turnstileSiteKey?: string;
 }
 
 type StepId = 'problem' | 'intent' | 'timeline' | 'budget' | 'contact' | 'confirmation';
@@ -58,6 +60,58 @@ interface BriefAnswers {
 }
 
 type FieldErrors = Partial<Record<'name' | 'email' | 'url' | 'consent', string>>;
+
+interface TurnstileRenderOptions {
+  sitekey: string;
+  theme: 'light' | 'dark' | 'auto';
+  language?: string;
+  callback?: (token: string) => void;
+  'expired-callback'?: () => void;
+  'error-callback'?: () => void;
+}
+
+interface TurnstileRenderApi {
+  render(container: HTMLElement, options: TurnstileRenderOptions): string;
+  reset(widgetId: string): void;
+  remove(widgetId: string): void;
+}
+
+declare global {
+  interface Window {
+    turnstile?: TurnstileRenderApi;
+  }
+}
+
+const TURNSTILE_SCRIPT_URL =
+  'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+
+let turnstileScriptPromise: Promise<void> | null = null;
+
+/**
+ * Injects the Turnstile script exactly once, lazily. Called only from the Step 05
+ * effect, so no third-party request happens on page load or on Steps 01–04
+ * (§ 25 TDDDG data minimisation).
+ */
+function loadTurnstileScript(): Promise<void> {
+  if (typeof window === 'undefined') return Promise.resolve();
+  if (window.turnstile) return Promise.resolve();
+  if (turnstileScriptPromise) return turnstileScriptPromise;
+
+  turnstileScriptPromise = new Promise<void>((resolve) => {
+    const script = document.createElement('script');
+    script.src = TURNSTILE_SCRIPT_URL;
+    script.async = true;
+    script.defer = true;
+    script.addEventListener('load', () => resolve());
+    script.addEventListener('error', () => {
+      turnstileScriptPromise = null;
+      resolve();
+    });
+    document.head.appendChild(script);
+  });
+
+  return turnstileScriptPromise;
+}
 
 const ORDERED_STEPS: readonly ProgressStep[] = [
   'problem',
@@ -219,6 +273,7 @@ export default function ProjectBriefWizard({
   privacyHref,
   calUrl,
   apiEndpoint = '/api/contact',
+  turnstileSiteKey = '',
 }: Props) {
   const [step, setStep] = useState<StepId>('problem');
   const [answers, setAnswers] = useState<BriefAnswers>(EMPTY_ANSWERS);
@@ -227,6 +282,7 @@ export default function ProjectBriefWizard({
   const [submitting, setSubmitting] = useState(false);
   const [simulated, setSimulated] = useState(false);
   const [submitError, setSubmitError] = useState('');
+  const [turnstileToken, setTurnstileToken] = useState('');
 
   const advanceTimer = useRef<number | null>(null);
   const headingRef = useRef<HTMLHeadingElement | null>(null);
@@ -234,6 +290,9 @@ export default function ProjectBriefWizard({
   const shouldFocusUrl = useRef(false);
   const preselectedIntent = useRef<IntentId | null>(null);
   const skipInitialHeadingFocus = useRef(true);
+  const turnstileContainerRef = useRef<HTMLDivElement | null>(null);
+  const turnstileWidgetId = useRef<string | null>(null);
+  const turnstileEnabled = turnstileSiteKey !== '';
 
   const clearAdvanceTimer = useCallback(() => {
     if (advanceTimer.current !== null) {
@@ -394,6 +453,8 @@ export default function ProjectBriefWizard({
 
   const handleSubmit = useCallback(async () => {
     if (submitting) return;
+    // A configured Turnstile widget must produce a token before we post.
+    if (turnstileEnabled && turnstileToken === '') return;
 
     const errors: FieldErrors = {};
     if (answers.name.trim() === '') {
@@ -434,6 +495,7 @@ export default function ProjectBriefWizard({
       email: answers.email.trim(),
       message: answers.message.trim(),
       privacyConsent: answers.privacyConsent,
+      turnstileToken,
     };
 
     setSubmitting(true);
@@ -471,10 +533,28 @@ export default function ProjectBriefWizard({
     } finally {
       setSubmitting(false);
     }
-  }, [answers, apiEndpoint, locale, submitting, trackStepCompleted, wizard]);
+  }, [
+    answers,
+    apiEndpoint,
+    locale,
+    submitting,
+    trackStepCompleted,
+    turnstileEnabled,
+    turnstileToken,
+    wizard,
+  ]);
+
+  const removeTurnstileWidget = useCallback(() => {
+    if (turnstileWidgetId.current !== null && typeof window !== 'undefined' && window.turnstile) {
+      window.turnstile.remove(turnstileWidgetId.current);
+    }
+    turnstileWidgetId.current = null;
+    setTurnstileToken('');
+  }, []);
 
   const resetWizard = useCallback(() => {
     clearAdvanceTimer();
+    removeTurnstileWidget();
     preselectedIntent.current = null;
     shouldFocusUrl.current = false;
     setAnswers(EMPTY_ANSWERS);
@@ -484,7 +564,7 @@ export default function ProjectBriefWizard({
     setSimulated(false);
     setSubmitting(false);
     setStep('problem');
-  }, [clearAdvanceTimer]);
+  }, [clearAdvanceTimer, removeTurnstileWidget]);
 
   useEffect(() => () => clearAdvanceTimer(), [clearAdvanceTimer]);
 
@@ -557,6 +637,42 @@ export default function ProjectBriefWizard({
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [optionsForStep, selectOption, step]);
+
+  // Lazy Cloudflare Turnstile: the third-party script is injected only when the
+  // visitor reaches Step 05 and a public site key is configured — never on page
+  // load and never on Steps 01–04 (§ 25 TDDDG data minimisation).
+  useEffect(() => {
+    if (step !== 'contact' || !turnstileEnabled) return;
+    let cancelled = false;
+    setTurnstileToken('');
+
+    const initialise = async () => {
+      await loadTurnstileScript();
+      if (cancelled || !window.turnstile || !turnstileContainerRef.current) return;
+      if (turnstileWidgetId.current !== null) return;
+      turnstileWidgetId.current = window.turnstile.render(turnstileContainerRef.current, {
+        sitekey: turnstileSiteKey,
+        theme: 'light',
+        language: locale,
+        callback: (token: string) => setTurnstileToken(token),
+        'expired-callback': () => setTurnstileToken(''),
+        'error-callback': () => setTurnstileToken(''),
+      });
+    };
+
+    void initialise();
+
+    return () => {
+      cancelled = true;
+    };
+  }, [locale, step, turnstileEnabled, turnstileSiteKey]);
+
+  // Drop the widget and its token whenever the visitor leaves Step 05, so no
+  // expired token can ever be submitted from another step.
+  useEffect(() => {
+    if (step === 'contact') return;
+    removeTurnstileWidget();
+  }, [removeTurnstileWidget, step]);
 
   const copy = getStepCopy(wizard, step as ProgressStep);
   const currentStepNumber = ORDERED_STEPS.indexOf(step as ProgressStep) + 1;
@@ -896,6 +1012,20 @@ export default function ProjectBriefWizard({
             ) : null}
           </div>
 
+          {turnstileEnabled ? (
+            <div className="mt-2">
+              <div ref={turnstileContainerRef} className="min-h-16" />
+              {turnstileToken === '' ? (
+                <p
+                  role="status"
+                  className="mt-2 font-mono text-xs tracking-wider text-light-text-secondary"
+                >
+                  {wizard.steps.contact.turnstilePendingLabel}
+                </p>
+              ) : null}
+            </div>
+          ) : null}
+
           {submitError ? (
             <p role="alert" className={ERROR_CLASS}>
               {submitError}
@@ -903,7 +1033,11 @@ export default function ProjectBriefWizard({
           ) : null}
 
           <div className="flex flex-wrap items-center gap-3 pt-1">
-            <button type="submit" disabled={submitting} className={PRIMARY_BUTTON_CLASS}>
+            <button
+              type="submit"
+              disabled={submitting || (turnstileEnabled && turnstileToken === '')}
+              className={PRIMARY_BUTTON_CLASS}
+            >
               {submitting ? wizard.steps.contact.submittingLabel : wizard.steps.contact.submitLabel}
             </button>
           </div>

@@ -17,6 +17,15 @@ const CAL_BOOKING_URL = 'https://cal.com/joaquinpinosuarez/20min';
 
 const datenschutzHref = getLocalizedPath('en', 'datenschutz');
 
+/**
+ * Public Cloudflare Turnstile site key — safe to expose, never the secret.
+ * Empty when unset, which keeps the wizard in clean dry-run mode locally.
+ */
+const turnstileSiteKey =
+  typeof import.meta.env.PUBLIC_TURNSTILE_SITE_KEY === 'string'
+    ? import.meta.env.PUBLIC_TURNSTILE_SITE_KEY
+    : '';
+
 const externalLinkClass =
   'mt-6 inline-flex min-h-[44px] w-full cursor-pointer select-none items-center justify-center gap-2 rounded-md border border-light-text-primary/25 bg-light-card px-5 text-sm font-semibold text-light-text-primary transition-colors duration-200 hover:border-light-cta-bg hover:text-light-cta-bg focus-visible:outline-light-cta-bg md:text-base';
 ---
@@ -45,6 +54,7 @@ const externalLinkClass =
           wizard={t.contact.wizard}
           privacyHref={datenschutzHref}
           calUrl={CAL_BOOKING_URL}
+          turnstileSiteKey={turnstileSiteKey}
         />
         <noscript>
           <div class="mt-6 rounded-2xl border border-light-border bg-light-card p-6 md:p-8">

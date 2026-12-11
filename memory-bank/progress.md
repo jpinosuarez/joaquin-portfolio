@@ -125,9 +125,16 @@
   - `tsconfig.json` — `"jsx": "preserve"` + `"jsxImportSource": "react"` added.
   - `src/pages/contact.astro` + `src/pages/de/kontakt.astro` — static `<form method="post">` replaced by `<ProjectBriefWizard client:visible … />` + `<noscript>` fallback (existing `calCard` copy + `DIRECT_EMAIL`); unused `Button`/`labelClass`/`fieldClass` removed; `lg:col-span-5` side card unchanged.
   - Gate green: `check` **0/0/27 hints (41 files)**, `build` **20** static pages, `lint` clean, `format:check` clean; 3 JS chunks referenced only by the two contact pages (**18** of 20 pages still ship **0** `<script>` tags), `client="visible"` present, zero `client:load`, zero raw hex outside sanctioned files, zero `:innen`.
-- 🔄 **Block 3.1 (Sub-step 3.1C) — Guided external accounts setup (Cal.com, Cloudflare Turnstile, Brevo EU) + `functions/api/contact.ts` serverless endpoint** — **next milestone**
-- ☐ React islands permitted from this phase only (`client:visible` / `client:idle`; `client:load` banned)
-- ☐ Contact form endpoint (Cloudflare Workers + Turnstile) and Brevo (EU) delivery
+- ✅ **Block 3.1 (Sub-step 3.1C) — Cloudflare Turnstile, native `POST /api/contact` Worker (Static Assets) & dual Brevo EU transactional emails** (branch `feat/project-brief-wizard`, 2026-12-10) — **Block 3.1 COMPLETE (3.1A + 3.1B + 3.1C)**
+  - Deployment: `wrangler.jsonc` now defines `main: src/worker.ts` + `assets: { directory: './dist', binding: 'ASSETS' }` (Cloudflare Worker with Static Assets); assets serve without invoking the Worker, `POST /api/contact` reaches `src/worker.ts`, everything else delegates to `env.ASSETS.fetch(request)`.
+  - `src/worker.ts` (new, 561 lines, DOM/Web-Fetch globals only — no `@cloudflare/workers-types`): `Env` secrets guarded (`500 server_misconfigured`), `405 method_not_allowed`, strict payload validation (`400 invalid_payload`), Turnstile `siteverify` **without `remoteip`** (`400 turnstile_failed`), EN/DE human-readable id→label mapping, escaped light-surface owner email with `replyTo` + DSGVO/Turnstile rows, bilingual prospect receipt (verbatim subjects, no images/pixels, Cal.com link, `§ 5 DDG` signature), `200 { ok: true, simulated: false }` / `502 email_delivery_failed`.
+  - `ProjectBriefWizard.tsx`: `turnstileSiteKey` prop, lazy `api.js?render=explicit` injection only on Step 05, `Managed` light widget with `language: locale`, token tracked + reset on expiry/error/step-exit/reset, submit disabled while pending, `turnstileToken` in the POST body, dry-run fallback preserved.
+  - `contact.astro` + `de/kontakt.astro`: `turnstileSiteKey` from `import.meta.env.PUBLIC_TURNSTILE_SITE_KEY` (public key only).
+  - `public/_headers`: CSP extended for Turnstile (`script-src`, `connect-src`, `img-src`, new `frame-src` → `https://challenges.cloudflare.com`); `.gitignore`: `.dev.vars` + `.dev.vars.*`.
+  - Gate green: `check` **0/0/27 hints (42 files)**, `build` **20** static pages, `lint` clean, `format:check` clean; **18** non-contact pages still ship **0** `<script>` tags, **zero** external Turnstile `<script>` in built HTML, island chunk carries `turnstileToken`; `dist/_headers` CSP verified; zero hardcoded secrets; zero `:innen`; hex confined to `global.css` / sanctioned theme-color / SVG assets / documented `src/worker.ts` email palette.
+- 🔄 **Block 3.2 — `ProjectFilter.tsx` island + PostHog Cloud EU opt-in telemetry & § 25 TDDDG consent banner (`ConsentBanner.tsx`)** — **next milestone**
+- ✅ React islands permitted from this phase only (`client:visible` / `client:idle`; `client:load` banned) — `ProjectBriefWizard` is the first island
+- ✅ Contact form endpoint (Cloudflare Worker + Turnstile) and Brevo (EU) dual delivery
 - ☐ Cal.com 2-click facade integration
 - ☐ § 25 TDDDG consent gate + PostHog Cloud EU (Frankfurt) opt-in analytics
 
