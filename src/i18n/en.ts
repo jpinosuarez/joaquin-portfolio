@@ -253,6 +253,12 @@ export interface Dictionary {
   projects: {
     header: { eyebrow: string; title: string; subtitle: string };
     filterLabels: { all: string; web_cro: string; tracking_dsgvo: string; data_analytics: string };
+    filterGroupLabel: string;
+    resultCountSingular: string;
+    resultCountPlural: string;
+    emptyTitle: string;
+    emptyBody: string;
+    emptyResetLabel: string;
     viewCaseLabel: string;
     backToProjectsLabel: string;
     blockHeadings: {
@@ -646,6 +652,13 @@ export const en: Dictionary = {
       tracking_dsgvo: 'Tracking (privacy)',
       data_analytics: 'Data & Analytics',
     },
+    filterGroupLabel: 'Filter case studies by specialty',
+    resultCountSingular: '{count} project',
+    resultCountPlural: '{count} projects',
+    emptyTitle: 'No case study in this specialty yet',
+    emptyBody:
+      'This specialty ships with the v1.1 case studies. Meanwhile, inspect the live Project 0 architecture or show all projects.',
+    emptyResetLabel: 'Show all projects',
     viewCaseLabel: 'View case study',
     backToProjectsLabel: 'Back to all projects',
     blockHeadings: {

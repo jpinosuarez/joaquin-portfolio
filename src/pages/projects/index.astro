@@ -3,7 +3,7 @@ import { getCollection } from 'astro:content';
 import BaseLayout from '@layouts/BaseLayout.astro';
 import Badge from '@components/ui/Badge.astro';
 import Button from '@components/ui/Button.astro';
-import CaseStudyCard from '@components/ui/CaseStudyCard.astro';
+import ProjectFilter, { type ProjectCardItem } from '@components/islands/ProjectFilter';
 import SurfaceSection from '@components/ui/SurfaceSection.astro';
 import { getLocalizedPath } from '@i18n/routes';
 import { useTranslations } from '@i18n/utils';
@@ -14,12 +14,19 @@ const projects = (await getCollection('projects', ({ data }) => data.locale === 
   (a, b) => a.data.order - b.data.order,
 );
 
-const filterLabels = [
-  t.projects.filterLabels.all,
-  t.projects.filterLabels.web_cro,
-  t.projects.filterLabels.tracking_dsgvo,
-  t.projects.filterLabels.data_analytics,
-];
+const projectCards: ProjectCardItem[] = projects.map((entry) => ({
+  slug: entry.data.slug,
+  href: getLocalizedPath('en', 'project_detail', entry.data.slug),
+  category: entry.data.category,
+  categoryLabel: entry.data.categoryLabel,
+  audienceTag: entry.data.audienceTag,
+  title: entry.data.title,
+  summary: entry.data.summary,
+  metrics: entry.data.metrics,
+  stack: entry.data.stack,
+  ctaLabel: t.projects.viewCaseLabel,
+  featured: entry.data.featured,
+}));
 
 const contactHref = getLocalizedPath('en', 'contact');
 const servicesHref = getLocalizedPath('en', 'services');
@@ -47,37 +54,20 @@ const architectureHref = getLocalizedPath('en', 'architecture');
   <SurfaceSection surface="light">
     <h2 class="sr-only">{t.nav.projects}</h2>
 
-    <div class="flex flex-wrap gap-3">
-      {filterLabels.map((label, index) => (
-        <span
-          class:list={[
-            'inline-flex min-h-[44px] items-center rounded-full border bg-light-card px-4 font-mono text-xs tracking-wider uppercase',
-            index === 0
-              ? 'border-light-cta-bg text-light-cta-bg'
-              : 'border-light-border text-light-text-secondary',
-          ]}
-          aria-current={index === 0 ? 'true' : undefined}
-        >
-          {label}
-        </span>
-      ))}
-    </div>
-
-    <div class="mt-8 space-y-8">
-      {projects.map((entry) => (
-        <CaseStudyCard
-          href={getLocalizedPath('en', 'project_detail', entry.data.slug)}
-          categoryLabel={entry.data.categoryLabel}
-          audienceTag={entry.data.audienceTag}
-          title={entry.data.title}
-          summary={entry.data.summary}
-          metrics={entry.data.metrics}
-          stack={entry.data.stack}
-          ctaLabel={t.projects.viewCaseLabel}
-          featured={entry.data.featured}
-        />
-      ))}
-    </div>
+    <ProjectFilter
+      client:visible
+      locale="en"
+      items={projectCards}
+      filterLabels={t.projects.filterLabels}
+      filterGroupLabel={t.projects.filterGroupLabel}
+      resultCountSingular={t.projects.resultCountSingular}
+      resultCountPlural={t.projects.resultCountPlural}
+      emptyTitle={t.projects.emptyTitle}
+      emptyBody={t.projects.emptyBody}
+      emptyResetLabel={t.projects.emptyResetLabel}
+      architectureHref={architectureHref}
+      architectureCtaLabel={t.home.architectureTeaserCta}
+    />
   </SurfaceSection>
 
   <SurfaceSection surface="mint">

@@ -1,6 +1,6 @@
 # Progress
 
-**Last updated:** 2026-12-10
+**Last updated:** 2026-12-11
 **Legend:** ✅ complete · 🔄 in progress · ☐ not started
 
 ---
@@ -132,7 +132,12 @@
   - `contact.astro` + `de/kontakt.astro`: `turnstileSiteKey` from `import.meta.env.PUBLIC_TURNSTILE_SITE_KEY` (public key only).
   - `public/_headers`: CSP extended for Turnstile (`script-src`, `connect-src`, `img-src`, new `frame-src` → `https://challenges.cloudflare.com`); `.gitignore`: `.dev.vars` + `.dev.vars.*`.
   - Gate green: `check` **0/0/27 hints (42 files)**, `build` **20** static pages, `lint` clean, `format:check` clean; **18** non-contact pages still ship **0** `<script>` tags, **zero** external Turnstile `<script>` in built HTML, island chunk carries `turnstileToken`; `dist/_headers` CSP verified; zero hardcoded secrets; zero `:innen`; hex confined to `global.css` / sanctioned theme-color / SVG assets / documented `src/worker.ts` email palette.
-- 🔄 **Block 3.2 — `ProjectFilter.tsx` island + PostHog Cloud EU opt-in telemetry & § 25 TDDDG consent banner (`ConsentBanner.tsx`)** — **next milestone**
+- ✅ **Block 3.2 (Sub-step 3.2A) — Interactive `ProjectFilter.tsx` island (`client:visible`) on `/projects` & `/de/projekte`** (branch `feat/portfolio-filter-and-consent`, 2026-12-11)
+  - `src/components/islands/ProjectFilter.tsx` (new) — exports `ProjectCategory`, `ProjectFilterId`, `ProjectMetric`, `ProjectCardItem`; starts on `all` (SSR/first client render identical), applies a validated `?category=` deep link in a one-shot ref-guarded `useEffect` without telemetry, syncs user changes via `history.replaceState` (param removed for `all`), and dispatches `portfolio:analytics` `case_study_filtered` (`filter_tag`, `locale`) — zero PII, zero network calls; `role="group"` + localized `aria-label` pill bar with `aria-pressed` and `min-h-[44px]`, `aria-live="polite"` `font-mono tabular-nums` count, `CaseStudyCard`-identical cards, and an empty-state card with a Project 0 link plus reset-to-`All`.
+  - `src/i18n/en.ts` + `src/i18n/de.ts` — additive `projects` keys: `filterGroupLabel`, `resultCountSingular`, `resultCountPlural`, `emptyTitle`, `emptyBody`, `emptyResetLabel` (DE professional _Du_, zero `:innen`, `de` still `satisfies Dictionary`).
+  - `src/pages/projects/index.astro` + `src/pages/de/projekte/index.astro` — static pills + static `CaseStudyCard` list replaced by `<ProjectFilter client:visible … />`; `ProjectCardItem[]` built with pre-resolved `getLocalizedPath(locale, 'project_detail', slug)` hrefs; dark header, mint teaser, and closing bands untouched.
+  - Gate green: `check` **0/0/27 hints (43 files)**, `build` **20** static pages, `lint` clean, `format:check` clean; **4 of 20** pages carry `<script>`, the other **16** stay at **0**; `ProjectFilter.*.js` referenced only by the two project pages (contains `portfolio:analytics`, `replaceState`, zero `fetch(`/`XMLHttpRequest`); SSR renders both cards + localized count; zero `client:load`, zero raw hex outside sanctioned files, zero `:innen` in `src/` and `dist/`.
+- 🔄 **Block 3.2 (Sub-step 3.2B) — PostHog Cloud EU opt-in telemetry & § 25 TDDDG consent banner (`ConsentBanner.tsx`)** — **next milestone**
 - ✅ React islands permitted from this phase only (`client:visible` / `client:idle`; `client:load` banned) — `ProjectBriefWizard` is the first island
 - ✅ Contact form endpoint (Cloudflare Worker + Turnstile) and Brevo (EU) dual delivery
 - ☐ Cal.com 2-click facade integration

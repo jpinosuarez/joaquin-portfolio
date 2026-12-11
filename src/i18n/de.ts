@@ -319,6 +319,13 @@ export const de = {
       tracking_dsgvo: 'Tracking (Datenschutz)',
       data_analytics: 'Data & Analytics',
     },
+    filterGroupLabel: 'Fallstudien nach Fachgebiet filtern',
+    resultCountSingular: '{count} Projekt',
+    resultCountPlural: '{count} Projekte',
+    emptyTitle: 'Noch keine Fallstudie in diesem Fachgebiet',
+    emptyBody:
+      'Dieses Fachgebiet folgt mit den v1.1-Fallstudien. Bis dahin kannst du die Live-Architektur von Projekt 0 ansehen oder alle Projekte anzeigen.',
+    emptyResetLabel: 'Alle Projekte anzeigen',
     viewCaseLabel: 'Fallstudie ansehen',
     backToProjectsLabel: 'Zurück zu allen Projekten',
     blockHeadings: {
