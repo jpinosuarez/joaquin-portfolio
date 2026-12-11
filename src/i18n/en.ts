@@ -163,6 +163,56 @@ export interface ContactWizard {
   };
 }
 
+/**
+ * Copy set for the interactive Data Lab conversion & revenue lift simulator
+ * (`DataLabCalculator.tsx`, hydrated with `client:visible` on `/architecture`
+ * and `/de/architektur`).
+ *
+ * `leadsDeltaTemplate`, `monthlyLiftTemplate`, `annualLiftTemplate`, and
+ * `chart.ariaLabelTemplate` carry `{token}` placeholders that the island fills
+ * with locale-formatted numbers, so translators keep control of spacing and
+ * units (for example `{value} € / mo` versus `{value} € / Monat`).
+ */
+export interface DataLabCopy {
+  eyebrow: string;
+  heading: string;
+  subtitle: string;
+  controls: {
+    monthlyVisitorsLabel: string;
+    monthlyVisitorsUnit: string;
+    baselineRateLabel: string;
+    baselineRateUnit: string;
+    targetRateLabel: string;
+    targetRateUnit: string;
+    avgDealValueLabel: string;
+    avgDealValueUnit: string;
+  };
+  presets: {
+    groupLabel: string;
+    localStudio: string;
+    b2bConsultancy: string;
+    ecommerceSaaS: string;
+    resetLabel: string;
+  };
+  outputs: {
+    currentLeadsLabel: string;
+    projectedLeadsLabel: string;
+    leadsUnit: string;
+    leadsDeltaTemplate: string;
+    monthlyLiftLabel: string;
+    monthlyLiftTemplate: string;
+    annualLiftLabel: string;
+    annualLiftTemplate: string;
+  };
+  chart: {
+    ariaLabelTemplate: string;
+    baselineLegend: string;
+    projectedLegend: string;
+    verticalLabel: string;
+  };
+  disclaimer: string;
+}
+
 export interface Dictionary {
   meta: {
     siteName: string;
@@ -280,6 +330,7 @@ export interface Dictionary {
       legalNote: string;
       rows: Array<{ label: string; value: string }>;
     };
+    dataLab: DataLabCopy;
   };
   about: {
     header: { eyebrow: string; title: string; subtitle: string };
@@ -738,6 +789,48 @@ export const en: Dictionary = {
           value: 'Configurable; minimum necessary',
         },
       ],
+    },
+    dataLab: {
+      eyebrow: 'DATA LAB',
+      heading: 'What could better conversion mean for your revenue?',
+      subtitle:
+        'Move the sliders to model your own funnel. This simple estimate shows how a higher inquiry and booking rate changes your monthly inquiries and revenue — no data upload required.',
+      controls: {
+        monthlyVisitorsLabel: 'Monthly qualified visitors',
+        monthlyVisitorsUnit: 'visitors / mo',
+        baselineRateLabel: 'Current inquiry / booking rate',
+        baselineRateUnit: '%',
+        targetRateLabel: 'Target inquiry / booking rate',
+        targetRateUnit: '%',
+        avgDealValueLabel: 'Average client / order value',
+        avgDealValueUnit: ' €',
+      },
+      presets: {
+        groupLabel: 'Try a realistic scenario',
+        localStudio: 'Local Studio / Service',
+        b2bConsultancy: 'B2B Consultancy',
+        ecommerceSaaS: 'E-Commerce / SaaS',
+        resetLabel: 'Reset',
+      },
+      outputs: {
+        currentLeadsLabel: 'Current inquiries',
+        projectedLeadsLabel: 'Projected inquiries',
+        leadsUnit: 'inquiries / mo',
+        leadsDeltaTemplate: '{delta} / mo',
+        monthlyLiftLabel: 'Estimated monthly revenue lift',
+        monthlyLiftTemplate: '{value} € / mo',
+        annualLiftLabel: '12-month impact',
+        annualLiftTemplate: '{value} € / yr',
+      },
+      chart: {
+        ariaLabelTemplate:
+          'Bar chart: {current} current monthly inquiries versus {projected} projected monthly inquiries after optimization.',
+        baselineLegend: 'Current baseline',
+        projectedLegend: 'Projected scenario',
+        verticalLabel: 'Monthly inquiries',
+      },
+      disclaimer:
+        'Illustrative model only — actual results depend on your market, offer, and traffic quality. This is not a guarantee or a forecast.',
     },
   },
   about: {

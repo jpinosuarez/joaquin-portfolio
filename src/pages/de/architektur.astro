@@ -2,6 +2,7 @@
 import BaseLayout from '@layouts/BaseLayout.astro';
 import Badge from '@components/ui/Badge.astro';
 import Button from '@components/ui/Button.astro';
+import DataLabCalculator from '@components/islands/DataLabCalculator';
 import MetricCard from '@components/ui/MetricCard.astro';
 import SurfaceSection from '@components/ui/SurfaceSection.astro';
 import { getLocalizedPath } from '@i18n/routes';
@@ -84,6 +85,16 @@ const projectsHref = getLocalizedPath('de', 'projects');
         {t.architecture.telemetry.legalNote}
       </p>
     </div>
+  </SurfaceSection>
+
+  <SurfaceSection surface="dark">
+    <DataLabCalculator
+      client:visible
+      locale="de"
+      copy={t.architecture.dataLab}
+      ctaHref={contactHref}
+      ctaLabel={t.home.closingPrimaryCta}
+    />
   </SurfaceSection>
 
   <SurfaceSection surface="light">
