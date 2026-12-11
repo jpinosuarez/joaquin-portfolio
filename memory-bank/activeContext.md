@@ -7,14 +7,14 @@
 
 ## 1. Current State
 
-| Field        | Value                                                                                                                                      |
-| ------------ | ------------------------------------------------------------------------------------------------------------------------------------------ |
-| Phase        | **Phase 4 — Quality, Accessibility & SEO**                                                                                                 |
-| Block        | **Block 4.0A — Bilingual Editorial & Anti-Jargon Simplification + two-layer copy standard — COMPLETE** (2026-12-11) · next: **Block 4.0B** |
-| Branch       | `feat/editorial-clarity-audit`                                                                                                             |
-| Base commit  | `96061d5` — `Merge pull request #10 from jpinosuarez/feat/data-lab-calculator`                                                             |
-| Working tree | 3 implementation files (`src/i18n/en.ts`, `src/i18n/de.ts`, `.clinerules/03-i18n-copy-legal.md`) plus memory updates                       |
-| Next block   | **Block 4.0B — Progressive Disclosure Case Study Rewrite (`solana-del-mar.md` & `glow-studio-bi.md`, EN & DE)**                            |
+| Field        | Value                                                                                                                                        |
+| ------------ | -------------------------------------------------------------------------------------------------------------------------------------------- |
+| Phase        | **Phase 4 — Quality, Accessibility & SEO**                                                                                                   |
+| Block        | **Block 4.0 (Sub-steps 4.0A + 4.0B) — Two-Layer Copy Standard, Bilingual Anti-Jargon Pass & Progressive-Disclosure Case Studies — COMPLETE** |
+| Branch       | `feat/editorial-clarity-audit`                                                                                                               |
+| Base commit  | `96061d5` — `Merge pull request #10 from jpinosuarez/feat/data-lab-calculator`                                                               |
+| Working tree | 7 files (`src/i18n/en.ts`, `src/i18n/de.ts`, `.clinerules/03-i18n-copy-legal.md`, the 4 `src/content/projects/**` case studies) plus memory  |
+| Next block   | **Phase 4 — Block 4.1: International SEO & Metadata Verification** (after Block 4.0 merges to `main`)                                        |
 
 > **Phase 1 status:** fully completed — the earlier note that Block 1.4 was still open is superseded. Block 1.4 (Cloudflare Pages deploy pipeline + GATE 1 visual audit) is confirmed complete by the maintainer, and Phase 1 is signed off.
 
@@ -170,6 +170,12 @@
   - Gate green: `check` **0 errors / 0 warnings** (27 hints, 46 files), `build` **20** static pages, `lint` clean, `format:check` clean; `dist/` renders `Loads almost instantly on mobile` on `/` and `Lädt auf dem Smartphone fast sofort` on `/de/`, and the new filter labels on both project indexes.
   - Out of scope (reported, not changed): `src/worker.ts` still carries the pre-pass wizard labels (`broken_analytics: '… not GDPR-ready'`, `tracking_analytics: '… BI dashboards'`) because it was not whitelisted — align it in a dedicated follow-up block.
 
+- **Block 4.0B completed** (2026-12-11, branch `feat/editorial-clarity-audit`) — progressive-disclosure rewrite of all four bilingual case studies:
+  - `src/content/projects/en/solana-del-mar.md` + `de/solana-del-mar.md` — Layer-1 alignment with the v3.0 Home card: `categoryLabel` `Websites & Booking · Bilingual EN/DE` / `Websites & Buchung · Zweisprachig DE/EN`, `title` "Solana del Mar — bilingual website & guided two-studio booking" / "Solana del Mar – zweisprachige Website & geführte Buchung", plain-language `subtitle` / `summary`, `role` → Website Consultant / Website-Berater, and clearer metric labels (`Guided two-studio booking flow`, `Client-side JavaScript (core pages)`, `Bilingual site with structured data`). Sections 1, 2 and 5 lost `conversion site`, `static-first`, `booking router`, `funnel`, `CMS` and `page weight`; Section 3 (five architecture decisions + trade-offs) and Section 4 (verifiable artifacts) are byte-identical, including `BookingRouterModal` / `PortfolioGallery`, `HealthAndBeautyBusiness` JSON-LD and the _keine Rechtsberatung_ framing.
+  - `src/content/projects/en/glow-studio-bi.md` + `de/glow-studio-bi.md` — Layer-1 alignment with the Home card: `categoryLabel` `Business Data & BI` / `Geschäftsdaten & BI`, `title` "Glow Studio — profitability, repeat-client & pricing system" / "Glow Studio – System für Rentabilität, Stammkunden & Preise", plain-language `subtitle` / `summary` (14,475 appointments → profit, repeat-client, pricing and payout dashboards; 59.2% / 86.5% outcomes), `role` → Business Analytics Lead / Business-Analytics-Lead, `metrics[0].detail` "inflation-adjusted" / "inflationsbereinigt". Sections 1, 2 and 5 now run jargon-free (no `CPI`, `RFM`, `ETL`, `star schema`, `DAX`, `unit economics`, `Pareto`, `KPI`, `working-capital`); Section 2 keeps `Index 100 → 1,158`, `7.0%` rent, `85.4%` payroll and the `92.6% / 6.7% / <1%` service mix. Both glow files gained the approachable Section 3 bridge sentence and keep every Section 3/4 detail (9-table star schema, 7-query / 90+ step Power Query (M), 17-step CPI/IPC join, RFM 25.1 / 56.6 / 18.3, walk-in 9.4%, 322 → 6 service families, disconnected What-If 42.2 / 57.8, `BigQuery + dbt` only as v1.1 roadmap). Section 5 now spells out "inflation-adjusted profit-and-loss statement" / `inflationsbereinigte Gewinn- und Verlustrechnung (GuV)`.
+  - Invariants proven: frontmatter contract unchanged and build-validated (`locale/slug/translationSlug/order/featured/category/repoUrl/stack` + every numeric metric value incl. `−59.2 %` U+2212), exactly **5** `##` headings per file, both static SVG embeds byte-identical in EN and DE, zero `:innen` in `src/` and `dist/`, zero raw hex in the Markdown files, and zero PII (no names, nicknames, or raw peso amounts).
+  - Gate green: `check` **0 errors / 0 warnings** (27 hints, 46 files), `build` **20** static pages, `lint` clean, `format:check` clean; `dist/` renders the new titles on all four detail routes, both diagrams appear once per glow detail page in both locales, and the new `categoryLabel` badges render on every case-study header.
+
 ## 3. What Exists in the Repository Right Now
 
 - Full 0 KB JS global shell + typed bilingual i18n + design-system primitives are in place.
@@ -194,11 +200,11 @@
 
 ## 4. Immediate Next Step
 
-**Block 4.0B — Progressive Disclosure Case Study Rewrite (`solana-del-mar.md` & `glow-studio-bi.md`, EN & DE)**
+**Phase 4 — Block 4.1: International SEO & Metadata Verification (after Block 4.0 merges to `main`)**
 
-1. Block 4.0A is complete on `feat/editorial-clarity-audit` and the full gate is green (46 files, 20 pages, `lint` + `format:check` clean).
-2. Block 4.0B (next): restructure both bilingual case studies into the progressive-disclosure standard — Layer-1 executive summary and outcome framing first, with the technical depth (schema, DAX, semantics, trade-offs) pushed into blocks 3–4, in professional _Du_ and using the Layer-1 vocabulary codified in 4.0A.
-3. Parked non-code items stay in Phase 5: the 2.4C PDF deliverables (`public/downloads/joaquin-pino-suarez-tech-cv.pdf`, `joaquin-pino-suarez-3-min-portfolio.pdf`), the Impressum `addressValue` / `taxVatId` legal data, the Cal.com 2-click facade, and the `src/worker.ts` label alignment.
+1. Block 4.0 (4.0A + 4.0B) is complete on `feat/editorial-clarity-audit`; the full gate is green (46 files, 20 pages, `lint` + `format:check` clean) and `dist/` renders the new bilingual copy end to end.
+2. Block 4.1 (next): verify international SEO and metadata — canonical + reciprocal `hreflang` (`en` / `de-DE` / `x-default`), per-locale `<title>` / meta description, Open Graph + Twitter cards with the locale-correct `og-en.png` / `og-de.png`, sitemap ↔ `routes.ts` consistency, and structured-data validity on every route.
+3. Parked non-code items stay in Phase 5: the 2.4C PDF deliverables (`public/downloads/joaquin-pino-suarez-tech-cv.pdf`, `joaquin-pino-suarez-3-min-portfolio.pdf`), the Impressum `addressValue` / `taxVatId` legal data, the Cal.com 2-click facade, and the `src/worker.ts` label alignment with the 4.0A dictionary labels.
 
 ## 5. Open Items / Watchlist
 

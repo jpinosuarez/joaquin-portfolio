@@ -5,23 +5,23 @@ translationSlug: 'solana-del-mar'
 order: 1
 featured: true
 category: 'web-cro'
-categoryLabel: 'Web & CRO · Zweisprachig DE/EN'
+categoryLabel: 'Websites & Buchung · Zweisprachig DE/EN'
 audienceTag: 'Für Solo-Gründer & lokale Unternehmen'
-title: 'Solana del Mar — Conversion-Website & Buchungs-Router'
-subtitle: 'Eine zweisprachige, static-first aufgebaute Conversion-Website mit Anti-Abbruch-Buchungs-Router für eine Berliner Nagelstylistin mit zwei Studios.'
-role: 'Freiberuflicher Webentwickler & Conversion-Berater'
+title: 'Solana del Mar – zweisprachige Website & geführte Buchung'
+subtitle: 'Eine schnelle, zweisprachige Website mit geführter Buchung für zwei Standorte – für eine Berliner Nagelstylistin, mit einem klaren Weg zur Buchung in beiden Studios.'
+role: 'Freiberuflicher Webentwickler & Website-Berater'
 clientContext: 'Eine Berliner Nagelstylistin mit zwei Studios in Charlottenburg und Prenzlauer Berg, gemischter Lauf- und Terminkundschaft und ohne eigenes Technikteam.'
 timeline: '4 Wochen (Architektur, Design & Staging)'
-summary: 'Eine schnelle, zweisprachige Astro-Website, die die Standort-Unklarheit aus dem Buchungsweg entfernt und einer Solo-Gründerin einen wartungsarmen Webauftritt gibt, den sie wirklich pflegen kann.'
+summary: 'Eine schnelle, zweisprachige Website, die Kunden sicher zum richtigen Studio führt – zwei Standorte, ein klarer Weg zur Buchung – und einer Solo-Gründerin einen wartungsarmen Auftritt gibt, den sie wirklich pflegen kann.'
 metrics:
   - value: '2 Standorte'
-    label: 'Ein Buchungs-Router'
+    label: 'Geführte Buchung für zwei Standorte'
     detail: 'Charlottenburg & Prenzlauer Berg'
   - value: '0 KB'
-    label: 'Core-JavaScript'
-    detail: 'selektive Islands nur bei Bedarf'
+    label: 'Client-JavaScript (Kernseiten)'
+    detail: 'nur Buchungs- und Galerie-Module laden dort, wo sie genutzt werden'
   - value: 'DE / EN'
-    label: 'Reziprokes i18n & JSON-LD'
+    label: 'Zweisprachige Website mit strukturierten Daten'
     detail: 'lokale Schriften · § 5 DDG-konform'
 stack:
   - 'Astro'
@@ -36,15 +36,15 @@ repoUrl: 'https://github.com/jpinosuarez/solanadelmar-web'
 
 Solana del Mar ist ein Berliner Nagelstudio, das eine Solo-Gründerin an zwei Standorten führt: Charlottenburg und Prenzlauer Berg. Vor diesem Relaunch bestand der Webauftritt aus einer Link-in-Bio-Seite — ein einziger generischer Link, keine transparenten Preise und ein Buchungsziel, das nie gefragt hat, welches der beiden Studios gemeint ist. Für einen kleinen Betrieb war diese Unklarheit teuer: Kundinnen buchten den falschen Standort, die Gründerin verbrachte Stunden mit dem Umbuchen von Hand, und es war nicht erkennbar, an welcher Stelle aus Interesse tatsächlich ein bestätigter Termin wurde.
 
-Der Relaunch ist eine zweisprachige Conversion-Website auf einem statischen Astro-Kern. Jede Inhaltsseite ist vorgerendertes HTML; clientseitiges JavaScript beschränkt sich auf zwei kleine React-Inseln im Repository der Kundin — `BookingRouterModal` und `PortfolioGallery`. Das Projekt ist zu rund 90 Prozent fertiggestellt und für den Produktiv-Launch vorbereitet; ausstehend ist der Austausch der Platzhalter-Fotografie gegen die echten Arbeiten des Studios. Was bleibt, ist operativ und nicht architektonisch: Fotos ersetzen, deployen, fertig.
+Der Relaunch ist eine schnelle, zweisprachige Website. Jede Seite wird als fertige Seite direkt vom Server ausgeliefert und öffnet so auch auf dem Handy schnell; die einzigen interaktiven Elemente sind zwei kleine Module – ein geführter Buchungsdialog und eine Portfolio-Galerie –, die nur dort laden, wo sie genutzt werden. Das Projekt ist zu rund 90 Prozent fertiggestellt und für den Produktiv-Launch vorbereitet. Was bleibt, ist operativ und nicht technisch: Fotos ersetzen, deployen, fertig.
 
 ## 2. Ausgangslage & Zielsetzung
 
 Das Studio bedient zwei Gruppen mit unterschiedlichem Verhalten. Lokale Kundinnen entdecken das Studio meist über Instagram, landen auf dem Handy und buchen, wenn die nächsten zwei Schritte offensichtlich sind. Internationale und englischsprachige Kundinnen brauchen genau dieselbe Klarheit auf Englisch. Beide Gruppen treffen auf dieselbe Hürde: zwei Studios, eine Marke und ein Buchungsweg, der die Standorte nicht trennt.
 
-Für eine Solo-Unternehmerin stehen Zeit und Ruf auf dem Spiel. Eine verlorene oder falsch geleitete Buchung ist keine abstrakte Conversion-Kennzahl, sondern eine Stunde, die nicht bezahlt wird, und eine Kundin, die bereits im falschen Stadtteil steht. Der erste Eindruck entsteht im Handy-Browser in wenigen Sekunden, oft über eine mobile Verbindung — Seitengewicht und Klarheit zählen also mehr als visueller Aufwand. Gleichzeitig will die Gründerin kein CMS pflegen, hat kein eigenes Technikteam und kein Budget für einen monatlichen Website-Retainer. Der Aufbau musste deshalb etwas sein, das sie monatelang in Ruhe lassen kann, das sie über einen dokumentierten Rebuild-Ablauf aktualisiert und das trotzdem bewusst wirkt, sobald eine neue Leistung oder ein neuer Preis dazukommt.
+Für eine Solo-Unternehmerin stehen Zeit und Ruf auf dem Spiel. Eine verlorene oder falsch geleitete Buchung ist keine abstrakte Kennzahl, sondern eine Stunde, die nicht bezahlt wird, und eine Kundin, die bereits im falschen Stadtteil steht. Der erste Eindruck entsteht im Handy-Browser in wenigen Sekunden, oft über eine mobile Verbindung – wie schnell die Seite lädt und wie klar sie ist, zählt also mehr als visueller Aufwand. Gleichzeitig will die Gründerin keine Content-Management-Software pflegen, hat kein eigenes Technikteam und kein Budget für einen monatlichen Website-Retainer. Der Aufbau musste deshalb etwas sein, das sie monatelang in Ruhe lassen kann, das sie über einen dokumentierten Rebuild-Ablauf aktualisiert und das trotzdem bewusst wirkt, sobald eine neue Leistung oder ein neuer Preis dazukommt.
 
-Daraus ergab sich der Auftrag: ein vierwöchiger Build, laufende Kosten nahe null, zwei unverwechselbare Standorte und ein zweisprachiger Auftritt, den sowohl Suchmaschinen als auch Erstbesucherinnen sauber einordnen können.
+Daraus ergab sich der Auftrag: ein vierwöchiger Build, laufende Kosten nahe null, zwei unverwechselbare Standorte und ein zweisprachiger Auftritt, den Erstbesucherinnen und Suchmaschinen auf den ersten Blick verstehen.
 
 ## 3. Architektur-Entscheidungen & Trade-offs
 
@@ -80,9 +80,9 @@ Die Arbeit lässt sich prüfen, statt sie zu glauben:
 
 ## 5. Ergebnis & Nächste Schritte
 
-Für eine Solo-Gründerin leistet die Architektur zwei nützliche Dinge. Erstens entfernt sie die teuerste Unklarheit im Funnel: Eine Besucherin beantwortet die Frage „welches Studio?" jetzt einmal, ausdrücklich, und landet im richtigen Buchungsablauf, statt den Fehler erst vor Ort zu bemerken. Zweitens entfällt die Wartungslast, an der kleine Unternehmenswebsites sonst scheitern — es gibt kein CMS zu pflegen, kein Plugin zu patchen und keine monatliche Plattformgebühr. Der Weg von Instagram zum richtigen Buchungsziel dauert zwei Taps, und dank der zweisprachigen Struktur sind englischsprachige Kundinnen kein nachträglicher Anhang.
+Für eine Solo-Gründerin leistet die Architektur zwei nützliche Dinge. Erstens entfernt sie die teuerste Art von Unklarheit, die eine Buchungsseite schaffen kann: Eine Besucherin beantwortet die Frage „welches Studio?" jetzt einmal, ausdrücklich, und landet im richtigen Buchungsablauf, statt den Fehler erst vor Ort zu bemerken. Zweitens entfällt die Wartungslast, an der kleine Unternehmenswebsites sonst scheitern — es gibt keine Content-Management-Software zu pflegen, kein Plugin zu patchen und keine monatliche Plattformgebühr. Der Weg von Instagram zum richtigen Buchungsziel dauert zwei Taps, und dank der zweisprachigen Struktur sind englischsprachige Kundinnen kein nachträglicher Anhang.
 
-In dieser Fallstudie steht bewusst keine Vorher-nachher-Conversion-Zahl. Die Website geht ohne Cookies, ohne Analytics und ohne Drittanbieter-Anfragen vor der Zustimmung live — es gibt also nichts zu messen, solange die Inhaberin nicht selbst in die Messung einwilligt. Was heute existiert, ist eine Grundlage, auf der diese Messung ethisch ergänzt werden kann, ohne Geschwindigkeit und Datenschutz zu verspielen, die die Website erst funktionsfähig machen.
+In dieser Fallstudie steht bewusst keine Vorher-nachher-Buchungszahl. Die Website geht ohne Cookies, ohne Analytics und ohne Drittanbieter-Anfragen vor der Zustimmung live — es gibt also nichts zu messen, solange die Inhaberin nicht selbst in die Messung einwilligt. Was heute existiert, ist eine Grundlage, auf der diese Messung ethisch ergänzt werden kann, ohne Geschwindigkeit und Datenschutz zu verspielen, die die Website erst funktionsfähig machen.
 
 Die nächsten Schritte, in dieser Reihenfolge:
 
