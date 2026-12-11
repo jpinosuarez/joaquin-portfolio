@@ -319,6 +319,13 @@ export const de = {
       tracking_dsgvo: 'Tracking (Datenschutz)',
       data_analytics: 'Data & Analytics',
     },
+    filterGroupLabel: 'Fallstudien nach Fachgebiet filtern',
+    resultCountSingular: '{count} Projekt',
+    resultCountPlural: '{count} Projekte',
+    emptyTitle: 'Noch keine Fallstudie in diesem Fachgebiet',
+    emptyBody:
+      'Dieses Fachgebiet folgt mit den v1.1-Fallstudien. Bis dahin kannst du die Live-Architektur von Projekt 0 ansehen oder alle Projekte anzeigen.',
+    emptyResetLabel: 'Alle Projekte anzeigen',
     viewCaseLabel: 'Fallstudie ansehen',
     backToProjectsLabel: 'Zurück zu allen Projekten',
     blockHeadings: {
@@ -615,6 +622,8 @@ export const de = {
       'Diese Website nutzt datenschutzfreundliche Analytics (PostHog Cloud EU, Frankfurt am Main). Wir speichern keine IP-Adressen und setzen standardmäßig 0 Cookies – Analytics läuft nur, wenn du zustimmst.',
     acceptLabel: 'Analytics akzeptieren',
     declineLabel: 'Ablehnen',
+    privacyLinkLabel: 'Datenschutzerklärung',
+    ariaLabel: 'Datenschutz- und Analyse-Einstellungen',
   },
   legal: {
     impressumTitle: 'Impressum',
