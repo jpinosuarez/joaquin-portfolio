@@ -15,12 +15,10 @@ const contactHref = getLocalizedPath('de', 'contact');
 const projectsHref = getLocalizedPath('de', 'projects');
 
 /**
- * Download targets are forward-declared together with the visual assets pack.
- * The PDF files land in `public/downloads/` before launch; the visible labels
- * already come from the dictionary, so only the files are pending.
+ * PDF download links (t.about.downloadCvLabel / t.about.downloadPortfolioLabel)
+ * will be re-enabled in Phase 5 Block 5.3 once public/downloads/*.pdf exist.
+ * The visible labels stay in the dictionaries.
  */
-const CV_DOWNLOAD_PATH = '/downloads/joaquin-pino-suarez-tech-cv.pdf';
-const PORTFOLIO_DOWNLOAD_PATH = '/downloads/joaquin-pino-suarez-3-min-portfolio.pdf';
 
 /**
  * Three narrative stops for the editorial timeline. The dictionary provides the
@@ -32,9 +30,6 @@ const experienceStops: string[] = [
   t.about.storyParagraphs[1],
   t.about.storyParagraphs[2],
 ];
-
-const downloadLinkClass =
-  'inline-flex min-h-[44px] cursor-pointer select-none items-center justify-center gap-2 rounded-md border border-light-text-primary/25 bg-light-card px-5 text-sm font-semibold text-light-text-primary transition-colors duration-200 hover:border-light-cta-bg hover:text-light-cta-bg focus-visible:outline-light-cta-bg md:text-base';
 ---
 
 <BaseLayout
@@ -86,14 +81,7 @@ const downloadLinkClass =
               {t.hero.trustSignals[2]}
             </p>
           </div>
-          <div class="mt-6 flex flex-col gap-3 border-t border-light-border pt-6">
-            <a href={CV_DOWNLOAD_PATH} download class={downloadLinkClass}>
-              {t.about.downloadCvLabel}
-            </a>
-            <a href={PORTFOLIO_DOWNLOAD_PATH} download class={downloadLinkClass}>
-              {t.about.downloadPortfolioLabel}
-            </a>
-          </div>
+          {/* PDF download links (t.about.downloadCvLabel / t.about.downloadPortfolioLabel) will be re-enabled in Phase 5 Block 5.3 once public/downloads/*.pdf exist. */}
         </div>
       </aside>
     </div>

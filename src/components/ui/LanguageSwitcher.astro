@@ -15,12 +15,12 @@ const enHref = getLocalizedPath('en', routeKey, slug);
 const deHref = getLocalizedPath('de', routeKey, slug);
 
 const linkBase =
-  'inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-md px-2 text-sm font-semibold transition-colors duration-200';
+  'inline-flex min-h-[48px] min-w-[48px] items-center justify-center rounded-md px-2 text-sm font-semibold transition-colors duration-200';
 const activeClass = 'text-dark-cta-bg';
 const inactiveClass = 'text-dark-text-secondary hover:text-dark-text-primary';
 ---
 
-<nav aria-label={t.nav.languageLabel} class="flex items-center gap-1">
+<nav aria-label={t.nav.languageLabel} class="flex items-center gap-2">
   <a
     href={enHref}
     aria-current={locale === 'en' ? 'page' : undefined}
