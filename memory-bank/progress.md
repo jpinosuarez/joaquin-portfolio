@@ -172,10 +172,15 @@
   - `astro.config.mjs`: `sitemap({ i18n, serialize })` now attaches reciprocal `en` / `de-DE` / `x-default` alternates to all 20 URLs (8 static pairs + dynamic `/projects/{slug}` ↔ `/de/projekte/{slug}`), always returning the item so none is dropped.
   - `src/layouts/BaseLayout.astro`: added `og:site_name` (`t.meta.siteName`) and `og:locale:alternate` (`de_DE` / `en_US`); `ConsentBanner` `client:idle`, theme-color, icons/manifest, and legal copy untouched. `public/robots.txt` verified unchanged.
   - Gate green: `check` 0 errors (Zod deprecation hints only), `build` 20 pages, `lint` clean, `format:check` clean; `dist/sitemap-0.xml` = 20 `<url>` + 60 `xhtml:link` (no double slashes); every page ships trailing-slash canonical + reciprocal `hreflang` + `og:site_name` + `og:locale` + `og:locale:alternate`.
-- ☐ **Block 4.2 — Structured Data Schema JSON-LD** — immediate next step
-- ☐ WCAG 2.1 AA/AAA audit against the `.clinerules/02` prohibition table
-- ☐ Core Web Vitals and Lighthouse targets (performance/SEO ≥ 95, accessibility ≥ 95)
-- ☐ Metadata, Open Graph, structured data, sitemap + reciprocal `hreflang` validation
+- ✅ **Block 4.2 — Typed Structured Data Schema JSON-LD (`src/lib/schema-graph.ts` + `BaseLayout.astro`)** (branch `feat/schema-json-ld`, 2026-12-12)
+  - `src/lib/schema-graph.ts` (new, pure TS, zero DOM/browser access, alias-only imports, zero `any`/`@ts-ignore`): exports the `SchemaNode` union, `SchemaGraphParams` (`siteUrl`, `locale`, `routeKey`, `title`, `slug?`, `canonicalUrl`, `t`), `SchemaGraph`, and `buildSchemaGraph(params)` → `{ '@context': 'https://schema.org', '@graph': SchemaNode[] }`; module constants `SAME_AS` (owner-confirmed GitHub + LinkedIn), `JOB_TITLES` (EN/DE), `AREA_SERVED` (Berlin base, DACH + EU), `KNOWS_LANGUAGE`, `IN_LANGUAGE`, `AVAILABLE_LANGUAGE`, `BERLIN_ADDRESS`, and dictionary-sourced `ROUTE_CRUMB_LABELS`.
+  - Nodes: `Person` (`{base}/#person`), `WebSite` (`{base}/#website`), `ProfessionalService` (`{base}/#service`) on every route; `BreadcrumbList` (`{canonical}#breadcrumb`) on the 18 non-home routes (2 items top-level, 3 on `project_detail`); `FAQPage` (`{canonical}#faq`) only on the 2 Services pages with all 4 `t.services.faq.items`.
+  - `src/layouts/BaseLayout.astro`: `buildSchemaGraph` computed in frontmatter and injected as `<script type="application/ld+json" set:html={JSON.stringify(schemaGraph).replace(/</g, '\\u003c')} />` after the Twitter Card tags; `ConsentBanner` (`client:idle`), `hreflang`, canonical, OG/Twitter, theme-color, and legal copy untouched.
+  - Gate green: `check` **0 errors / 0 warnings** (27 hints), `build` **20** pages, `lint` clean, `format:check` clean; Node validator parsed all 20 JSON-LD blocks (Person/WebSite/ProfessionalService + both `sameAs` URLs), 18 `#breadcrumb` blocks (all crumb URLs present in `sitemap-0.xml`), 2 `#faq` blocks with 4 questions each; zero `client:load`, zero raw hex outside the sanctioned theme-color, zero `:innen`, zero `any`/`@ts-ignore`/TODO.
+- ☐ **Block 4.3 — WCAG 2.1 AA / BFSG & Lighthouse Audit** — immediate next step
+  - ☐ WCAG 2.1 AA/AAA audit against the `.clinerules/02` prohibition table
+  - ☐ Core Web Vitals and Lighthouse targets (performance/SEO ≥ 95, accessibility ≥ 95)
+- ✅ Metadata, Open Graph, structured data, sitemap + reciprocal `hreflang` validation (Blocks 4.1 + 4.2)
 - ☐ 0 KB JS core budget verification
 
 ## Phase 5 — Launch & Handover

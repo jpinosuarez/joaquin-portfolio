@@ -7,14 +7,14 @@
 
 ## 1. Current State
 
-| Field        | Value                                                                                                                    |
-| ------------ | ------------------------------------------------------------------------------------------------------------------------ |
-| Phase        | **Phase 4 — Quality, Accessibility & SEO**                                                                               |
-| Block        | **Block 4.1 — International SEO, Reciprocal `hreflang`, Canonicals, Bilingual Sitemap & Open Graph Metadata — COMPLETE** |
-| Branch       | `feat/seo-metadata`                                                                                                      |
-| Base commit  | `96061d5` — `Merge pull request #10 from jpinosuarez/feat/data-lab-calculator`                                           |
-| Working tree | 3 files (`astro.config.mjs`, `src/i18n/routes.ts`, `src/layouts/BaseLayout.astro`) plus memory                           |
-| Next block   | **Phase 4 — Block 4.2: Structured Data Schema JSON-LD**                                                                  |
+| Field        | Value                                                                                                            |
+| ------------ | ---------------------------------------------------------------------------------------------------------------- |
+| Phase        | **Phase 4 — Quality, Accessibility & SEO**                                                                       |
+| Block        | **Block 4.2 — Typed Structured Data Schema JSON-LD (`src/lib/schema-graph.ts` + `BaseLayout.astro`) — COMPLETE** |
+| Branch       | `feat/schema-json-ld`                                                                                            |
+| Base commit  | `96061d5` — `Merge pull request #10 from jpinosuarez/feat/data-lab-calculator`                                   |
+| Working tree | 2 files (`src/lib/schema-graph.ts`, `src/layouts/BaseLayout.astro`) plus memory                                  |
+| Next block   | **Phase 4 — Block 4.3: WCAG 2.1 AA / BFSG & Lighthouse Audit**                                                   |
 
 > **Phase 1 status:** fully completed — the earlier note that Block 1.4 was still open is superseded. Block 1.4 (Cloudflare Pages deploy pipeline + GATE 1 visual audit) is confirmed complete by the maintainer, and Phase 1 is signed off.
 
@@ -184,6 +184,11 @@
   - `translationSlug` symmetry verified: `slug === translationSlug` in all four case-study entries (`solana-del-mar`, `glow-studio-bi`), so `/projects/[slug]` ↔ `/de/projekte/[slug]` canonical and alternate pairs resolve exactly.
   - Gate green: `check` **0 errors / 0 warnings** (pre-existing Zod `z` deprecation hints only), `build` **20** static pages, `lint` clean, `format:check` clean; `dist/sitemap-0.xml` has **20** `<url>` entries and **60** `xhtml:link` alternates (3 per URL: `en`, `de-DE`, `x-default`) with zero double slashes; every built page emits a trailing-slash self-canonical + reciprocal `hreflang`, `og:site_name` (`Joaquín Pino Suárez`), `og:locale` (`en_US` / `de_DE`), and `og:locale:alternate` (the opposite locale); `ConsentBanner` `client:idle`, theme-color, `robots.txt`, and legal copy remain byte-identical.
 
+- **Block 4.2 completed** (2026-12-12, branch `feat/schema-json-ld`) — typed Schema.org JSON-LD `@graph` across all 20 bilingual routes:
+  - `src/lib/schema-graph.ts` (new, pure TS — zero DOM/browser access, alias-only imports, zero `any`/`@ts-ignore`) — exports the `SchemaNode` union (`PersonNode`, `WebSiteNode`, `ProfessionalServiceNode`, `BreadcrumbListNode`, `FaqPageNode` plus `PostalAddress`/`ListItem`/`Question`/`Answer` sub-nodes), `SchemaGraphParams` (`siteUrl`, `locale`, `routeKey`, `title`, `slug?`, `canonicalUrl`, `t`), `SchemaGraph`, and `buildSchemaGraph(params)` → `{ '@context': 'https://schema.org', '@graph': SchemaNode[] }`. Module constants: `SAME_AS` (`https://github.com/jpinosuarez`, `https://www.linkedin.com/in/pinosuarezjoaquin/` — owner-confirmed during Block 4.2 planning), `JOB_TITLES` (EN `Web Design & Business Analytics Consultant` / DE `Berater für Webdesign & Business Analytics`), `AREA_SERVED` (`Berlin, Germany, Austria, Switzerland, European Union`), `KNOWS_LANGUAGE` (`en, de, es`), `IN_LANGUAGE` (`en, de-DE`), `AVAILABLE_LANGUAGE` (`English, German, Spanish`), `BERLIN_ADDRESS` (`addressLocality: 'Berlin'`, `addressCountry: 'DE'` — deliberately not the placeholder `legal.impressum.addressValue`), and `ROUTE_CRUMB_LABELS` (localized `t.nav.*` / `t.footer.impressum|privacy` labels). `Person`/`WebSite`/`ProfessionalService` are anchored at `{base}/#person`, `{base}/#website`, `{base}/#service`; `BreadcrumbList` at `{canonicalUrl}#breadcrumb` on every non-home route (2 items for the 7 top-level routes; 3 for `project_detail` → Home → `t.nav.projects` → case-study `title`); `FAQPage` at `{canonicalUrl}#faq` only on `services`, with `mainEntity` mapped directly from `t.services.faq.items`. Every `item`/`url` comes from `getAlternateLinks(...).canonical`, so the graph uses the same locale-aware trailing-slash canonicals as `sitemap-0.xml`.
+  - `src/layouts/BaseLayout.astro` — imports `buildSchemaGraph` from `@lib/schema-graph`, computes `schemaGraph` from `siteUrl` / `locale` / `routeKey` / `title` / `slug` / `alternates.canonical` / `t`, and injects `<script type="application/ld+json" set:html={JSON.stringify(schemaGraph).replace(/</g, '\\u003c')} />` immediately after the Twitter Card tags. Non-executable structured data: not bundled, no new `.js`, no `<script src>`; `ConsentBanner` (`client:idle`), `hreflang`, canonical, Open Graph/Twitter tags, theme-color/CSP, and legal copy byte-identical.
+  - Gate green: `check` **0 errors / 0 warnings** (27 hints), `build` **20** static pages, `lint` clean, `format:check` clean; a Node validator parsed the emitted JSON-LD on all 20 pages — every page carries `Person` + `WebSite` + `ProfessionalService` with both `sameAs` URLs, **18** non-home pages carry `#breadcrumb` (2 items on top-level routes, 3 on the four detail pages, every `item` URL present in `dist/sitemap-0.xml`), and only `/services` + `/de/leistungen` carry `#faq` with all 4 FAQ items; zero `client:load`, zero raw hex outside the sanctioned theme-color, zero `:innen`, zero `any`/`@ts-ignore`/TODO in the new module.
+
 ## 3. What Exists in the Repository Right Now
 
 - Full 0 KB JS global shell + typed bilingual i18n + design-system primitives are in place.
@@ -208,10 +213,10 @@
 
 ## 4. Immediate Next Step
 
-**Phase 4 — Block 4.2: Structured Data Schema JSON-LD**
+**Phase 4 — Block 4.3: WCAG 2.1 AA / BFSG & Lighthouse Audit**
 
-1. Block 4.1 is complete on `feat/seo-metadata`; the full gate is green (20 pages, `lint` + `format:check` clean), every route ships a trailing-slash self-canonical + reciprocal `hreflang`, all 20 sitemap URLs carry `en` / `de-DE` / `x-default` alternates, and `og:site_name` / `og:locale:alternate` are present.
-2. Block 4.2 (next): inject Schema.org JSON-LD on every route — `WebSite` + `Person` on Home, `Organization` / `ProfessionalService` for the studio, `BreadcrumbList` per section, `CreativeWork` / `Article` on the case studies, and `HealthAndBeautyBusiness` where relevant — with `@id` / `url` values reconciled against the canonical + `hreflang` URLs emitted by `routes.ts`.
+1. Block 4.2 is complete on `feat/schema-json-ld`: all 20 routes ship a parseable Schema.org `@graph` (`Person` + `WebSite` + `ProfessionalService`, plus `BreadcrumbList` on the 18 subpages and `FAQPage` on the two Services pages), every node anchored to trailing-slash canonicals that match `sitemap-0.xml`, and the full gate is green.
+2. Block 4.3 (next): run the WCAG 2.1 AA/AAA audit against the `.clinerules/02` prohibition table (focus visibility, 44×44 px touch targets, `tabular-nums` metrics, reduced motion, heading order, landmark structure, contrast pairs) and the Lighthouse performance/SEO ≥ 95 / accessibility ≥ 95 targets against the built `dist/` output; record findings and fix blocking defects in whitelisted follow-up changes.
 3. Parked non-code items stay in Phase 5: the 2.4C PDF deliverables (`public/downloads/joaquin-pino-suarez-tech-cv.pdf`, `joaquin-pino-suarez-3-min-portfolio.pdf`), the Impressum `addressValue` / `taxVatId` legal data, the Cal.com 2-click facade, and the `src/worker.ts` label alignment with the 4.0A dictionary labels.
 
 ## 5. Open Items / Watchlist
@@ -285,3 +290,4 @@
 - **v1.1 / Project 4 backlog — Option B: Bayesian A/B Test Calculator.** A future Data Lab extension that upgrades the deterministic lift model into a proper A/B significance / credible-interval calculator (priors, expected uplift distribution, minimum detectable effect). Explicitly out of scope for v1 — record only, do not scaffold or promise it in v1 copy.
 - Post-3.2B script reality: the site-wide `client:idle` `ConsentBanner` means **every** page carries the consent runtime, so the "14 pages at 0 `<script>`" checkpoint from Block 3.2A is obsolete. The meaningful audit is per-chunk attribution — `ProjectBriefWizard` → contact ×2, `ProjectFilter` → projects ×2, `DataLabCalculator` → architecture ×2.
 - Hooks in `DataLabCalculator.tsx` stay lint-clean without `eslint-plugin-react-hooks` (none is installed); if the measure/debounce effects are refactored, keep the `[]` dependency arrays and the cleared timers to preserve that.
+- `src/lib/schema-graph.ts` is the single source for the JSON-LD graph: `JOB_TITLES` (locale-derived job titles) and `SAME_AS` (owner-confirmed GitHub + LinkedIn) are module constants, not dictionary keys — change them only with explicit owner confirmation, and keep every `@id`/`url` routed through `getAlternateLinks` so the graph never drifts from `sitemap-0.xml`. `Person`/`WebSite`/`ProfessionalService` anchors live on the site origin (`/#person`, `/#website`, `/#service`); `BreadcrumbList`/`FAQPage` anchors are page-scoped (`{canonical}#breadcrumb` / `{canonical}#faq`). The `<` → `\u003c` escape in the `BaseLayout` `set:html` call must stay so no dictionary value can ever terminate the script element.
