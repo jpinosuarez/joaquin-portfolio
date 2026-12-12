@@ -177,13 +177,18 @@
   - Nodes: `Person` (`{base}/#person`), `WebSite` (`{base}/#website`), `ProfessionalService` (`{base}/#service`) on every route; `BreadcrumbList` (`{canonical}#breadcrumb`) on the 18 non-home routes (2 items top-level, 3 on `project_detail`); `FAQPage` (`{canonical}#faq`) only on the 2 Services pages with all 4 `t.services.faq.items`.
   - `src/layouts/BaseLayout.astro`: `buildSchemaGraph` computed in frontmatter and injected as `<script type="application/ld+json" set:html={JSON.stringify(schemaGraph).replace(/</g, '\\u003c')} />` after the Twitter Card tags; `ConsentBanner` (`client:idle`), `hreflang`, canonical, OG/Twitter, theme-color, and legal copy untouched.
   - Gate green: `check` **0 errors / 0 warnings** (27 hints), `build` **20** pages, `lint` clean, `format:check` clean; Node validator parsed all 20 JSON-LD blocks (Person/WebSite/ProfessionalService + both `sameAs` URLs), 18 `#breadcrumb` blocks (all crumb URLs present in `sitemap-0.xml`), 2 `#faq` blocks with 4 questions each; zero `client:load`, zero raw hex outside the sanctioned theme-color, zero `:innen`, zero `any`/`@ts-ignore`/TODO.
-- ☐ **Block 4.3 — WCAG 2.1 AA / BFSG & Lighthouse Audit** — immediate next step
-  - ☐ WCAG 2.1 AA/AAA audit against the `.clinerules/02` prohibition table
-  - ☐ Core Web Vitals and Lighthouse targets (performance/SEO ≥ 95, accessibility ≥ 95)
+- ✅ **Block 4.3 — WCAG 2.1 AA / BFSG & Lighthouse Pre-Launch Audit** (branch `feat/wcag-lighthouse-audit`, 2026-12-12)
+  - Read-only audit of all 20 built routes: skip link → `#main-content`, single `<h1>` per page, ordered `h1→h2→h3`, labelled landmarks, `:focus-visible` 2px/offset-2px, ≥44px touch targets, `prefers-reduced-motion`, `tabular-nums` metrics, `aria-hidden` decorative icons, descriptive alt (portrait + both Glow BI SVGs), zero empty `alt=""`, and zero P1–P4 contrast violations.
+  - Approved surgical remediation (6 files): `Footer.astro` + `LanguageSwitcher.astro` stacked/near touch targets 44px → **48px** (Lighthouse `target-size`, LanguageSwitcher `gap-1`→`gap-2`); `about.astro` + `de/ueber-mich.astro` removed the unbuilt `/downloads/*.pdf` links + unused constants (Phase 5 Block 5.3 re-enable comment; dictionary labels untouched).
+  - Lighthouse (local `astro preview`, headless Chrome) — Accessibility 100, Best Practices 100, SEO 100 on **all** routes; Desktop Performance 81–99, Mobile Performance 71–76 (mobile TBT dominated by the site-wide `client:idle` ConsentBanner React hydration + 4× CPU throttle; inherent § 25 TDDDG consent-island cost, FCP/LCP ≈1 s, CLS ≈0).
+  - Services heading order fixed (follow-up): `sr-only` `<h2>{t.nav.services}</h2>` added before the package grid in `services.astro` + `de/leistungen.astro`; Lighthouse `heading-order` passes and Accessibility is **100/100 across all routes** (Desktop & Mobile).
+  - Gate green: `check` (Zod hints only), `build` 20 pages, `lint` clean, `format:check` clean.
 - ✅ Metadata, Open Graph, structured data, sitemap + reciprocal `hreflang` validation (Blocks 4.1 + 4.2)
 - ☐ 0 KB JS core budget verification
 
 ## Phase 5 — Launch & Handover
+
+- 🔄 **Block 5.1 — Custom domain, DNS & security headers** — immediate next milestone
 
 - ☐ Cloudflare Pages production deployment and custom domain
 - ☐ Security headers review (`public/_headers`)

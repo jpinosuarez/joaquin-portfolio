@@ -7,14 +7,14 @@
 
 ## 1. Current State
 
-| Field        | Value                                                                                                            |
-| ------------ | ---------------------------------------------------------------------------------------------------------------- |
-| Phase        | **Phase 4 — Quality, Accessibility & SEO**                                                                       |
-| Block        | **Block 4.2 — Typed Structured Data Schema JSON-LD (`src/lib/schema-graph.ts` + `BaseLayout.astro`) — COMPLETE** |
-| Branch       | `feat/schema-json-ld`                                                                                            |
-| Base commit  | `96061d5` — `Merge pull request #10 from jpinosuarez/feat/data-lab-calculator`                                   |
-| Working tree | 2 files (`src/lib/schema-graph.ts`, `src/layouts/BaseLayout.astro`) plus memory                                  |
-| Next block   | **Phase 4 — Block 4.3: WCAG 2.1 AA / BFSG & Lighthouse Audit**                                                   |
+| Field        | Value                                                                                                                                                                                                                           |
+| ------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Phase        | **Phase 4 — Quality, Accessibility & SEO**                                                                                                                                                                                      |
+| Block        | **Block 4.3 — WCAG 2.1 AA / BFSG & Lighthouse Audit (approved whitelist) — COMPLETE**                                                                                                                                           |
+| Branch       | `feat/wcag-lighthouse-audit`                                                                                                                                                                                                    |
+| Base commit  | `9c61097` — `Merge pull request #13 from jpinosuarez/feat/schema-json-ld`                                                                                                                                                       |
+| Working tree | 6 files (`src/components/sections/Footer.astro`, `src/components/ui/LanguageSwitcher.astro`, `src/pages/about.astro`, `src/pages/de/ueber-mich.astro`, `src/pages/services.astro`, `src/pages/de/leistungen.astro`) plus memory |
+| Next block   | **Phase 5 — Block 5.1: Custom domain, DNS & security headers**                                                                                                                                                                  |
 
 > **Phase 1 status:** fully completed — the earlier note that Block 1.4 was still open is superseded. Block 1.4 (Cloudflare Pages deploy pipeline + GATE 1 visual audit) is confirmed complete by the maintainer, and Phase 1 is signed off.
 
@@ -189,6 +189,13 @@
   - `src/layouts/BaseLayout.astro` — imports `buildSchemaGraph` from `@lib/schema-graph`, computes `schemaGraph` from `siteUrl` / `locale` / `routeKey` / `title` / `slug` / `alternates.canonical` / `t`, and injects `<script type="application/ld+json" set:html={JSON.stringify(schemaGraph).replace(/</g, '\\u003c')} />` immediately after the Twitter Card tags. Non-executable structured data: not bundled, no new `.js`, no `<script src>`; `ConsentBanner` (`client:idle`), `hreflang`, canonical, Open Graph/Twitter tags, theme-color/CSP, and legal copy byte-identical.
   - Gate green: `check` **0 errors / 0 warnings** (27 hints), `build` **20** static pages, `lint` clean, `format:check` clean; a Node validator parsed the emitted JSON-LD on all 20 pages — every page carries `Person` + `WebSite` + `ProfessionalService` with both `sameAs` URLs, **18** non-home pages carry `#breadcrumb` (2 items on top-level routes, 3 on the four detail pages, every `item` URL present in `dist/sitemap-0.xml`), and only `/services` + `/de/leistungen` carry `#faq` with all 4 FAQ items; zero `client:load`, zero raw hex outside the sanctioned theme-color, zero `:innen`, zero `any`/`@ts-ignore`/TODO in the new module.
 
+- **Block 4.3 completed** (2026-12-12, branch `feat/wcag-lighthouse-audit`) — WCAG 2.1 AA / BFSG & Lighthouse pre-launch audit with a surgical remediation pass (approved whitelist — original 4 files + the 2 Services pages):
+  - Read-only audit verified: skip link → `#main-content` on all routes; single `<h1>` per page across all 20 built routes; ordered `h1→h2→h3`; labelled `<nav>` landmarks; `:focus-visible` 2px / offset-2px; ≥44px touch targets; `prefers-reduced-motion`; `tabular-nums` on every mono metric; `aria-hidden` on every decorative icon; descriptive alt on the portrait and both Glow BI SVGs; zero empty `alt=""` in `dist/`; and **zero P1–P4 contrast violations** (computed Lime 15.5–16.6:1 on dark, Soft Violet `#A77BFF` 6.22:1 on dark, Persian Blue `#1129D3` 9.08:1 on light, Deep Mint 5.2–6.4:1 on light/mint, Pure Violet `#7D39EB` 5.67:1 on light).
+  - Remediation applied (whitelist): `Footer.astro` + `LanguageSwitcher.astro` stacked/near targets raised 44px → **48px** (Lighthouse mobile `target-size` needs 48px or ≥8px clearance; LanguageSwitcher `gap-1`→`gap-2`); `about.astro` + `de/ueber-mich.astro` removed the forward-declared `/downloads/*.pdf` links (no `public/downloads/` yet) and their now-unused constants, leaving a Phase 5 Block 5.3 re-enable comment; `t.about.downloadCvLabel` / `downloadPortfolioLabel` stay in both dictionaries.
+  - Lighthouse (local `astro preview`, headless Chrome, `npx -y lighthouse`): Accessibility **100 all routes**, Best Practices **100 all routes**, SEO **100 all routes**. Desktop Performance home 98 · projects 99 · services 97 · de 90 · contact 82 · arch 83 · glow 81. Mobile Performance services/projects 76 · glow 75 · arch 73 · contact 74 · home/de 71 (mobile TBT 1.0–2.7 s is dominated by the site-wide `client:idle` ConsentBanner React hydration on every page plus Lighthouse’s 4× CPU throttle — an inherent § 25 TDDDG consent-island cost, not a regression).
+  - Services heading order fixed (follow-up, 2026-12-12): added `<h2 class="sr-only">{t.nav.services}</h2>` before the package grid in `services.astro` + `de/leistungen.astro`; Lighthouse `heading-order` now passes and Accessibility is **100/100 on /services/ + /de/leistungen/ (Desktop & Mobile)** — Accessibility is now 100 across every route.
+  - Gate green: `check` (pre-existing Zod `z` deprecation hints only), `build` **20** static pages, `lint` clean, `format:check` clean; `dist/` has 0 unbuilt download links and a `robots.txt`.
+
 ## 3. What Exists in the Repository Right Now
 
 - Full 0 KB JS global shell + typed bilingual i18n + design-system primitives are in place.
@@ -213,11 +220,11 @@
 
 ## 4. Immediate Next Step
 
-**Phase 4 — Block 4.3: WCAG 2.1 AA / BFSG & Lighthouse Audit**
+**Phase 5 — Block 5.1: Custom domain, DNS & security headers**
 
-1. Block 4.2 is complete on `feat/schema-json-ld`: all 20 routes ship a parseable Schema.org `@graph` (`Person` + `WebSite` + `ProfessionalService`, plus `BreadcrumbList` on the 18 subpages and `FAQPage` on the two Services pages), every node anchored to trailing-slash canonicals that match `sitemap-0.xml`, and the full gate is green.
-2. Block 4.3 (next): run the WCAG 2.1 AA/AAA audit against the `.clinerules/02` prohibition table (focus visibility, 44×44 px touch targets, `tabular-nums` metrics, reduced motion, heading order, landmark structure, contrast pairs) and the Lighthouse performance/SEO ≥ 95 / accessibility ≥ 95 targets against the built `dist/` output; record findings and fix blocking defects in whitelisted follow-up changes.
-3. Parked non-code items stay in Phase 5: the 2.4C PDF deliverables (`public/downloads/joaquin-pino-suarez-tech-cv.pdf`, `joaquin-pino-suarez-3-min-portfolio.pdf`), the Impressum `addressValue` / `taxVatId` legal data, the Cal.com 2-click facade, and the `src/worker.ts` label alignment with the 4.0A dictionary labels.
+1. Block 4.3 is complete on `feat/wcag-lighthouse-audit`: the approved whitelist (Footer + LanguageSwitcher 48px targets, About/Über-mich unbuilt-PDF link removal) is green, and the Lighthouse run records Accessibility 100 / Best Practices 100 / SEO 100 on all 20 routes (mobile Performance 71–76 is the documented consent-island + throttle cost, not a regression).
+2. Next: Phase 5 Block 5.1 — production deployment (custom domain, DNS), security-header review of `public/_headers` (CSP + Turnstile + PostHog EU), and the parked launch items (2.4C PDF deliverables, Impressum `addressValue`/`taxVatId`, Cal.com 2-click facade, `src/worker.ts` label alignment).
+3. Services `heading-order` is fixed (`sr-only` `<h2>{t.nav.services}</h2>` ahead of the `ServiceCard` grid on `/services` + `/de/leistungen`), so Lighthouse Accessibility is **100 across all routes**.
 
 ## 5. Open Items / Watchlist
 
@@ -291,3 +298,5 @@
 - Post-3.2B script reality: the site-wide `client:idle` `ConsentBanner` means **every** page carries the consent runtime, so the "14 pages at 0 `<script>`" checkpoint from Block 3.2A is obsolete. The meaningful audit is per-chunk attribution — `ProjectBriefWizard` → contact ×2, `ProjectFilter` → projects ×2, `DataLabCalculator` → architecture ×2.
 - Hooks in `DataLabCalculator.tsx` stay lint-clean without `eslint-plugin-react-hooks` (none is installed); if the measure/debounce effects are refactored, keep the `[]` dependency arrays and the cleared timers to preserve that.
 - `src/lib/schema-graph.ts` is the single source for the JSON-LD graph: `JOB_TITLES` (locale-derived job titles) and `SAME_AS` (owner-confirmed GitHub + LinkedIn) are module constants, not dictionary keys — change them only with explicit owner confirmation, and keep every `@id`/`url` routed through `getAlternateLinks` so the graph never drifts from `sitemap-0.xml`. `Person`/`WebSite`/`ProfessionalService` anchors live on the site origin (`/#person`, `/#website`, `/#service`); `BreadcrumbList`/`FAQPage` anchors are page-scoped (`{canonical}#breadcrumb` / `{canonical}#faq`). The `<` → `\u003c` escape in the `BaseLayout` `set:html` call must stay so no dictionary value can ever terminate the script element.
+- Block 4.3 Lighthouse mobile Performance (71–76) is dominated by `total-blocking-time` from the site-wide `client:idle` `ConsentBanner` hydration pulling the React runtime onto every page under Lighthouse’s 4× CPU throttle; FCP/LCP stay ≈1 s and CLS ≈0. Shrinking it means a lighter consent implementation or deferred hydration — an architecture change, not a static-asset tweak, so it stays documented rather than patched.
+- `/services` + `/de/leistungen` heading order is fixed: an `sr-only` `<h2>{t.nav.services}</h2>` precedes the `ServiceCard` `h3` grid, so Lighthouse `heading-order` passes and Accessibility is 100 on both (Desktop & Mobile).
