@@ -5,6 +5,7 @@ import Navbar from '@components/sections/Navbar.astro';
 import ConsentBanner from '@components/islands/ConsentBanner';
 import { getAlternateLinks, getLocalizedPath, type Locale, type RouteKey } from '@i18n/routes';
 import { buildPageTitle, useTranslations } from '@i18n/utils';
+import { buildSchemaGraph } from '@lib/schema-graph';
 
 interface Props {
   locale: Locale;
@@ -22,6 +23,15 @@ const pageTitle = buildPageTitle(title, t.meta.siteName);
 const metaDescription = description ?? t.meta.defaultDescription;
 const siteUrl = Astro.site?.toString() ?? 'https://joaquinpinosuarez.com';
 const alternates = getAlternateLinks(siteUrl, routeKey, slug, locale);
+const schemaGraph = buildSchemaGraph({
+  siteUrl,
+  locale,
+  routeKey,
+  title,
+  slug,
+  canonicalUrl: alternates.canonical,
+  t,
+});
 const ogImageUrl = new URL(locale === 'en' ? '/og-en.png' : '/og-de.png', siteUrl).href;
 const ogLocale = locale === 'de' ? 'de_DE' : 'en_US';
 const ogLocaleAlternate = locale === 'de' ? 'en_US' : 'de_DE';
@@ -63,6 +73,10 @@ const posthogKey =
     <meta name="twitter:description" content={metaDescription} />
     <meta name="twitter:image" content={ogImageUrl} />
     <meta name="twitter:image:alt" content={title} />
+    <script
+      type="application/ld+json"
+      set:html={JSON.stringify(schemaGraph).replace(/</g, '\\u003c')}
+    />
   </head>
   <body class="flex min-h-screen flex-col bg-dark-base antialiased">
     <a
