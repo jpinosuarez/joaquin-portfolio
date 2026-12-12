@@ -1,6 +1,6 @@
 # Progress
 
-**Last updated:** 2026-12-11
+**Last updated:** 2026-12-12
 **Legend:** ✅ complete · 🔄 in progress · ☐ not started
 
 ---
@@ -167,7 +167,12 @@
   - Sections 1, 2 and 5 rewritten jargon-free (no `conversion site`, `static-first`, `booking router`, `funnel`, `CMS`, `CPI`, `RFM`, `ETL`, `star schema`, `DAX`, `unit economics`, `Pareto`, `KPI`, `working-capital`); Sections 3–4 keep 100% of the technical detail, both SVG embeds and the _keine Rechtsberatung_ framing; both glow files gained the approachable Section 3 bridge sentence.
   - Invariants held: frontmatter contract + every numeric metric value (incl. `−59.2 %` U+2212), 5 `##` headings per file, both SVG embeds byte-identical in EN and DE, zero `:innen`, zero raw hex in `.md`, zero PII.
   - Gate green: `check` 0 errors / 0 warnings (27 hints, 46 files), `build` 20 static pages, `lint` clean, `format:check` clean.
-- ☐ **Block 4.1 — International SEO & Metadata Verification** — immediate next step after merging Block 4.0 to `main`
+- ✅ **Block 4.1 — International SEO, Reciprocal `hreflang`, Canonicals, Bilingual Sitemap & Open Graph Metadata** (branch `feat/seo-metadata`, 2026-12-12)
+  - `src/i18n/routes.ts`: `withTrailingSlash` applied inside `getAlternateLinks` so canonical + `hreflang` (`en` / `de-DE` / `x-default`) match the `@astrojs/sitemap` `<loc>` trailing-slash format; `getLocalizedPath` / `getLocaleFromPath` unchanged.
+  - `astro.config.mjs`: `sitemap({ i18n, serialize })` now attaches reciprocal `en` / `de-DE` / `x-default` alternates to all 20 URLs (8 static pairs + dynamic `/projects/{slug}` ↔ `/de/projekte/{slug}`), always returning the item so none is dropped.
+  - `src/layouts/BaseLayout.astro`: added `og:site_name` (`t.meta.siteName`) and `og:locale:alternate` (`de_DE` / `en_US`); `ConsentBanner` `client:idle`, theme-color, icons/manifest, and legal copy untouched. `public/robots.txt` verified unchanged.
+  - Gate green: `check` 0 errors (Zod deprecation hints only), `build` 20 pages, `lint` clean, `format:check` clean; `dist/sitemap-0.xml` = 20 `<url>` + 60 `xhtml:link` (no double slashes); every page ships trailing-slash canonical + reciprocal `hreflang` + `og:site_name` + `og:locale` + `og:locale:alternate`.
+- ☐ **Block 4.2 — Structured Data Schema JSON-LD** — immediate next step
 - ☐ WCAG 2.1 AA/AAA audit against the `.clinerules/02` prohibition table
 - ☐ Core Web Vitals and Lighthouse targets (performance/SEO ≥ 95, accessibility ≥ 95)
 - ☐ Metadata, Open Graph, structured data, sitemap + reciprocal `hreflang` validation

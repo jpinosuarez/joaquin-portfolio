@@ -1,20 +1,20 @@
 # Active Context
 
-**Last updated:** 2026-12-11
+**Last updated:** 2026-12-12
 **Authoritative for:** current phase, branch, and next action.
 
 ---
 
 ## 1. Current State
 
-| Field        | Value                                                                                                                                        |
-| ------------ | -------------------------------------------------------------------------------------------------------------------------------------------- |
-| Phase        | **Phase 4 — Quality, Accessibility & SEO**                                                                                                   |
-| Block        | **Block 4.0 (Sub-steps 4.0A + 4.0B) — Two-Layer Copy Standard, Bilingual Anti-Jargon Pass & Progressive-Disclosure Case Studies — COMPLETE** |
-| Branch       | `feat/editorial-clarity-audit`                                                                                                               |
-| Base commit  | `96061d5` — `Merge pull request #10 from jpinosuarez/feat/data-lab-calculator`                                                               |
-| Working tree | 7 files (`src/i18n/en.ts`, `src/i18n/de.ts`, `.clinerules/03-i18n-copy-legal.md`, the 4 `src/content/projects/**` case studies) plus memory  |
-| Next block   | **Phase 4 — Block 4.1: International SEO & Metadata Verification** (after Block 4.0 merges to `main`)                                        |
+| Field        | Value                                                                                                                    |
+| ------------ | ------------------------------------------------------------------------------------------------------------------------ |
+| Phase        | **Phase 4 — Quality, Accessibility & SEO**                                                                               |
+| Block        | **Block 4.1 — International SEO, Reciprocal `hreflang`, Canonicals, Bilingual Sitemap & Open Graph Metadata — COMPLETE** |
+| Branch       | `feat/seo-metadata`                                                                                                      |
+| Base commit  | `96061d5` — `Merge pull request #10 from jpinosuarez/feat/data-lab-calculator`                                           |
+| Working tree | 3 files (`astro.config.mjs`, `src/i18n/routes.ts`, `src/layouts/BaseLayout.astro`) plus memory                           |
+| Next block   | **Phase 4 — Block 4.2: Structured Data Schema JSON-LD**                                                                  |
 
 > **Phase 1 status:** fully completed — the earlier note that Block 1.4 was still open is superseded. Block 1.4 (Cloudflare Pages deploy pipeline + GATE 1 visual audit) is confirmed complete by the maintainer, and Phase 1 is signed off.
 
@@ -176,6 +176,14 @@
   - Invariants proven: frontmatter contract unchanged and build-validated (`locale/slug/translationSlug/order/featured/category/repoUrl/stack` + every numeric metric value incl. `−59.2 %` U+2212), exactly **5** `##` headings per file, both static SVG embeds byte-identical in EN and DE, zero `:innen` in `src/` and `dist/`, zero raw hex in the Markdown files, and zero PII (no names, nicknames, or raw peso amounts).
   - Gate green: `check` **0 errors / 0 warnings** (27 hints, 46 files), `build` **20** static pages, `lint` clean, `format:check` clean; `dist/` renders the new titles on all four detail routes, both diagrams appear once per glow detail page in both locales, and the new `categoryLabel` badges render on every case-study header.
 
+- **Block 4.1 completed** (2026-12-12, branch `feat/seo-metadata`) — international SEO, reciprocal `hreflang`, canonicals, bilingual sitemap alternates, and complete Open Graph metadata across all 20 routes:
+  - `src/i18n/routes.ts` — added a pure `withTrailingSlash(path)` helper (root stays `/`, no double slashes) applied inside `getAlternateLinks`, so `canonical`, `en`, `de`, and `xDefault` now emit trailing-slash URLs matching the `@astrojs/sitemap` `<loc>` format; `getLocalizedPath` / `getLocaleFromPath` are unchanged, so internal navigation and `LanguageSwitcher` links are untouched.
+  - `astro.config.mjs` — preserved `site`, `output: 'static'`, `i18n`, `vite`, and `react()`; the `sitemap({ i18n, serialize })` config now uses a `serialize(item)` hook backed by a module-level `STATIC_ROUTE_PAIRS` table (mirroring `routes.ts`) plus a dynamic `/projects/{slug}` ↔ `/de/projekte/{slug}` branch, attaching reciprocal `en` / `de-DE` / `x-default` (→ English) absolute `links` to every URL and always returning `item` so none is dropped.
+  - `src/layouts/BaseLayout.astro` — added `<meta property="og:site_name" content={t.meta.siteName} />` and `<meta property="og:locale:alternate" content={ogLocaleAlternate} />` (`de_DE` for EN, `en_US` for DE); `ConsentBanner` (`client:idle`), icon/manifest links, theme-color, and body structure untouched.
+  - `public/robots.txt` verified only — `User-agent: *`, `Allow: /`, `Sitemap: https://joaquinpinosuarez.com/sitemap-index.xml`; no change.
+  - `translationSlug` symmetry verified: `slug === translationSlug` in all four case-study entries (`solana-del-mar`, `glow-studio-bi`), so `/projects/[slug]` ↔ `/de/projekte/[slug]` canonical and alternate pairs resolve exactly.
+  - Gate green: `check` **0 errors / 0 warnings** (pre-existing Zod `z` deprecation hints only), `build` **20** static pages, `lint` clean, `format:check` clean; `dist/sitemap-0.xml` has **20** `<url>` entries and **60** `xhtml:link` alternates (3 per URL: `en`, `de-DE`, `x-default`) with zero double slashes; every built page emits a trailing-slash self-canonical + reciprocal `hreflang`, `og:site_name` (`Joaquín Pino Suárez`), `og:locale` (`en_US` / `de_DE`), and `og:locale:alternate` (the opposite locale); `ConsentBanner` `client:idle`, theme-color, `robots.txt`, and legal copy remain byte-identical.
+
 ## 3. What Exists in the Repository Right Now
 
 - Full 0 KB JS global shell + typed bilingual i18n + design-system primitives are in place.
@@ -200,10 +208,10 @@
 
 ## 4. Immediate Next Step
 
-**Phase 4 — Block 4.1: International SEO & Metadata Verification (after Block 4.0 merges to `main`)**
+**Phase 4 — Block 4.2: Structured Data Schema JSON-LD**
 
-1. Block 4.0 (4.0A + 4.0B) is complete on `feat/editorial-clarity-audit`; the full gate is green (46 files, 20 pages, `lint` + `format:check` clean) and `dist/` renders the new bilingual copy end to end.
-2. Block 4.1 (next): verify international SEO and metadata — canonical + reciprocal `hreflang` (`en` / `de-DE` / `x-default`), per-locale `<title>` / meta description, Open Graph + Twitter cards with the locale-correct `og-en.png` / `og-de.png`, sitemap ↔ `routes.ts` consistency, and structured-data validity on every route.
+1. Block 4.1 is complete on `feat/seo-metadata`; the full gate is green (20 pages, `lint` + `format:check` clean), every route ships a trailing-slash self-canonical + reciprocal `hreflang`, all 20 sitemap URLs carry `en` / `de-DE` / `x-default` alternates, and `og:site_name` / `og:locale:alternate` are present.
+2. Block 4.2 (next): inject Schema.org JSON-LD on every route — `WebSite` + `Person` on Home, `Organization` / `ProfessionalService` for the studio, `BreadcrumbList` per section, `CreativeWork` / `Article` on the case studies, and `HealthAndBeautyBusiness` where relevant — with `@id` / `url` values reconciled against the canonical + `hreflang` URLs emitted by `routes.ts`.
 3. Parked non-code items stay in Phase 5: the 2.4C PDF deliverables (`public/downloads/joaquin-pino-suarez-tech-cv.pdf`, `joaquin-pino-suarez-3-min-portfolio.pdf`), the Impressum `addressValue` / `taxVatId` legal data, the Cal.com 2-click facade, and the `src/worker.ts` label alignment with the 4.0A dictionary labels.
 
 ## 5. Open Items / Watchlist

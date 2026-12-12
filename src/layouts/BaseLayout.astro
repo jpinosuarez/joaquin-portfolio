@@ -24,6 +24,7 @@ const siteUrl = Astro.site?.toString() ?? 'https://joaquinpinosuarez.com';
 const alternates = getAlternateLinks(siteUrl, routeKey, slug, locale);
 const ogImageUrl = new URL(locale === 'en' ? '/og-en.png' : '/og-de.png', siteUrl).href;
 const ogLocale = locale === 'de' ? 'de_DE' : 'en_US';
+const ogLocaleAlternate = locale === 'de' ? 'en_US' : 'de_DE';
 const privacyHref = getLocalizedPath(locale, 'datenschutz');
 const posthogKey =
   typeof import.meta.env.PUBLIC_POSTHOG_KEY === 'string' ? import.meta.env.PUBLIC_POSTHOG_KEY : '';
@@ -46,11 +47,13 @@ const posthogKey =
     <link rel="alternate" hreflang="en" href={alternates.en} />
     <link rel="alternate" hreflang="de-DE" href={alternates.de} />
     <link rel="alternate" hreflang="x-default" href={alternates.xDefault} />
+    <meta property="og:site_name" content={t.meta.siteName} />
     <meta property="og:type" content="website" />
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={metaDescription} />
     <meta property="og:url" content={alternates.canonical} />
     <meta property="og:locale" content={ogLocale} />
+    <meta property="og:locale:alternate" content={ogLocaleAlternate} />
     <meta property="og:image" content={ogImageUrl} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />

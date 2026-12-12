@@ -57,9 +57,23 @@ export function getLocalizedPath(locale: Locale, routeKey: RouteKey, slug?: stri
 }
 
 /**
+ * Normalizes a path to the trailing-slash convention emitted by
+ * `@astrojs/sitemap` (`/`, `/de/`, `/about/`, …) without ever producing double
+ * slashes. Root stays `/`.
+ */
+function withTrailingSlash(path: string): string {
+  if (path === '/') {
+    return '/';
+  }
+  return path.endsWith('/') ? path : `${path}/`;
+}
+
+/**
  * Builds reciprocal alternate-link URLs. `en` and `de` are used for the
  * `hreflang` alternates, `xDefault` points at the English route, and `canonical`
- * reflects the currently rendered locale (`activeLocale`).
+ * reflects the currently rendered locale (`activeLocale`). Every URL is
+ * normalized to the sitemap's trailing-slash form so the canonical and
+ * `hreflang` links match the `<loc>` values in `sitemap-0.xml`.
  */
 export function getAlternateLinks(
   siteUrl: string,
@@ -69,10 +83,10 @@ export function getAlternateLinks(
 ): { en: string; de: string; xDefault: string; canonical: string } {
   const base = siteUrl.replace(/\/+$/, '');
   return {
-    en: base + getLocalizedPath('en', routeKey, slug),
-    de: base + getLocalizedPath('de', routeKey, slug),
-    xDefault: base + getLocalizedPath(DEFAULT_LOCALE, routeKey, slug),
-    canonical: base + getLocalizedPath(activeLocale, routeKey, slug),
+    en: base + withTrailingSlash(getLocalizedPath('en', routeKey, slug)),
+    de: base + withTrailingSlash(getLocalizedPath('de', routeKey, slug)),
+    xDefault: base + withTrailingSlash(getLocalizedPath(DEFAULT_LOCALE, routeKey, slug)),
+    canonical: base + withTrailingSlash(getLocalizedPath(activeLocale, routeKey, slug)),
   };
 }
 
